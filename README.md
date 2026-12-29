@@ -1,11 +1,19 @@
-# Morii 2.0 — Text Edition (DEV.67)
+# Morii 2.0 — Text Edition (DEV.68)
 
 **Paket:** runtime PWA untuk hosting statis atau GitHub Pages.  
-**Versi aplikasi:** `2.0.0-dev.67`  
-**Service Worker cache:** `morii-v2-shell-78`  
+**Versi aplikasi:** `2.0.0-dev.68`  
+**Service Worker cache:** `morii-v2-shell-79`  
 **Tanggal build:** 29 Desember 2026
 
 Morii adalah aplikasi belajar Bahasa Jepang dengan antarmuka Bahasa Indonesia. Paket ini mempertahankan alur Kanji, Kosakata, Kamus, Dokkai, Settings, progres lokal, backup/restore, audio, dan instalasi PWA. Build ini adalah **Text Edition**: foto Kosakata dan Flashcard berbasis foto belum disertakan.
+
+## Perubahan DEV.68
+
+### Warna ujung bawah Android
+- Warna dasar ujung paling bawah disamakan persis dengan hasil Color Picker navigation bar tiga tombol Android: `#0B100C`.
+- Titik tengah dan transisi bagian atas tetap mengikuti gradasi DEV.67; hanya titik akhir bagian bawah yang dikunci ke warna target.
+- Lapisan vignette di bawah dihilangkan agar tidak menggelapkan warna akhir setelah komposit CSS.
+- Meta theme-color, manifest PWA, dan background canvas menggunakan `#0B100C`; Service Worker dinaikkan ke `morii-v2-shell-79` untuk memastikan update terambil.
 
 ## Perubahan DEV.67
 
