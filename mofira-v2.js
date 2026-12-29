@@ -107,6 +107,40 @@
       tx.onerror = () => reject(tx.error);
     });
   }
+  async function idbCleanupTextEditionPhotos(imageCatalog) {
+    const db = await openAssetDB();
+    return new Promise((resolve, reject) => {
+      const deletedImageKeys = [];
+      const tx = db.transaction([STORE_META, STORE_IMAGES], 'readwrite');
+      const meta = tx.objectStore(STORE_META);
+      const images = tx.objectStore(STORE_IMAGES);
+      const metaCursorRequest = meta.openCursor();
+      metaCursorRequest.onsuccess = () => {
+        const cursor = metaCursorRequest.result;
+        if (!cursor) return;
+        const key = String(cursor.key || '');
+        if (key === 'photo-review-skips' || key.startsWith('photo-candidates:') || key.startsWith('suggested-photo:')) cursor.delete();
+        cursor.continue();
+      };
+      metaCursorRequest.onerror = () => { try { tx.abort(); } catch (_) {} };
+      const imageCursorRequest = images.openCursor();
+      imageCursorRequest.onsuccess = () => {
+        const cursor = imageCursorRequest.result;
+        if (!cursor) return;
+        const deck = String(cursor.value?.deck || '').toLowerCase();
+        if (deck !== 'kanji') { deletedImageKeys.push(String(cursor.key)); cursor.delete(); }
+        cursor.continue();
+      };
+      imageCursorRequest.onerror = () => { try { tx.abort(); } catch (_) {} };
+      if (imageCatalog && Object.keys(imageCatalog).length) {
+        meta.put({ key: 'image-catalog', catalog: {}, kanjiCatalog: imageCatalog });
+      }
+      meta.put({ key: 'text-edition-photo-cleanup-v2', done: true, completedAt: Date.now() });
+      tx.oncomplete = () => resolve(deletedImageKeys);
+      tx.onerror = () => reject(tx.error || new Error('Pembersihan cache foto lama gagal.'));
+      tx.onabort = () => reject(tx.error || new Error('Pembersihan cache foto lama dibatalkan.'));
+    });
+  }
   async function idbAll(storeName) {
     const db = await openAssetDB();
     return new Promise((resolve, reject) => {
@@ -177,10 +211,9 @@
   function concisePrimaryMeanings(value) {
     const text = String(value || '').replace(/\s+/gu, ' ').trim();
     if (!text) return '';
-    // Jitendex uses semicolons to separate glosses. Keep only the first two
-    // learner-facing meanings; full source senses remain intact in the data files.
-    const parts = text.split(/\s*[;；]\s*/u).map(part => part.trim()).filter(Boolean);
-    return parts.slice(0, 2).join('; ');
+    // Compact surfaces show only one primary gloss. Additional senses remain
+    // in the source data and are selectively exposed in the dictionary detail.
+    return (text.split(/\s*[;；]\s*/u).map(part => part.trim()).find(Boolean) || '');
   }
   function displayMeaning(entry) {
     const meaning = String(entry?.meaning || '').trim()
@@ -581,7 +614,7 @@
         if (!retry) {
           retry = document.createElement('button'); retry.id = 'vocabEmptyImport'; retry.type = 'button'; retry.className = 'vocab-empty-import';
           retry.textContent = 'Coba muat katalog lagi';
-          retry.addEventListener('click', () => loadOnlineVocabulary(activeLesson || 'all').catch(error => showToast(error.message)));
+          retry.addEventListener('click', () => requestVocabularyCatalog(activeLesson || 'all').catch(error => showToast(error.message)));
           flash?.after(retry);
         }
         retry.hidden = false;
@@ -816,7 +849,7 @@
           importButton.disabled = true;
           importButton.textContent = 'Memuat katalog…';
           try {
-            const result = await loadOnlineVocabulary(activeDictionaryLesson || 'all');
+            const result = await requestVocabularyCatalog(activeDictionaryLesson || 'all');
             showToast(`${result.entries.toLocaleString('id-ID')} kosakata berhasil dimuat.`);
           } catch (error) {
             showToast(error.message || 'Katalog gagal dimuat. Periksa koneksi internet.');
@@ -1210,7 +1243,7 @@
     const cover = $('#dokkaiDetailCover');
     if (cover) { cover.src = svgDataUri(coverSvg(item)); cover.alt = `Ilustrasi cerita ${plainTitle}`; }
     const eyebrow = $('#dokkaiDetailEyebrow');
-    if (eyebrow) eyebrow.textContent = item.kind === 'serial' ? `CERITA BERSAMBUNG · BAB ${item.lesson}` : `PELAJARAN ${item.lesson} · ${item.levelLabel.toUpperCase()} BACAAN`;
+    if (eyebrow) eyebrow.textContent = item.kind === 'serial' ? `CERITA BERSAMBUNG · BAB ${item.lesson}` : `PELAJARAN ${item.lesson} · ${String(item.levelLabel || item.level || 'BACAAN').toUpperCase()} BACAAN`;
     const titleJp = $('#dokkaiDetailTitleJp'); if (titleJp) titleJp.innerHTML = renderedTitle;
     const titleFurigana = $('#dokkaiDetailFurigana'); if (titleFurigana) titleFurigana.textContent = extractTitleFurigana(renderedTitle);
     const titleId = $('#dokkaiDetailTitleId') || $('#dokkaiDetailTitle'); if (titleId) titleId.textContent = plainTitle;
@@ -1294,8 +1327,8 @@
     $('#dokkaiDetailView').hidden = true;
   };
   window.renderDokkaiReader = function() {
-    if (state.settings.dokkaiFurigana !== undefined) state.progress.dokkai.furigana = !!state.settings.dokkaiFurigana;
-    if (state.settings.dokkaiTranslation !== undefined) state.progress.dokkai.translation = !!state.settings.dokkaiTranslation;
+    // The live reader state is the single source of truth. Settings initialize it
+    // on app startup and settings controls update it explicitly; never reset it here.
     original.renderDokkaiReader();
   };
   window.updateDokkaiReaderControls = function() {
@@ -1309,15 +1342,6 @@
     event.preventDefault(); event.stopImmediatePropagation();
     openDokkaiDetail(card.dataset.readingId);
   }, true);
-  $('#dokkaiFuriganaButton')?.addEventListener('click', () => {
-    state.settings.dokkaiFurigana = !!state.progress.dokkai.furigana;
-    persist();
-  });
-  $('#dokkaiTranslationButton')?.addEventListener('click', () => {
-    state.settings.dokkaiTranslation = !!state.progress.dokkai.translation;
-    persist();
-  });
-
   // Honor the user's confirmation preference for destructive actions.
   $('#clearDataButton')?.addEventListener('click', event => {
     if (state.settings.confirmDestructive !== false) return;
@@ -1607,14 +1631,34 @@
     const forms = $('#sheetDictionaryForms');
     const source = $('#sheetDictionarySource');
     if (!root) return;
-    // Primary meaning already appears in the main meaning panel. Keep details minimal:
-    // usage notes and citation only. Sense breakdowns and alternate spellings stay in source data.
+    // The main meaning panel and compact surfaces show one primary gloss.
+    // The detail sheet may expose at most two distinct additional senses.
     [concept, senses, forms, notes, source].forEach(node => {
       if (node) {
         node.hidden = true;
         if (node !== source) node.replaceChildren?.();
       }
     });
+    const primary = displayMeaning(item).toLocaleLowerCase('id');
+    const additionalSenses = [];
+    for (const sense of (Array.isArray(item?.dictionarySenses) ? item.dictionarySenses : [])) {
+      const glosses = Array.isArray(sense?.glosses) ? sense.glosses : [sense?.meaning || sense?.gloss || ''];
+      for (const gloss of glosses) {
+        const candidate = String(gloss || '').split(/\s*[;；]\s*/u).map(part => part.trim()).find(Boolean) || '';
+        const normalized = candidate.toLocaleLowerCase('id');
+        if (candidate && normalized !== primary && !additionalSenses.some(existing => existing.toLocaleLowerCase('id') === normalized)) {
+          additionalSenses.push(candidate);
+          break;
+        }
+      }
+      if (additionalSenses.length >= 2) break;
+    }
+    if (additionalSenses.length && senses) {
+      const title = document.createElement('span'); title.className = 'sheet-extra-label'; title.textContent = 'MAKNA LAIN';
+      const list = document.createElement('ul');
+      additionalSenses.forEach(value => { const li = document.createElement('li'); li.textContent = value; list.append(li); });
+      senses.append(title, list); senses.hidden = false;
+    }
     const noteList = Array.isArray(item?.dictionaryNotes) ? item.dictionaryNotes.filter(Boolean) : [];
     if (noteList.length && notes) {
       const title = document.createElement('span');
@@ -1687,11 +1731,25 @@
     });
   }
 
-  function mapOpenJlptEntry(row, level, legacy) {
+  function buildOnlineVocabularyIndexes() {
+    const cards = new Map();
+    const dictionaryEntries = new Map();
+    for (const card of vocabularyCards) {
+      const key = canonicalKey(card?.word, card?.reading);
+      if (key && !cards.has(key)) cards.set(key, card);
+    }
+    for (const item of dictionary) {
+      if (item?.deck !== 'vocabulary') continue;
+      const key = canonicalKey(item.word, item.reading);
+      if (key && !dictionaryEntries.has(key)) dictionaryEntries.set(key, item);
+    }
+    return { cards, dictionary: dictionaryEntries };
+  }
+  function mapOpenJlptEntry(row, level, legacy, indexes) {
     const key = canonicalKey(row.word, row.reading);
     const reviewed = reviewForPair(row.word, row.reading);
-    const existingCard = vocabularyCards.find(card => canonicalKey(card.word, card.reading) === key);
-    const existingDictionary = dictionary.find(item => item.deck === 'vocabulary' && canonicalKey(item.word, item.reading) === key);
+    const existingCard = indexes.cards.get(key);
+    const existingDictionary = indexes.dictionary.get(key);
     const id = existingCard?.id || existingDictionary?.id || `openjlpt-${String(row.id || hashText(key))}`;
     const exampleSource = Array.isArray(row.examples) ? row.examples.find(example => example?.ja || example?.furigana) : null;
     const dictionaryReference = window.MoriiDictionaryReference || {};
@@ -1803,12 +1861,16 @@
     entry.learningReady = isVocabularyEntryComplete(entry);
     return entry;
   }
-  function upsertOnlineDictionaryEntry(entry) {
+  function upsertOnlineDictionaryEntry(entry, indexes) {
     const key = canonicalKey(entry.word, entry.reading);
-    const existing = dictionary.find(item => item.deck === 'vocabulary' && canonicalKey(item.word, item.reading) === key);
+    let existing = indexes.dictionary.get(key);
     if (existing) Object.assign(existing, entry, { id: existing.id || entry.id });
-    else dictionary.push({ ...entry, type: 'vocabulary', typeLabel: 'KOSAKATA' });
-    return dictionary.find(item => item.deck === 'vocabulary' && canonicalKey(item.word, item.reading) === key);
+    else {
+      existing = { ...entry, type: 'vocabulary', typeLabel: 'KOSAKATA' };
+      dictionary.push(existing);
+      indexes.dictionary.set(key, existing);
+    }
+    return existing;
   }
   function furiganaPlainText(markup) {
     const helper = window.MoriiOnlineData?.furiganaPlainText;
@@ -1837,14 +1899,14 @@
     // Completeness now means editorial text review only; vocabulary study is not photo-gated.
     return isVocabularyEditorialComplete(entry);
   }
-  function syncReviewedLearningCard(entry) {
+  function syncReviewedLearningCard(entry, indexes) {
     const key = canonicalKey(entry.word, entry.reading);
     const reviewed = isVocabularyEntryComplete(entry);
     entry.learningReady = reviewed;
-    const existing = vocabularyCards.find(card => canonicalKey(card.word, card.reading) === key);
+    const existing = indexes.cards.get(key);
     const card = { ...entry, category: `JLPT ${entry.jlptLevel || entry.level || ''}`, deck: 'vocabulary', learningReady: reviewed };
     if (existing) Object.assign(existing, card, { id: existing.id });
-    else vocabularyCards.push(card);
+    else { vocabularyCards.push(card); indexes.cards.set(key, card); }
     return reviewed;
   }
   function loadOnlineDataModule() {
@@ -1855,7 +1917,7 @@
     if (module && typeof module.fetchOpenJlptLevel === 'function') return Promise.resolve(module);
     return Promise.reject(new Error('Modul data online Morii tidak tersedia. Pastikan morii-online-data.js termuat sebelum mofira-v2.js.'));
   }
-  async function loadOnlineVocabulary(requestedLevel = 'all') {
+  async function loadOnlineVocabularyUnlocked(requestedLevel = 'all') {
     const levels = requestedLevel === 'all' ? ['N5','N4','N3','N2','N1'] : [String(requestedLevel).toUpperCase()];
     const invalid = levels.filter(level => !JLPT_LEVELS.includes(level));
     if (invalid.length) throw new Error(`Tingkat JLPT tidak valid: ${invalid.join(', ')}`);
@@ -1871,6 +1933,9 @@
     }
     let added = 0;
     const failedLevels = [];
+    // Avoid repeated Array.find() scans for every catalogue row. A growing
+    // 7,808-entry deck would otherwise approach quadratic work at startup.
+    const indexes = buildOnlineVocabularyIndexes();
     onlineCatalogError = '';
     updateOnlineCatalogStatus();
     for (const level of levels) {
@@ -1890,18 +1955,21 @@
           if (result.expectedCount && result.rows.length !== result.expectedCount) {
             throw new Error(`Katalog ${level} tidak lengkap: ${result.rows.length}/${result.expectedCount} entri. Data tidak dimasukkan.`);
           }
-          for (const row of result.rows) {
+          for (let rowIndex = 0; rowIndex < result.rows.length; rowIndex++) {
+            const row = result.rows[rowIndex];
             const old = legacy.get(canonicalKey(row.word, row.reading));
-            const entry = mapOpenJlptEntry(row, level, old);
-            const dictEntry = upsertOnlineDictionaryEntry(entry);
-            syncReviewedLearningCard(dictEntry);
+            const entry = mapOpenJlptEntry(row, level, old, indexes);
+            const dictEntry = upsertOnlineDictionaryEntry(entry, indexes);
+            syncReviewedLearningCard(dictEntry, indexes);
             added++;
+            if ((rowIndex + 1) % 120 === 0) await new Promise(resolve => window.setTimeout(resolve, 0));
           }
           onlineLoadedLevels.add(level);
           onlineCatalogError = '';
           if (activeDeckType === 'vocabulary') {
             syncVocabularyDeckOrder();
-            renderFlashcard(); renderDictionary();
+            if (currentPage === 'flashcard') renderFlashcard();
+            if (currentPage === 'dictionary') renderDictionary();
           }
           refreshHomeJlpt(); updateOnlineCatalogStatus();
           return result.rows.length;
@@ -1919,8 +1987,8 @@
     }
     if (activeDeckType === 'vocabulary') {
       syncVocabularyDeckOrder();
-      renderFlashcard();
-      renderDictionary();
+      if (currentPage === 'flashcard') renderFlashcard();
+      if (currentPage === 'dictionary') renderDictionary();
     }
     refreshHomeJlpt();
     if (failedLevels.length) onlineCatalogError = `Level gagal dimuat: ${failedLevels.map(item => `${item.level} (${item.message})`).join('; ')}. Level lain tetap dapat dipakai; tekan muat ulang untuk mencoba lagi.`;
@@ -1928,7 +1996,55 @@
     if (failedLevels.length && !onlineLoadedLevels.size) throw new Error(onlineCatalogError);
     return { levels, loadedLevels: [...onlineLoadedLevels], entries: onlineCatalogLoadedCount(), added, failedLevels };
   }
-  window.loadMoriiOnlineVocabulary = loadOnlineVocabulary;
+  // Serialize catalogue mutations across levels. This keeps the lookup indexes
+  // coherent when a learner selects a level while an idle-time background load
+  // is already running.
+  let onlineVocabularyLoadChain = Promise.resolve();
+  function loadOnlineVocabulary(requestedLevel = 'all') {
+    const run = onlineVocabularyLoadChain.then(() => loadOnlineVocabularyUnlocked(requestedLevel));
+    onlineVocabularyLoadChain = run.catch(() => undefined);
+    return run;
+  }
+  let vocabularyBackgroundQueue = [];
+  let vocabularyBackgroundRunning = false;
+  let vocabularyBackgroundTimer = 0;
+  function scheduleBackgroundVocabularyLevels(priorityLevel = 'N5') {
+    const priority = String(priorityLevel || 'N5').toUpperCase();
+    const order = [priority, ...JLPT_LEVELS.filter(level => level !== priority)];
+    vocabularyBackgroundQueue = order.filter(level => !onlineLoadedLevels.has(level));
+    if (vocabularyBackgroundRunning || !vocabularyBackgroundQueue.length) return;
+    vocabularyBackgroundRunning = true;
+    const scheduleNext = (next, delay = 2600) => {
+      vocabularyBackgroundTimer = window.setTimeout(() => {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => next(), { timeout: 9000 });
+        } else next();
+      }, delay);
+    };
+    const next = async () => {
+      if (!vocabularyBackgroundQueue.length) { vocabularyBackgroundRunning = false; return; }
+      // Large Jitendex bundles are parsed only while Vocabulary is foregrounded
+      // and the browser is idle; the first selected level remains interactive.
+      if (document.hidden || state.settings.focusMode !== 'vocabulary') {
+        scheduleNext(next, 1800);
+        return;
+      }
+      const level = vocabularyBackgroundQueue.shift();
+      try { await loadOnlineVocabulary(level); }
+      catch (error) { console.warn(`Morii: pemuatan latar ${level} ditunda.`, error); }
+      scheduleNext(next, 3200);
+    };
+    scheduleNext(next, 2600);
+  }
+  async function requestVocabularyCatalog(level = 'all') {
+    const selected = String(level || 'all').toUpperCase();
+    const priority = selected === 'ALL' ? 'N5' : selected;
+    if (!JLPT_LEVELS.includes(priority)) throw new Error(`Tingkat JLPT tidak valid: ${level}`);
+    const result = await loadOnlineVocabulary(priority);
+    scheduleBackgroundVocabularyLevels(priority);
+    return result;
+  }
+  window.loadMoriiOnlineVocabulary = requestVocabularyCatalog;
   window.getMoriiVocabularyCoverage = () => ({ ...onlineCatalogReviewCounts(), loadedLevels: [...onlineLoadedLevels], expectedTotal: window.MoriiOnlineData?.OPENJLPT_TOTAL || 7808 });
   function openNextPendingVocabularyEntry() {
     const items = dictionaryItemsForSwipe.filter(item => item.deck === 'vocabulary');
@@ -2193,27 +2309,33 @@
     if (!Array.isArray(rawEntries) || !rawEntries.length) throw new Error('Katalog tidak berisi entri.');
     const seen = new Set();
     const normalized = rawEntries.map(normalizeImportedEntry);
-    normalized.forEach(entry => {
+    for (const entry of normalized) {
       const key = canonicalKey(entry.word, entry.reading);
       if (seen.has(key)) throw new Error(`Duplikasi kosakata ditemukan: ${entry.word} (${entry.reading}).`);
       seen.add(key);
-    });
+    }
+    const cardIndex = new Map(vocabularyCards.map(card => [canonicalKey(card.word, card.reading), card]));
+    const dictionaryIndex = new Map(dictionary.filter(item => item.deck === 'vocabulary').map(item => [canonicalKey(item.word, item.reading), item]));
     let added = 0, updated = 0;
-    normalized.forEach(entry => {
-      const existingCard = vocabularyCards.find(card => canonicalKey(card.word, card.reading) === canonicalKey(entry.word, entry.reading));
+    for (let index = 0; index < normalized.length; index++) {
+      const entry = normalized[index];
+      const key = canonicalKey(entry.word, entry.reading);
+      const existingCard = cardIndex.get(key);
       let card;
       if (existingCard) {
         Object.assign(existingCard, entry, { id: existingCard.id, lesson: 0, sourceLesson: null });
         card = existingCard; updated++;
       } else {
         card = { ...entry, category: `JLPT ${entry.jlptLevel}` };
-        vocabularyCards.push(card); added++;
+        vocabularyCards.push(card); cardIndex.set(key, card); added++;
       }
       if (entry.images?.length) vocabCatalog[card.id] = { ...entry, id: card.id, images: entry.images };
-      const existingDictionary = dictionary.find(item => item.deck === 'vocabulary' && item.id === card.id);
+      const existingDictionary = dictionaryIndex.get(key);
       const dictionaryEntry = { id: card.id, word: card.word, kanji: card.kanji, reading: card.reading, rawReading: card.reading, meaning: card.meaning, type: 'vocabulary', typeLabel: 'KOSAKATA', partOfSpeech: card.partOfSpeech, jlptLevel: card.jlptLevel, deck: 'vocabulary', lesson: 0, example: card.example, translation: card.translation, examples: card.examples, images: card.images };
-      if (existingDictionary) Object.assign(existingDictionary, dictionaryEntry); else dictionary.push(dictionaryEntry);
-    });
+      if (existingDictionary) Object.assign(existingDictionary, dictionaryEntry);
+      else { dictionary.push(dictionaryEntry); dictionaryIndex.set(key, dictionaryEntry); }
+      if ((index + 1) % 120 === 0) await new Promise(resolve => window.setTimeout(resolve, 0));
+    }
     if (persistCatalog) await idbPut(STORE_CATALOG, { key: 'jlpt-entries', entries: normalized });
     if (activeDeckType === 'vocabulary') { syncVocabularyDeckOrder(); renderFlashcard(); renderDictionary(); }
     updateHomeStats(); refreshHomeJlpt(); persist(); refreshImagePackageUi();
@@ -2227,25 +2349,17 @@
       const reviewMeta = await idbGet(STORE_META, 'online-catalog-reviews');
       if (reviewMeta?.reviews) onlineCatalogReviews = { ...reviewMeta.reviews };
       const imageMeta = await idbGet(STORE_META, 'image-catalog');
-      // Text Edition: permanently discard legacy vocabulary-photo mappings and cached
-      // vocabulary images from this device. Keep the established Kanji dictionary images.
+      // Text Edition permanently clears obsolete vocabulary-photo cache once,
+      // keeping Kanji detail images. A single cursor transaction avoids one
+      // IndexedDB transaction per old image on every app launch.
       vocabCatalog = Object.create(null);
       if (imageMeta?.kanjiCatalog) kanjiImageCatalog = { ...kanjiImageCatalog, ...imageMeta.kanjiCatalog };
-      if (imageMeta?.catalog && Object.keys(imageMeta.catalog).length) {
-        await idbPut(STORE_META, { key: 'image-catalog', catalog: {}, kanjiCatalog: kanjiImageCatalog });
-      }
-      await idbDelete(STORE_META, 'photo-review-skips').catch(() => {});
-      const obsoletePhotoMeta = await idbAll(STORE_META).catch(() => []);
-      for (const row of obsoletePhotoMeta) {
-        const key = String(row?.key || '');
-        if (key.startsWith('photo-candidates:') || key.startsWith('suggested-photo:')) await idbDelete(STORE_META, key).catch(() => {});
-      }
-      const cachedImageRows = await idbAll(STORE_IMAGES).catch(() => []);
-      for (const row of cachedImageRows) {
-        if (String(row?.deck || '').toLowerCase() !== 'kanji') {
-          await idbDelete(STORE_IMAGES, row.key).catch(() => {});
-          const objectUrl = objectUrls.get(row.key);
-          if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrls.delete(row.key); }
+      const photoCleanup = await idbGet(STORE_META, 'text-edition-photo-cleanup-v2');
+      if (!photoCleanup?.done) {
+        const removedImageKeys = await idbCleanupTextEditionPhotos(kanjiImageCatalog);
+        for (const key of removedImageKeys) {
+          const objectUrl = objectUrls.get(key);
+          if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrls.delete(key); }
         }
       }
       const furiMeta = await idbGet(STORE_META, 'furigana-overrides');
@@ -2643,7 +2757,7 @@
     } else if (type === 'vocabulary') {
       syncLessonSelect('#flashLesson', 'vocabulary', 'all'); syncLessonSelect('#dictionaryLesson', 'vocabulary', 'all');
       renderFlashcard(); renderDictionary();
-      loadOnlineVocabulary('all').catch(error => { updateOnlineCatalogStatus(); showToast(error.message || 'Katalog JLPT gagal dimuat. Periksa koneksi internet.'); });
+      requestVocabularyCatalog('all').catch(error => { updateOnlineCatalogStatus(); showToast(error.message || 'Katalog JLPT gagal dimuat. Periksa koneksi internet.'); });
     }
     return result;
   };
@@ -2759,7 +2873,12 @@
       confirmDestructive: state.settings.confirmDestructive !== false,
     };
     delete state.settings.language;
-    cleanStoredVocabularyCollections();
+    try {
+      if (appStorage.getItem('morii-text-foreign-fields-cleanup-v1') !== 'done') {
+        cleanStoredVocabularyCollections();
+        appStorage.setItem('morii-text-foreign-fields-cleanup-v1', 'done');
+      }
+    } catch (_) { cleanStoredVocabularyCollections(); }
     state.progress.dokkai.furigana = state.settings.dokkaiFurigana;
     state.progress.dokkai.translation = state.settings.dokkaiTranslation;
     // Legacy records are intentionally not carried into the v2 launch namespace.
@@ -2772,12 +2891,12 @@
     const changeBadge = $('.activity-change'); if (changeBadge) changeBadge.textContent = '7 HARI';
     renderDokkaiList(); restoreImportedCatalog().then(async () => {
       refreshHomeJlpt(); updateOnlineCatalogStatus();
-      if (activeDeckType === 'vocabulary' || CURATION_MODE) await loadOnlineVocabulary('all').catch(error => showToast(error.message));
+      if (state.settings.focusMode === 'vocabulary' && activeDeckType === 'vocabulary') await requestVocabularyCatalog('all').catch(error => showToast(error.message));
       });
     $('#flashLesson')?.addEventListener('change', event => {
       if (activeDeckType !== 'vocabulary') return;
       activeLesson = event.target.value; currentCard = 0; state.progress.lessonFilter = activeLesson; persist(); renderFlashcard();
-      loadOnlineVocabulary(activeLesson || 'all').catch(error => showToast(error.message));
+      requestVocabularyCatalog(activeLesson || 'all').catch(error => showToast(error.message));
     }, true);
     $('#dictionaryLesson')?.addEventListener('change', event => {
       const isDokkaiMode = state.settings.focusMode === 'dokkai';
@@ -2785,7 +2904,7 @@
       activeDictionaryLesson = event.target.value;
       state.progress.dictionaryLesson = activeDictionaryLesson;
       renderDictionary(); persist();
-      if (!isDokkaiMode) loadOnlineVocabulary(activeDictionaryLesson || 'all').catch(error => showToast(error.message));
+      if (!isDokkaiMode) requestVocabularyCatalog(activeDictionaryLesson || 'all').catch(error => showToast(error.message));
     }, true);
     // Ensure the image placeholder is restored when a catalog item is empty or a source fails.
     persist();

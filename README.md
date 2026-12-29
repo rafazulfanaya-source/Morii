@@ -1,59 +1,63 @@
-# Morii 2.0 — Text Edition (DEV.63)
+# Morii 2.0 — Text Edition (DEV.65)
 
-**Paket:** runtime PWA siap diunggah ke hosting statis atau GitHub Pages.  
-**Versi aplikasi:** `2.0.0-dev.63`  
-**Service Worker cache:** `morii-v2-shell-74`
+**Paket:** runtime PWA untuk hosting statis atau GitHub Pages.  
+**Versi aplikasi:** `2.0.0-dev.65`  
+**Service Worker cache:** `morii-v2-shell-76`  
+**Tanggal build:** 29 Desember 2026
 
-Morii adalah aplikasi belajar Bahasa Jepang dengan antarmuka Bahasa Indonesia. Paket ini mempertahankan seluruh alur teks Kanji, Kosakata, Kamus, Dokkai, Settings, progres lokal, backup/restore, audio, dan instalasi PWA. Build ini adalah **Text Edition**: foto Kosakata dan Flashcard berbasis foto belum disertakan.
+Morii adalah aplikasi belajar Bahasa Jepang dengan antarmuka Bahasa Indonesia. Paket ini mempertahankan alur Kanji, Kosakata, Kamus, Dokkai, Settings, progres lokal, backup/restore, audio, dan instalasi PWA. Build ini adalah **Text Edition**: foto Kosakata dan Flashcard berbasis foto belum disertakan.
 
 ## Isi pembelajaran
 
 - **Kosakata JLPT N5–N1:** 7.808 entri OpenJLPT v0.3.0; 7.787 pasangan memiliki pengayaan Jitendex JP-ID berstatus draf dan 21 pasangan tetap berada di antrean unmatched untuk pemeriksaan.
-- **Kanji:** deck dan 14 pelajaran sumber dipertahankan.
-- **Dokkai:** 252 bacaan beserta ilustrasi dan materi evaluasinya dipertahankan.
-- **Kamus:** detail Kosakata dan Kanji tetap tersedia, termasuk informasi bacaan Kanji.
+- **Kanji:** deck sumber dan 14 pelajaran dipertahankan.
+- **Dokkai:** 252 bacaan, ilustrasi sampul, dan materi evaluasi tetap ada.
+- **Kamus:** detail Kosakata dan Kanji tersedia, termasuk bacaan Kanji.
 - **Progress:** preferensi dan progres belajar disimpan lokal pada perangkat.
 
-Arti, kelas kata, dan contoh yang masih berstatus draf bukan materi editorial yang sudah disahkan. Pemeriksaan manual dan penerimaan pada perangkat nyata tetap diperlukan sebelum menyebut build ini rilis produksi final.
+Arti, kelas kata, dan contoh yang masih berstatus draf bukan materi editorial yang sudah disahkan. Pemeriksaan manusia dan penerimaan pada perangkat nyata tetap diperlukan sebelum build disebut rilis produksi final.
 
-## Perubahan DEV.63
+## Perubahan DEV.65
 
-- Mode Kuis Kalimat kembali berfungsi dengan kumpulan template kalimat; Campuran juga dapat memilih variasi Kalimat tanpa menyebabkan kegagalan.
-- Renderer detail Dokkai diselaraskan dengan markup yang benar-benar ada di halaman. Judul Jepang, judul Indonesia, ringkasan, metadata, progres, bookmark, dan tombol mulai membaca kembali terisi.
-- Tombol Furigana dan Terjemahan pada halaman bacaan kini mengelola status reader secara langsung dan menyimpan perubahan ke preferensi Settings tanpa ditimpa oleh state lama.
-- Kartu Flashcard dan kontrol sebelumnya terlalu kecil di layar ponsel. Ukuran kartu, tombol navigasi kartu, serta tombol penilaian diperbesar; halaman tetap dikunci tanpa scroll vertikal. Tombol bantuan tanda tanya dihapus dari tampilan.
-- Lapisan latar paling bawah kini berakhir pada hitam murni agar menyatu dengan area navigasi tiga tombol Android. Warna tema atas/status bar tetap Subtle Forest; background splash PWA menggunakan hitam.
+### Dokkai dan tampilan
+- Tombol Furigana dan Terjemahan di dalam reader mengubah state bacaan sekaligus preferensi Settings. Renderer tidak lagi menimpa pilihan aktif setiap kali halaman bacaan diperbarui.
+- Halaman detail Dokkai kembali menampilkan ilustrasi sampul, judul Jepang, judul Indonesia, ringkasan, metadata pelajaran/tingkat/genre/estimasi, sasaran belajar, progres, bookmark, dan tombol Mulai Baca.
+- Area latar paling bawah dinaikkan sedikit menjadi `#121913`, hanya dua sampai tiga tingkat warna lebih gelap daripada area tengah `#141B16`, agar lebih menyatu dengan dock Android. Warna tema bagian atas/status bar tetap `#0B100D`.
 
-## Perubahan DEV.62
+### Kosakata, Kamus, dan Flashcard
+- Permukaan ringkas (kartu dan daftar) menampilkan satu padanan arti utama. Detail Kamus dapat menampilkan maksimal dua padanan tambahan; data sumber tidak dihapus.
+- Baris instruksi berulang di atas kontrol Flashcard dihilangkan. Tombol navigasi dan penilaian diperbesar untuk target sentuh yang lebih nyaman.
+- Teks penjelasan Indonesia di area Dokkai, Settings, dan detail Kamus menggunakan perataan kiri-kanan.
+- Judul kecil Jepang `プロジェクトについて` di bagian About dipaksa tetap satu baris pada layar Android.
 
-- Logo utama menggunakan karakter `森` putih tanpa garis bawah kuning.
-- Logo di kiri atas header menyatu dengan latar tanpa tile, border, atau bayangan.
-- Logo di Settings/About tetap memakai tile berbingkai.
-- Kamus dalam mode Dokkai selalu menggunakan koleksi, label, daftar, selector pelajaran, dan alur detail Kanji. Perilaku ini tidak lagi bergantung pada deck Flashcard terakhir yang dipakai.
-- Selector Kamus Dokkai menampilkan pelajaran Kanji; saat masuk Dokkai, filter dimulai dari Semua Pelajaran. Filter pelajaran Kanji yang valid tetap bisa dipilih.
-- Versi aplikasi dan cache Service Worker dinaikkan untuk mencegah shell lama dipakai setelah pembaruan.
+### Kuis
+- Prompt Kuis Kalimat memakai skala teks paragraf yang lebih kecil agar kalimat tidak memenuhi kartu. Mode soal lain tidak diubah.
 
-- Latar dasar memakai gradasi Mofira: hitam murni di tepi atas/bawah dengan transisi lembut ke charcoal/Subtle Forest di tengah; permukaan kartu dan panel tetap tidak berubah.
+### Performa pemuatan Kosakata
+- Saat pertama masuk mode Kosakata, katalog dimulai dari tingkat prioritas (default N5) agar halaman bisa digunakan lebih cepat. Tingkat lain dimuat satu per satu saat browser idle dan mode Kosakata berada di depan.
+- Bundle besar OpenJLPT/Jitendex tidak lagi dipaksa masuk cache app-shell pada instalasi pertama. Bundle disimpan ke cache setelah diminta oleh loader tingkat yang relevan.
+- Pemetaan pasangan kata+bacaan menggunakan indeks `Map`, bukan pemindaian array berulang untuk setiap baris. Pemuatan level diserialkan agar perubahan katalog tidak saling bertabrakan.
+- Pemrosesan katalog dan katalog impor memberi kesempatan browser menggambar UI setiap 120 entri. Rendering Flashcard/Kamus tersembunyi dilewati selama pemuatan latar.
+- Pembersihan data foto lama Text Edition dilakukan satu kali melalui cursor transaction IndexedDB, bukan menghapus gambar satu per satu pada setiap pembukaan aplikasi.
 
-## Polishing UI DEV.62 (dipertahankan di DEV.63)
+## Perubahan yang tetap dipertahankan dari build sebelumnya
 
-- Latar halaman dan intro memakai gradasi charcoal/Subtle Forest yang sama. Pada DEV.63, titik paling bawah dikembalikan ke hitam murni untuk menyesuaikan warna navigation bar Android; theme color di atas tetap `#0B100D`.
-- Flashcard dan Kuis terkunci pada viewport seperti mode Kuis; kartu, kontrol, dan jarak bawah dipadatkan agar berakhir dekat dock navigasi.
-- Panel pilihan mode pada Kuis dirapatkan; pada layar normal/besar, prompt dan target jawaban sedikit diperbesar.
-- Gutter kiri/kanan baris Kamus dibuat simetris; chevron diposisikan ke tepi kanan dengan gutter yang konsisten.
-- Detail Kamus menjadi sheet tinggi parsial (maksimum 68dvh), menyisakan header aplikasi dan dock navigasi terlihat.
-- Intro tidak lagi menyediakan tombol skip mencolok. Teks “Lewati” muncul di pertengahan animasi; perpindahan Kanji/Kosakata/Dokkai mendapat transisi singkat dengan label mode saja.
-- Pengaturan Volume ambient dan Volume efek suara dapat diubah. Keduanya memiliki nilai default 100; migrasi satu kali menaikkan nilai default ambient lama 40/50 ke 100 dan menjaga pilihan manual lain.
-- Popup What's New tetap mengikuti versi: sekali setelah pembaruan, bukan setiap kali aplikasi dibuka.
+- **Identitas:** logo `森` putih tanpa garis bawah kuning; logo di header menyatu dengan background; logo Settings/About tetap memakai tile berbingkai.
+- **Mode Dokkai:** Kamus selalu memakai koleksi dan tampilan Kanji, tidak mengikuti deck Flashcard Kosakata terakhir.
+- **Opening dan mode:** tombol Lewati berupa teks sederhana yang muncul di pertengahan intro; pergantian mode menampilkan transisi nama mode.
+- **What's New:** pemberitahuan versi tampil sekali setelah pembaruan versi, bukan setiap kali aplikasi dibuka.
+- **Audio:** Volume ambient dan efek suara dapat diatur; nilai bawaan 100%. Migrasi nilai ambient bawaan lama ke 100 dilakukan satu kali dan pilihan manual lain dipertahankan.
+- **Kamus:** detail dibuka sebagai sheet parsial, tidak menutupi header dan dock navigasi; baris daftar memakai gutter kiri/kanan simetris.
+- **PWA:** tetap installable; progres dan preferensi belajar disimpan lokal.
 
 ## Struktur dan deployment
 
-1. Unggah **seluruh isi folder ini** ke document root hosting HTTPS atau repository GitHub Pages. Jangan hanya mengunggah `index.html`.
-2. Pertahankan nama file dan struktur folder, terutama `icons/`, seluruh bundle JavaScript, `manifest.webmanifest`, dan `sw.js`.
-3. Buka `index.html` melalui HTTPS. PWA dan Service Worker tidak berjalan dari URL `file://`.
-4. Setelah deploy, muat ulang aplikasi. Service Worker baru memakai cache `morii-v2-shell-74`.
+1. Unggah **seluruh isi folder hasil ekstraksi** ke document root hosting HTTPS atau repository GitHub Pages. Jangan hanya mengunggah `index.html`.
+2. Pertahankan nama file dan struktur folder, terutama `icons/`, bundle JavaScript, `manifest.webmanifest`, dan `sw.js`.
+3. Buka aplikasi melalui HTTPS. PWA dan Service Worker tidak berjalan dari URL `file://`.
+4. Setelah deployment, muat ulang aplikasi agar Service Worker `morii-v2-shell-76` aktif. Jika aplikasi masih menampilkan versi lama, tutup aplikasi/PWA lalu buka kembali setelah service worker baru selesai memasang cache.
 
-`README.md` dan `THIRD-PARTY-NOTICES.md` adalah dokumentasi distribusi; seluruh file aplikasi yang dirujuk oleh HTML, manifest, dan Service Worker tetap berada di paket.
+Paket berisi 32 file: 19 aset app-shell serta bundle data yang dimuat per tingkat sesuai kebutuhan.
 
 ## Atribusi dan lisensi
 
