@@ -1,0 +1,1601 @@
+/* Mofira 2.0 — Subtle Forest visual system and new component layouts */
+:root{
+  --bg:#0B100D;--bg2:#0B100D;--surface:#141B16;--surface2:#1D281F;--surface3:#1D281F;
+  --text:#F1EFE6;--muted:#B7B3A5;--muted2:#8D9780;--accent:#8A9A79;--accent2:#3F6348;
+  --accent-soft:rgba(138,154,121,.13);--accent-line:rgba(138,154,121,.32);
+  --violet:#B98F52;--cyan:#8A9A79;--line:rgba(236,239,234,.09);--shadow:0 18px 50px rgba(0,0,0,.32);
+  color-scheme:dark;
+}
+html,body{background:#0B100D!important;color:#F1EFE6!important}
+body{background:#0B100D!important}
+.ambient,.hero-grid-glow,.hero-card:after{display:none!important}
+.topbar{border-bottom-color:rgba(236,239,234,.08)!important}
+.brand-mark,.avatar-orbit,.date-pill,.icon-button,.profile-symbol,.nav-icon,
+.hero-card,.quick-card,.tracking-card,.continue-card,.flash-face,.quiz-card,
+.settings-group,.settings-profile,.dictionary-item,.dictionary-kanji,
+.bottom-sheet,.dokkai-reading-card,.dokkai-detail-summary,.dokkai-detail-meta>div,
+.dokkai-detail-learning,.reading-bookmark-row,.reading-home-continue,
+.mofira-home-jlpt,.mofira-settings-section,.sheet-meaning,.sheet-example{
+  background-color:#141B16!important;background-image:none!important;
+  border-color:rgba(236,239,234,.09)!important;box-shadow:none!important;
+}
+.hero-card,.flash-face,.bottom-sheet,.confirm-modal{background:#141B16!important}
+.hero-level,.eyebrow,.section-heading .eyebrow,.page-intro .eyebrow{color:#8A9A79!important}
+.title-dot,.nav-item.active,.nav-item.active .nav-icon,.nav-item.active .nav-icon svg,
+.settings-group-icon,.sheet-reading,.sheet-reading-chip.is-used,.dictionary-type{color:#B7C3A4!important}
+.nav-item.active .nav-icon{background:rgba(138,154,121,.15)!important}
+.bottom-nav{background:rgba(10,12,11,.96)!important;border-top:1px solid rgba(236,239,234,.1)!important;backdrop-filter:blur(16px)!important}
+button{border-color:rgba(236,239,234,.12)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#8A9A79!important}
+.flash-face{border:1px solid rgba(138,154,121,.24)!important}
+.flash-front:before,.flash-front:after,.flash-back:before,.flash-back:after{display:none!important}
+.flash-back{background:#1D281F!important}
+.flash-card.vocab-image-mode .flash-face.flash-front{padding:0!important;background:#141B16!important}
+.flash-card.vocab-image-mode .flash-front>.card-topline,
+.flash-card.vocab-image-mode .flash-front>.card-content,
+.flash-card.vocab-image-mode .flash-front>.card-bottom{display:none!important}
+.vocab-flash-visual{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#141B16;overflow:hidden}
+.vocab-flash-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.vocab-flash-visual img[hidden]{display:none!important}
+.vocab-flash-visual .mofira-photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#B7B3A5;background:#1D281F;font-size:13px}
+.vocab-photo-hint{display:none!important}
+.flash-card.vocab-image-mode.vocab-empty-level .flash-front{background:#1D281F!important}
+.dictionary-item.is-vocabulary{display:grid!important;grid-template-columns:88px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:10px 0!important;border:0!important;border-bottom:1px solid rgba(236,239,234,.09)!important;border-radius:0!important;background:transparent!important}
+.dictionary-thumb{position:relative;display:block;width:88px;height:88px;overflow:hidden;border-radius:12px;background:#1D281F;flex:0 0 88px}
+.dictionary-thumb img{width:100%;height:100%;object-fit:cover}
+.dictionary-thumb img[hidden]{display:none!important}
+.dictionary-thumb .mofira-photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:6px;text-align:center;color:#8A948B;background:#1D281F;font-size:9px;line-height:1.3}
+.dictionary-word-info{gap:5px;min-width:0}
+.dictionary-word-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+.dictionary-word-top b{font-size:18px!important;color:#F1EFE6!important;line-height:1.35}
+.dictionary-vocab-reading{display:block!important;width:100%;font:13px 'Noto Sans JP',sans-serif;color:#B7B3A5!important}
+.dictionary-vocab-reading[hidden]{display:none!important}
+.dictionary-type{margin-left:0!important;background:rgba(138,154,121,.12)!important;padding:3px 6px;border-radius:5px;font-size:8px!important;letter-spacing:.1px!important}
+.dictionary-meaning{font-size:12px!important;color:#D6D1C1!important;white-space:normal!important;overflow:visible!important}
+.dictionary-status{font-size:10px!important;color:#8C998D!important}
+.dictionary-chevron{color:#8A9A79!important}
+.dictionary-load-more{width:100%;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#141B16;color:#B7C3A4}
+#sheetImageWrap{display:flex;flex-direction:column;gap:10px;margin:14px 0 16px;overflow:visible}
+#sheetImage{width:100%;max-height:32vh;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#1D281F}
+#sheetImage[hidden]{display:none!important}
+#sheetImageWrap>.mofira-photo-placeholder{min-height:130px;display:grid;place-items:center;border-radius:14px;background:#1D281F;color:#879487;font-size:12px}
+.sheet-image-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sheet-gallery-item{margin:0;min-width:0}
+.sheet-gallery-item img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#1D281F}
+.sheet-gallery-item img[hidden]{display:none!important}
+.sheet-gallery-item figcaption{padding:5px 2px;color:#B7B3A5;font-size:10px}
+.bottom-sheet.is-vocabulary-detail{top:max(12px,env(safe-area-inset-top));bottom:0;width:min(100%,480px);max-height:none;height:auto;overflow-y:auto;padding:12px 20px calc(22px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#141B16!important}
+.sheet-entry-navigation{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 2px}
+.sheet-entry-navigation button{padding:10px 12px;border-radius:11px;background:#1D281F;color:#F1EFE6;font-size:11px}
+.sheet-entry-navigation button:disabled{opacity:.35}
+.sheet-entry-navigation span{font-size:10px;color:#8F9A90;font-variant-numeric:tabular-nums}
+.sheet-kanji-character-card{background:#1D281F!important;border-color:rgba(236,239,234,.09)!important}
+.sheet-reading-chip.is-used{background:rgba(138,154,121,.2)!important;border-color:#8A9A79!important}
+/* Settings: one vertical document, natural page scrolling, comfortable type */
+#page-settings.settings-page{display:block!important;height:auto!important;min-height:100%!important;overflow:visible!important}
+#page-settings .settings-grid{display:flex!important;flex-direction:column!important;gap:14px!important;flex:initial!important;min-height:0!important;grid-template-columns:1fr!important;grid-template-rows:auto!important}
+#page-settings .settings-grid>.settings-group,
+#page-settings .settings-grid .settings-group,
+#page-settings #mofiraAdvancedSettings>.settings-group{display:block;min-width:0!important;min-height:0!important;margin:0!important;padding:15px!important;border-radius:16px!important;overflow:visible!important;background:#141B16!important}
+#page-settings .settings-group-title{gap:10px!important;padding-bottom:12px!important;min-height:0!important}
+#page-settings .settings-group-icon{width:34px!important;height:34px!important;border-radius:10px!important}
+#page-settings .settings-group-title b{font-size:13px!important;white-space:normal!important}
+#page-settings .settings-group-title small{font-size:10px!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important}
+#page-settings .settings-group-body{display:flex;flex-direction:column;gap:10px}
+#page-settings .setting-row{min-height:48px!important;padding:10px 0!important;gap:12px!important;border-bottom:1px solid rgba(236,239,234,.07)}
+#page-settings .setting-copy b{font-size:12px!important;line-height:1.35!important}
+#page-settings .setting-copy small{font-size:10px!important;line-height:1.4!important}
+#page-settings .switch{width:42px!important;height:24px!important;padding:3px!important;flex:0 0 auto}
+#page-settings .switch span{width:18px!important;height:18px!important}
+#page-settings .switch.is-on span{transform:translateX(18px)!important}
+#page-settings .select-wrap select,#page-settings select,#page-settings input[type=range]{font-size:12px!important}
+#page-settings .mofira-setting-control{display:flex;flex-direction:column;gap:7px;padding:8px 0}
+#page-settings .mofira-setting-control>span b{font-size:12px}
+#page-settings .mofira-setting-control>span small{font-size:10px}
+#page-settings .mofira-setting-control select{width:100%;min-height:40px;padding:9px 11px;border-radius:10px;background:#1D281F;color:#F1EFE6;border:1px solid var(--line)}
+#page-settings .mofira-settings-section{margin-top:0}
+#page-settings .mofira-muted-note{font-size:11px;line-height:1.55;color:#B7B3A5}
+#page-settings .mofira-level-checks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#page-settings .mofira-level-checks label{display:flex;align-items:center;gap:5px;padding:8px 4px;border-radius:9px;background:#1D281F;font-size:11px}
+#page-settings .mofira-download-actions,#page-settings .mofira-import-actions,#page-settings .mofira-cache-level-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#page-settings .mofira-download-actions button,#page-settings .mofira-import-actions button,#page-settings .mofira-cache-level-actions button,#page-settings .mofira-outline-button,#page-settings .mofira-audit-panel button{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#1D281F;color:#F1EFE6;font-size:11px}
+#page-settings button:disabled{opacity:.35}
+#page-settings .mofira-progress-track{height:7px;border-radius:10px;background:#283529;overflow:hidden}
+#page-settings .mofira-progress-track>span{display:block;height:100%;background:#8A9A79;transition:width .2s}
+#page-settings .mofira-download-status,#page-settings .mofira-download-meta span,#page-settings .mofira-storage-summary small{font-size:10px;line-height:1.5;color:#A9A995}
+#page-settings .mofira-download-meta,#page-settings .mofira-storage-summary>div:first-child{display:flex;flex-direction:column;gap:4px}
+#page-settings .mofira-cache-level-actions>span{width:100%;font-size:10px;color:#A9A995}
+#page-settings .mofira-audit-panel{padding:12px;border-radius:12px;background:#1D281F;display:flex;flex-direction:column;gap:8px}
+#page-settings .mofira-audit-panel b{font-size:12px}
+#page-settings .mofira-audit-panel small{font-size:10px;line-height:1.5;color:#A9A995}
+#page-settings .mofira-audit-panel p{font-size:10px;line-height:1.5;color:#B7B3A5;margin:0}
+#page-settings .mofira-license-list article{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:5px;font-size:11px}
+#page-settings .mofira-license-list small{font-size:10px;color:#B7B3A5}
+#page-settings .mofira-license-list a{color:#B7C3A4;text-decoration:underline}
+#page-settings .settings-profile{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px;border-radius:13px}
+#page-settings .settings-profile .profile-copy b{font-size:12px}
+#page-settings .settings-profile .profile-copy small{font-size:10px}
+#page-settings .setting-note{font-size:10px!important;line-height:1.5!important;color:#A9A995!important}
+#mainContent.is-locked{overscroll-behavior:contain}
+/* Dokkai library cover cards and detail */
+.dokkai-reading-grid{grid-template-columns:1fr!important;gap:9px!important}
+.dokkai-reading-card{display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:stretch!important;gap:0 12px!important;min-height:130px!important;padding:10px!important;border-radius:14px!important;background:#141B16!important;text-align:left!important}
+.dokkai-card-cover{grid-column:1;grid-row:1;display:block;width:92px;height:112px;align-self:center;overflow:hidden;border-radius:9px;background:#1D281F}
+.dokkai-card-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.dokkai-card-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dokkai-card-copy .dokkai-card-top{font-size:8px;color:#9AAA9A}
+.dokkai-card-copy>b{font-size:12px;line-height:1.45;white-space:normal}
+.dokkai-card-copy>small{font-size:10px;color:#B7B3A5}
+.dokkai-card-copy .dokkai-card-jp{font-size:11px;color:#C4CEC4}
+.dokkai-card-copy .dokkai-card-bottom{font-size:9px;margin-top:auto}
+.dokkai-detail-view{padding-bottom:32px}
+.dokkai-detail-cover-frame{overflow:hidden;border-radius:18px;background:#1D281F;margin:14px 0}
+.dokkai-detail-cover-frame img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.dokkai-detail-nav{display:flex;justify-content:space-between;gap:8px}
+.dokkai-detail-heading h1{font-size:28px;line-height:1.45;margin:12px 0 4px}
+.dokkai-detail-heading h1 ruby rt{font-size:.42em;color:#B7C3A4}
+.dokkai-detail-furigana{font-size:10px;color:#91A091;margin:3px 0 8px}
+.dokkai-detail-heading h2{font-size:16px;line-height:1.4;color:#B7B3A5;margin:0 0 16px}
+.dokkai-detail-summary,.dokkai-detail-learning,.dokkai-detail-meta>div{background:#141B16;border:1px solid var(--line);border-radius:13px;padding:12px}
+.dokkai-detail-summary>span,.dokkai-detail-learning>span{font-size:8px;letter-spacing:1.1px;color:#A29F8D;font-weight:700}
+.dokkai-detail-summary p{font-size:12px;line-height:1.65;color:#DAD6C7;margin:8px 0 0}
+.dokkai-detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.dokkai-detail-meta>div{display:flex;flex-direction:column;gap:5px}
+.dokkai-detail-meta span{font-size:9px;color:#8D998F}
+.dokkai-detail-meta b{font-size:11px;color:#E1E7E0}
+.dokkai-detail-learning>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.dokkai-detail-learning>div>span{padding:7px 9px;border-radius:8px;background:#1D281F;color:#B8C5B8;font-size:10px}
+.dokkai-detail-progress{padding:14px 0}
+.dokkai-detail-progress>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#B7B3A5}
+.dokkai-detail-progress-track{height:6px;border-radius:8px;background:#283529;overflow:hidden;margin-top:9px}
+.dokkai-detail-progress-track>span{display:block;height:100%;background:#8A9A79}
+.dokkai-start-reading{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 17px;border:0;border-radius:12px;background:#3F6348;color:#F1EFE6;font-size:14px;font-weight:700}
+.dokkai-detail-note{font-size:10px;line-height:1.5;color:#A29F8D}
+/* Homepage additions */
+.mofira-home-jlpt{margin:12px 0 22px;padding:15px;border:1px solid var(--line);border-radius:16px}
+.mofira-home-jlpt-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mofira-home-jlpt-head h2{font-size:16px;margin:0}
+.mofira-home-jlpt-head>span{font:600 24px 'Noto Sans JP',sans-serif;color:#8A9A79}
+.mofira-home-level{display:grid;grid-template-columns:38px minmax(0,1fr);gap:5px 10px;align-items:center;padding:8px 0;border-top:1px solid rgba(236,239,234,.06)}
+.mofira-home-level>b{grid-row:1/3;color:#B7C3A4;font-size:11px}
+.mofira-home-level>span:nth-child(2){font-size:10px;color:#B7B3A5}
+.mofira-home-track{height:4px;background:#283529;border-radius:6px;overflow:hidden}
+.mofira-home-track i{display:block;height:100%;background:#8A9A79}
+#mofiraHomeFukushu{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#1D281F;color:#DDE5DC;font-size:11px}
+@media(max-width:360px){.dictionary-item.is-vocabulary{grid-template-columns:72px minmax(0,1fr) 12px!important}.dictionary-thumb{width:72px;height:72px}.dokkai-reading-card{grid-template-columns:78px minmax(0,1fr)!important}.dokkai-card-cover{width:78px;height:104px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* v2: remove inherited decorative motion and prevent the fixed canvas from widening small screens. */
+#nemophiliaParticles{display:none!important}
+html,body{overflow-x:hidden!important;max-width:100%;}
+#page-settings.settings-page{overflow:visible!important}
+#mainContent{overflow-x:hidden!important}
+#sheetImageWrap[hidden]{display:none!important}
+
+/* Final Subtle Forest guard: remove inherited glossy/gradient surfaces from the v1 shell. */
+*,*::before,*::after{background-image:none!important}
+.hero-card,.quick-card,.stat-card,.calendar-card,.tracking-card,.continue-card,.progress-orb,
+.settings-group,.settings-profile,.dictionary-item,.dictionary-kanji,.flash-face,.quiz-card,
+.reading-bookmark-row,.reading-home-continue,.confirm-modal,.toast,.modal-confirm,.sheet-meaning,
+.sheet-example,.mofira-settings-section,.mofira-home-jlpt{background-color:#141B16!important;box-shadow:none!important}
+.flash-back,.dictionary-thumb,.dokkai-card-cover,.dokkai-detail-cover-frame,.mofira-photo-placeholder{background-color:#1D281F!important}
+button,.calendar-day.is-selected,.dokkai-start-reading,.mofira-download-actions button{background-image:none!important}
+.chart-bar.has-data,.mofira-home-track i,.dokkai-detail-progress-track>span{background:#8A9A79!important;box-shadow:none!important}
+@media(min-width:520px){body{background-color:#0B100D!important}.app-shell{background:#0B100D!important}}
+.vocab-flash-visual{display:none!important}
+.flash-card.vocab-image-mode .vocab-flash-visual{display:grid!important}
+/* License and data-source directory: compact, readable, matte Subtle Forest surfaces. */
+#page-settings .mofira-license-list{display:flex;flex-direction:column;gap:18px;margin-top:12px}
+#page-settings .mofira-license-list section{display:flex;flex-direction:column;gap:8px}
+#page-settings .mofira-license-list section>h3{font:700 13px 'Manrope',sans-serif;color:#F1EFE6;margin:0 0 2px}
+#page-settings .mofira-license-list section>p{font-size:11px;line-height:1.65;color:#B7B3A5;margin:0}
+#page-settings .mofira-license-list article{padding:12px;background:#141B16;border:1px solid rgba(138,154,121,.18);border-radius:12px;gap:6px}
+#page-settings .mofira-license-list article>b{font-size:12px;color:#F1EFE6}
+#page-settings .mofira-license-list article>span{font-size:10px;line-height:1.55;color:#B9C2B8}
+#page-settings .mofira-license-list article>p{margin:2px 0;font-size:10px;color:#B98F52}
+#page-settings .mofira-license-list article>div{display:flex;gap:12px;flex-wrap:wrap}
+#page-settings .mofira-license-list article>small{font-size:10px;line-height:1.5;color:#98A497}
+
+/* =========================================================
+   MOFIRA 2.0 DEV.13 — FINAL THEME CONSISTENCY & UI POLISH
+   Subtle Forest is the interface system; Nemophila blue remains
+   reserved for the flower artwork itself, not interactive chrome.
+   ========================================================= */
+:root{
+  --bg:#0B100D;--bg2:#0B100D;
+  --surface:#141B16;--surface2:#1D281F;--surface3:#283529;
+  --text:#F1EFE6;--muted:#B7B3A5;--muted2:#8D9780;
+  --accent:#8A9A79;--accent2:#3F6348;
+  --accent-soft:rgba(138,154,121,.14);--accent-line:rgba(138,154,121,.32);
+  --cyan:#8A9A79;--violet:#B98F52;--pink:#B98F52;
+  --line:rgba(236,239,234,.10);--shadow:0 18px 42px rgba(0,0,0,.30);
+  --radius:18px;--ease:cubic-bezier(.22,.75,.22,1);
+  color-scheme:dark;accent-color:#8A9A79;
+}
+html,body{background:#0B100D!important;color:#F1EFE6!important}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.app-shell{background:#0B100D!important;border-color:rgba(236,239,234,.07)!important}
+.topbar{background:#0B100D!important;border-bottom:1px solid rgba(236,239,234,.08)!important}
+.topbar,.page,.main-content,.settings-page{color:#F1EFE6}
+::selection{background:rgba(138,154,121,.34);color:#F1EFE6}
+:focus-visible{outline:2px solid #8A9A79!important;outline-offset:3px!important}
+
+/* Shared surfaces: one clear hierarchy, no legacy navy cards or glossy gradients. */
+.hero-card,.quick-card,.stat-card,.calendar-card,.tracking-card,.continue-card,
+.progress-orb,.settings-group,.settings-profile,.dictionary-item,.dictionary-kanji,
+.flash-face,.quiz-card,.reading-bookmark-row,.reading-home-continue,.confirm-modal,
+.toast,.modal-confirm,.sheet-meaning,.sheet-example,.mofira-settings-section,
+.mofira-home-jlpt,.dokkai-reading-card,.dokkai-detail-summary,
+.dokkai-detail-meta>div,.dokkai-detail-learning,.bottom-sheet,.sheet-panel{
+  background-color:#141B16!important;
+  background-image:none!important;
+  border-color:rgba(236,239,234,.09)!important;
+  box-shadow:none!important;
+}
+.hero-card,.quick-card,.tracking-card,.continue-card,.settings-group,
+.dictionary-item,.dictionary-kanji,.quiz-card,.dokkai-reading-card{border-radius:16px}
+.flash-back,.dictionary-thumb,.dokkai-card-cover,.dokkai-detail-cover-frame,
+.mofira-photo-placeholder,.mofira-audit-panel,.mofira-level-checks label{
+  background-color:#1D281F!important;
+}
+
+/* Text roles and icons. */
+.eyebrow,.section-heading .eyebrow,.page-intro .eyebrow,.hero-level,
+.dokkai-detail-summary>span,.dokkai-detail-learning>span{color:#8A9A79!important}
+.muted,.setting-copy small,.settings-group-title small,.dokkai-card-copy>small,
+.dokkai-detail-note,.mofira-muted-note{color:#B7B3A5!important}
+.settings-group-icon,.sheet-reading,.sheet-reading-chip.is-used,
+.dictionary-type,.dictionary-thumb .mofira-photo-placeholder{color:#B7C3A4!important}
+
+/* Controls and interactive states. */
+button,.button,.btn,[role=button]{font-family:inherit}
+button:not(:disabled),.button:not(:disabled),.btn:not(:disabled){transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+button:not(:disabled):hover,.button:not(:disabled):hover,.btn:not(:disabled):hover{
+  border-color:rgba(138,154,121,.48)!important;
+}
+button:disabled,.button:disabled,.btn:disabled{opacity:.42;cursor:not-allowed}
+button.primary,.primary-button,.dokkai-start-reading,.setting-action-primary,
+#mofiraHomeFukushu{background:#3F6348!important;color:#F1EFE6!important;border:1px solid #657957!important;background-image:none!important}
+button.primary:hover,.primary-button:hover,.dokkai-start-reading:hover,
+.setting-action-primary:hover,#mofiraHomeFukushu:hover{background:#3E5943!important}
+button.secondary,.secondary-button,.mofira-outline-button,
+.mofira-download-actions button,.mofira-import-actions button,
+.mofira-cache-level-actions button,.mofira-audit-panel button,
+.dokkai-back-button,.dokkai-bookmark-button{
+  background:#1D281F!important;color:#F1EFE6!important;
+  border:1px solid rgba(236,239,234,.12)!important;background-image:none!important;
+}
+button.danger,.danger-button{background:#402A28!important;color:#F0DAD6!important;border-color:#71443F!important}
+button.success,.success-button{background:#294333!important;color:#DDE9DE!important;border-color:#496F52!important}
+button:active,.button:active,.btn:active{transform:translateY(1px)}
+input,select,textarea,.search-wrap,.select-wrap,.deck-switch{
+  background:#141B16!important;color:#F1EFE6!important;
+  border-color:rgba(236,239,234,.13)!important;box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:#8D9780!important;opacity:1}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:#8A9A79!important}
+select option{background:#141B16;color:#F1EFE6}
+.nav-item{color:#B7B3A5!important}
+.nav-item.active{color:#F1EFE6!important}
+.nav-item.active .nav-icon{background:#3F6348!important;border:1px solid rgba(138,154,121,.42)!important;color:#F1EFE6!important}
+.nav-item.active .nav-icon svg{color:#F1EFE6!important;stroke:#F1EFE6!important}
+.bottom-nav{background:rgba(10,12,11,.97)!important;border:1px solid rgba(236,239,234,.10)!important;box-shadow:0 8px 26px rgba(0,0,0,.28)!important}
+.switch.is-on{background:#657957!important;border-color:#8A9A79!important}
+.switch.is-on span{background:#F1EFE6!important}
+
+/* Progress, charts, badges and selection indicators. */
+.progress-track,.mofira-progress-track,.dokkai-detail-progress-track,
+.mofira-home-track,.chart-track{background:#283529!important}
+.progress-track>span,.mofira-progress-track>span,.dokkai-detail-progress-track>span,
+.mofira-home-track i,.chart-bar.has-data{background:#8A9A79!important;box-shadow:none!important}
+.nav-item.active .nav-icon,.calendar-day.is-selected,.deck-option.active,
+.filter-chip.active,.dokkai-filter.active,.segmented-option.active{
+  background-color:#3F6348!important;border-color:#8A9A79!important;color:#F1EFE6!important;
+}
+.badge,.tag,.dictionary-type{background:rgba(138,154,121,.14)!important;color:#B9C9B9!important;border-color:rgba(138,154,121,.25)!important}
+
+/* Flashcards and dictionary. */
+.flash-card,.flash-face{border-color:rgba(236,239,234,.10)!important}
+.flash-card.vocab-image-mode .flash-face.flash-front{background:#141B16!important}
+.flash-back{background:#1D281F!important}
+.dictionary-item.is-vocabulary{background:transparent!important;border-bottom-color:rgba(236,239,234,.09)!important}
+.dictionary-thumb{border:1px solid rgba(236,239,234,.08)!important}
+.dictionary-type{background:rgba(138,154,121,.13)!important}
+.bottom-sheet.is-vocabulary-detail{background:#141B16!important;border:1px solid rgba(236,239,234,.12)!important}
+.sheet-entry-navigation button,.sheet-kanji-character-card{background:#1D281F!important;color:#F1EFE6!important}
+
+/* Dokkai cards: calm editorial list, clear image/text rhythm. */
+.dokkai-reading-grid{display:grid;grid-template-columns:1fr!important;gap:10px!important}
+.dokkai-reading-card{grid-template-columns:96px minmax(0,1fr)!important;min-height:132px!important;padding:10px!important;gap:0 13px!important;align-items:center!important}
+.dokkai-card-cover{width:96px!important;height:112px!important;border-radius:11px!important;overflow:hidden!important}
+.dokkai-card-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.dokkai-card-copy{gap:6px!important;min-width:0}
+.dokkai-card-copy>b{font-size:13px!important;line-height:1.45!important}
+.dokkai-detail-cover-frame{border:1px solid rgba(236,239,234,.10)!important}
+.dokkai-detail-summary,.dokkai-detail-learning,.dokkai-detail-meta>div{border-color:rgba(236,239,234,.09)!important}
+.dokkai-detail-meta{gap:9px!important}
+.dokkai-detail-meta>div{min-height:66px}
+
+/* Settings and homepage spacing: comfortable, single-column, never cramped. */
+#page-settings.settings-page{display:block!important;overflow:visible!important;height:auto!important;min-height:100%!important;padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+#page-settings .settings-grid{display:flex!important;flex-direction:column!important;gap:14px!important;min-height:0!important}
+#page-settings .settings-grid>.settings-group,
+#page-settings .settings-grid .settings-group,
+#page-settings #mofiraAdvancedSettings>.settings-group{width:100%;min-width:0!important;padding:16px!important;border-radius:16px!important;overflow:visible!important}
+#page-settings .settings-group-title{gap:11px!important;padding-bottom:13px!important}
+#page-settings .settings-group-title b{font-size:13px!important;line-height:1.35!important}
+#page-settings .settings-group-title small{font-size:10.5px!important;line-height:1.5!important}
+#page-settings .setting-row{min-height:50px!important;padding:11px 0!important;gap:13px!important}
+#page-settings .setting-copy b{font-size:12px!important;line-height:1.4!important}
+#page-settings .setting-copy small{font-size:10px!important;line-height:1.5!important}
+#page-settings .mofira-setting-control select{background:#1D281F!important;border-color:rgba(236,239,234,.12)!important}
+#page-settings .mofira-license-list article{background:#141B16!important;border-color:rgba(138,154,121,.18)!important}
+#page-settings .mofira-license-list a{color:#B9C9B9!important}
+#page-settings .settings-footer{margin-top:18px}
+#mainContent{scrollbar-width:thin;scrollbar-color:#3F6348 #0B100D}
+#mainContent.is-locked{overscroll-behavior:contain}
+.mofira-home-jlpt{padding:16px!important;margin:14px 0 22px!important}
+.mofira-home-level{padding:10px 0!important}
+
+/* Nemophila is the brand artwork; interface surfaces remain forest-neutral. */
+.brand-mark,.about-project-mark,.welcome-brand-mark{background:#141B16!important;border-color:rgba(138,154,121,.26)!important;box-shadow:none!important}
+
+@media(max-width:380px){
+  .dokkai-reading-card{grid-template-columns:80px minmax(0,1fr)!important;min-height:116px!important;gap:0 10px!important}
+  .dokkai-card-cover{width:80px!important;height:100px!important}
+  #page-settings .settings-grid>.settings-group{padding:13px!important}
+}
+@media(min-width:520px){body{background:#0B100D!important}.app-shell{background:#0B100D!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* DEV.13 layout finish: natural reading/settings scroll, balanced surfaces and no decorative gradient chrome. */
+body::before,body::after,.app-shell::before,.app-shell::after{background-image:none!important}
+body{background:#0B100D!important;background-image:none!important}
+.topbar,.main-content,.page,.settings-page{background-color:transparent!important;background-image:none!important}
+.hero-card,.stat-card,.quick-card,.calendar-card,.calendar-selection,.tracking-card,
+.daily-target-card,.deck-switch,.deck-tab.active,.control-square,.sound-card-button,
+.secondary-action,.primary-action,.quiz-mode,.quiz-filter-panel,.quiz-card,.quiz-option,
+.quiz-complete,.wrong-review,.settings-about,.settings-profile,.settings-group,
+.focus-mode-switch,.account-avatar,.bottom-nav,.nav-item.active .nav-icon,
+.welcome-dialog,.backup-actions button,.reading-home-card,.reading-home-continue,
+.dokkai-discovery-panel,.dokkai-lesson-block,.dokkai-quiz-card,.dokkai-result-card,
+.detail-back-button,.detail-action-button,.fukushu-filter.active,.fukushu-item,
+.sheet-kanji-character-card,.sheet-reading-chip.is-used,.dokkai-detail-meta>div{
+  background-image:none!important;
+}
+.hero-card,.stat-card,.quick-card,.calendar-card,.tracking-card,.daily-target-card,
+.deck-switch,.quiz-card,.quiz-complete,.settings-about,.settings-profile,
+.settings-group,.bottom-nav,.welcome-dialog,.reading-home-card,.reading-home-continue,
+.dokkai-discovery-panel,.dokkai-lesson-block,.dokkai-quiz-card,.dokkai-result-card{
+  border-color:rgba(236,239,234,.09)!important;
+}
+.hero-card,.stat-card,.quick-card,.calendar-card,.tracking-card,.daily-target-card,
+.settings-group,.settings-profile,.reading-home-card,.dokkai-discovery-panel,
+.dokkai-lesson-block,.dokkai-quiz-card,.dokkai-result-card{background-color:#141B16!important}
+.deck-switch,.quiz-option,.detail-action-button,.fukushu-item,.sheet-kanji-character-card{background-color:#1D281F!important}
+.primary-action,.quiz-typing button,.quiz-next-button,.dokkai-finish-button,.welcome-primary{background:#3F6348!important;color:#F1EFE6!important}
+.primary-action:hover,.quiz-typing button:hover,.quiz-next-button:hover,.dokkai-finish-button:hover,.welcome-primary:hover{background:#3E5943!important}
+.local-badge{color:#B7B3A5!important}
+.settings-grid .setting-row{min-height:48px!important;padding:9px 0!important}
+.settings-grid .setting-copy b{font-size:10px!important;line-height:1.35!important}
+.settings-grid .setting-copy small{font-size:9px!important;line-height:1.45!important}
+.settings-grid .setting-note{font-size:9px!important;line-height:1.5!important}
+.settings-grid .switch{width:38px!important;height:22px!important}
+.settings-grid .switch span{width:14px!important;height:14px!important}
+.settings-grid .switch.is-on span{transform:translateX(16px)!important}
+#page-settings .settings-grid{gap:12px!important}
+#page-settings .settings-grid>.settings-group{padding:15px!important}
+#page-settings .settings-group-title b{font-size:12px!important}
+#page-settings .settings-group-title small{font-size:9px!important;white-space:normal!important}
+#page-settings .settings-page{overflow:visible!important}
+#mainContent{overscroll-behavior-y:contain;scrollbar-width:thin}
+#mainContent.is-locked{overflow:hidden!important}
+#mainContent:not(.is-locked){overflow-y:auto!important;touch-action:pan-y}
+@media(max-width:380px){
+  .app-shell{padding-left:15px!important;padding-right:15px!important}
+  .dokkai-reading-card{grid-template-columns:84px minmax(0,1fr)!important;min-height:116px!important;gap:0 10px!important}
+  .dokkai-card-cover{width:84px!important;height:100px!important}
+  #page-settings .settings-grid>.settings-group{padding:13px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* DEV.14 interaction polish: the Settings page must obey hidden, and scroll as its own page. */
+#mainContent > #page-settings.settings-page[hidden] { display:none!important; }
+#mainContent > .page[hidden] { display:none!important; }
+#page-settings.settings-page:not([hidden]) { display:block!important; height:auto!important; min-height:100%!important; overflow:visible!important; }
+#page-settings .settings-grid { display:flex!important; flex-direction:column!important; gap:16px!important; min-height:0!important; overflow:visible!important; }
+#page-settings .settings-grid > .settings-group,
+#page-settings .settings-grid #mofiraAdvancedSettings,
+#page-settings #mofiraAdvancedSettings > .settings-group { width:100%; min-width:0!important; overflow:visible!important; }
+#page-settings #mofiraAdvancedSettings { display:flex; flex-direction:column; gap:16px; width:100%; }
+#page-settings .settings-group { margin:0!important; }
+#page-settings .settings-intro { margin:0 0 20px!important; }
+#page-settings .settings-profile { margin:0 0 16px!important; }
+#page-settings .settings-footer { margin:20px 0 10px!important; }
+#mainContent:not(.is-locked) { overflow-y:auto!important; overflow-x:hidden!important; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+#mainContent.is-locked { overflow:hidden!important; }
+
+/* Top-right focus selector: explicit mode menu, never cycle on tap. */
+.topbar { position:relative; z-index:40; overflow:visible; }
+.topbar-actions { position:relative; z-index:41; }
+.focus-mode-wrap { position:relative; display:flex; align-items:center; }
+.focus-mode-switch { min-width:118px; max-width:154px; height:42px; padding:5px 9px; border:1px solid rgba(138,154,121,.24); border-radius:13px; background:#141B16!important; box-shadow:none!important; }
+.focus-mode-switch:hover,.focus-mode-wrap.is-open .focus-mode-switch { border-color:rgba(138,154,121,.55)!important; background:#1D281F!important; }
+.focus-mode-switch>svg { transition:transform .18s ease; }
+.focus-mode-wrap.is-open .focus-mode-switch>svg { transform:rotate(180deg); }
+.focus-mode-copy small { font-size:7px!important; letter-spacing:1px; }
+.focus-mode-copy b { font-size:10px!important; }
+.focus-mode-menu[hidden] { display:none!important; }
+.focus-mode-menu { position:absolute; z-index:100; top:calc(100% + 9px); right:0; width:min(286px,calc(100vw - 34px)); padding:9px; border:1px solid rgba(138,154,121,.28); border-radius:17px; background:#141B16; box-shadow:0 18px 48px rgba(0,0,0,.48); display:flex; flex-direction:column; gap:5px; transform-origin:top right; animation:focusMenuIn .16s ease-out; }
+.focus-mode-menu-heading { display:flex; flex-direction:column; gap:3px; padding:7px 9px 9px; border-bottom:1px solid rgba(236,239,234,.08); margin-bottom:2px; }
+.focus-mode-menu-heading>b { color:#F1EFE6; font-size:12px; font-weight:700; }
+.focus-mode-menu-heading>small { color:#B7B3A5; font-size:10px; line-height:1.4; }
+.focus-mode-option { width:100%; min-height:60px; padding:8px 9px; display:grid; grid-template-columns:34px minmax(0,1fr) 18px; align-items:center; gap:9px; border:1px solid transparent!important; border-radius:11px; background:transparent!important; color:#F1EFE6; text-align:left; cursor:pointer; }
+.focus-mode-option:hover,.focus-mode-option:focus-visible { background:#1D281F!important; border-color:rgba(138,154,121,.18)!important; outline-offset:1px; }
+.focus-mode-option[aria-checked="true"] { background:rgba(52,75,57,.42)!important; border-color:rgba(138,154,121,.38)!important; }
+.focus-mode-option-symbol { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:#1D281F; color:#B9C9B9; font:600 16px 'Noto Sans JP',sans-serif; }
+.focus-mode-option-copy { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.focus-mode-option-copy>b { color:#F1EFE6; font-size:11px; line-height:1.25; }
+.focus-mode-option-copy>small { color:#B7B3A5; font-size:9px; line-height:1.4; white-space:normal; }
+.focus-mode-option-check { color:#B98F52; font-size:14px; font-weight:800; opacity:0; text-align:center; }
+.focus-mode-option[aria-checked="true"] .focus-mode-option-check { opacity:1; }
+@keyframes focusMenuIn { from { opacity:0; transform:translateY(-5px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+/* Consistent vertical rhythm across the primary learning screens. */
+.main-content { scroll-padding-top:14px; scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+.page-intro { margin-bottom:22px!important; }
+.page-intro h1 { line-height:1.16; }
+.page-intro>.muted { line-height:1.55; }
+#page-home .welcome-row { margin-bottom:20px; }
+#page-home .hero-card { margin-bottom:22px; }
+#page-home .stat-grid { gap:12px; margin-bottom:24px; }
+#page-home .quick-grid { gap:12px; margin-bottom:24px; }
+#page-home .activity-card { margin-bottom:24px; }
+#page-dictionary .page-intro,#page-dokkai .page-intro { margin-bottom:20px!important; }
+#page-dictionary .dictionary-toolbar,#page-dokkai .dokkai-discovery-panel { margin-bottom:16px; }
+#page-flashcard .page-intro { margin-bottom:14px!important; }
+#page-quiz .page-intro { margin-bottom:18px!important; }
+#page-flashcard .flash-deck-toolbar,#page-flashcard .flash-session-line { margin-bottom:12px; }
+#page-flashcard .flash-actions { gap:12px; }
+#page-quiz .quiz-mode-grid { gap:9px!important; margin-bottom:15px!important; }
+#page-quiz .quiz-card { margin-top:12px; }
+#page-dokkai .dokkai-reading-grid { gap:12px!important; }
+#page-dokkai .dokkai-reading-card { margin:0!important; }
+.page-bottom-space { height:24px!important; }
+@media(max-width:380px){
+  .topbar-actions { gap:6px; }
+  .focus-mode-switch { min-width:98px; height:39px; padding:4px 7px; gap:5px; }
+  .focus-mode-symbol { width:23px; height:23px; }
+  .focus-mode-copy small { font-size:6px!important; }
+  .focus-mode-copy b { font-size:9px!important; }
+  .focus-mode-menu { width:min(276px,calc(100vw - 26px)); }
+  #page-settings .settings-grid { gap:12px!important; }
+  #page-settings .settings-group { padding:13px!important; }
+}
+@media(prefers-reduced-motion:reduce){.focus-mode-menu{animation:none!important}.focus-mode-switch>svg{transition:none!important}}
+
+@media(max-width:350px){
+  .app-shell{padding-left:11px!important;padding-right:11px!important}
+  .topbar-actions{gap:5px}
+  .focus-mode-switch{min-width:82px;width:82px;height:37px;padding:3px 5px;gap:4px}
+  .focus-mode-symbol{width:20px;height:20px;font-size:10px}
+  .focus-mode-copy small{display:none!important}
+  .focus-mode-copy b{font-size:8px!important}
+  .focus-mode-switch>svg{width:8px;height:8px}
+}
+
+/* ==========================================================
+   DEV.15 — UNIFIED PICKERS, SCROLLBAR-FREE SURFACES & UI RHYTHM
+   ========================================================== */
+:root{
+  --mofira-bg:#0B100D;
+  --mofira-surface:#141B16;
+  --mofira-card:#1D281F;
+  --mofira-primary:#3F6348;
+  --mofira-sage:#8A9A79;
+  --mofira-brass:#B98F52;
+  --mofira-text:#F1EFE6;
+  --mofira-muted:#B7B3A5;
+  --mofira-line:rgba(236,239,234,.10);
+  --mofira-line-accent:rgba(138,154,121,.27);
+  --mofira-ease:cubic-bezier(.22,.75,.22,1);
+}
+
+/* Scroll remains fully usable; only the visual scrollbar track/thumb is removed. */
+*,*::before,*::after{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+*::-webkit-scrollbar,*::-webkit-scrollbar-track,*::-webkit-scrollbar-thumb{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  background:transparent!important;
+  border:0!important;
+}
+html,body,#mainContent,.main-content,.page,.settings-page,
+.dokkai-view,.notification-list,.bottom-sheet,.mofira-picker-menu{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#mainContent::-webkit-scrollbar,
+.main-content::-webkit-scrollbar,.page::-webkit-scrollbar,.settings-page::-webkit-scrollbar,
+.dokkai-view::-webkit-scrollbar,.notification-list::-webkit-scrollbar,
+.bottom-sheet::-webkit-scrollbar,.mofira-picker-menu::-webkit-scrollbar{display:none!important}
+#mainContent{scrollbar-color:transparent transparent!important;scrollbar-gutter:auto!important}
+
+/* Native selects continue to own the value/events; the visible control is a styled combobox. */
+.mofira-native-select{
+  position:absolute!important;
+  width:1px!important;height:1px!important;min-width:1px!important;min-height:1px!important;
+  padding:0!important;margin:0!important;border:0!important;opacity:0!important;
+  overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;
+  white-space:nowrap!important;pointer-events:none!important;
+}
+.mofira-picker-host{position:relative;display:block;width:100%;min-width:0;max-width:100%;}
+.mofira-picker-field{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%;color:var(--mofira-muted);}
+.mofira-picker-caption{display:block;min-width:0;color:#B7C3A4;font-size:9px;font-weight:750;line-height:1.35;letter-spacing:.45px;}
+.mofira-picker{position:relative;display:block;width:100%;min-width:0;}
+.mofira-picker-trigger{
+  width:100%;min-width:0;min-height:40px;padding:8px 11px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid rgba(138,154,121,.25)!important;border-radius:12px!important;
+  background:#141B16!important;color:#F1EFE6!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.025)!important;
+  font:650 11px/1.3 'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+  text-align:left;white-space:normal;cursor:pointer;
+  transition:background .18s var(--mofira-ease),border-color .18s var(--mofira-ease),transform .18s var(--mofira-ease),box-shadow .18s var(--mofira-ease);
+}
+.mofira-picker-trigger:hover,.mofira-picker.is-open .mofira-picker-trigger{
+  border-color:rgba(138,154,121,.56)!important;background:#1D281F!important;
+  box-shadow:0 0 0 3px rgba(138,154,121,.075)!important;
+}
+.mofira-picker-trigger:active{transform:translateY(1px)}
+.mofira-picker-trigger:focus-visible{outline:2px solid #8A9A79!important;outline-offset:3px;}
+.mofira-picker-trigger:disabled{opacity:.45;cursor:not-allowed}
+.mofira-picker-current{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mofira-picker-caret{flex:0 0 auto;color:#B98F52;font:700 15px/1 'Manrope',sans-serif;transition:transform .2s var(--mofira-ease);}
+.mofira-picker.is-open .mofira-picker-caret{transform:rotate(180deg)}
+.mofira-picker-menu{
+  position:fixed;z-index:10050;isolation:isolate;
+  display:flex;flex-direction:column;gap:5px;
+  max-width:calc(100vw - 24px);max-height:min(390px,58dvh);overflow:auto;
+  padding:9px;border:1px solid rgba(138,154,121,.30);border-radius:17px;
+  background:rgba(21,26,23,.985);color:#F1EFE6;
+  box-shadow:0 20px 54px rgba(0,0,0,.54),0 5px 18px rgba(0,0,0,.24);
+  transform-origin:top center;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.mofira-picker-menu[hidden]{display:none!important}
+.mofira-picker-menu.is-open{animation:mofiraPickerIn .18s var(--mofira-ease) both}
+.mofira-picker-menu.opens-up{transform-origin:bottom center}
+.mofira-picker-heading{display:flex;flex-direction:column;gap:3px;padding:7px 9px 10px;border-bottom:1px solid rgba(236,239,234,.09);margin-bottom:2px;}
+.mofira-picker-heading>b{color:#F1EFE6;font-size:12px;font-weight:750;line-height:1.3;}
+.mofira-picker-heading>small{color:#B7B3A5;font-size:10px;line-height:1.45;white-space:normal;}
+.mofira-picker-options{display:flex;flex-direction:column;gap:4px;min-height:0;overflow:visible;}
+.mofira-picker-option{
+  width:100%;min-height:43px;padding:8px 10px;
+  display:grid;grid-template-columns:15px minmax(0,1fr) 18px;align-items:center;gap:8px;
+  border:1px solid transparent!important;border-radius:11px!important;
+  background:transparent!important;color:#F1EFE6!important;
+  text-align:left;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.mofira-picker-option:hover,.mofira-picker-option:focus-visible{
+  background:#1D281F!important;border-color:rgba(138,154,121,.20)!important;outline:0;
+}
+.mofira-picker-option:focus-visible{box-shadow:0 0 0 2px rgba(138,154,121,.32)!important}
+.mofira-picker-option:active{transform:scale(.992)}
+.mofira-picker-option.is-selected,.mofira-picker-option[aria-selected="true"]{
+  background:rgba(52,75,57,.48)!important;border-color:rgba(138,154,121,.43)!important;
+}
+.mofira-picker-option:disabled{opacity:.4;cursor:not-allowed}
+.mofira-picker-option-mark{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:rgba(138,154,121,.14);color:#8A9A79;font-size:13px;line-height:1;}
+.mofira-picker-option.is-selected .mofira-picker-option-mark{background:#3F6348;color:#DCE7DC}
+.mofira-picker-option-label{min-width:0;color:#F1EFE6;font-size:11px;font-weight:650;line-height:1.35;white-space:normal;}
+.mofira-picker-option-check{color:#B98F52;font-size:14px;font-weight:800;opacity:0;text-align:center;}
+.mofira-picker-option.is-selected .mofira-picker-option-check{opacity:1}
+@keyframes mofiraPickerIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Flashcard, quiz, Dokkai and dictionary selectors share one field rhythm. */
+.lesson-select-wrap.mofira-picker-field{gap:4px;min-width:108px;}
+.lesson-select-wrap.mofira-picker-field>.mofira-picker-caption{font-size:8px;letter-spacing:.7px;text-transform:uppercase;}
+.lesson-select-wrap .mofira-picker-trigger{min-height:38px;padding:7px 9px;font-size:10px;}
+.lesson-select-wrap:after,.dictionary-lesson-wrap:after{display:none!important;content:none!important}
+.dictionary-lesson-wrap.mofira-picker-field{align-self:stretch;min-width:0;display:flex;justify-content:flex-end;}
+.dictionary-lesson-wrap .mofira-picker-host{height:100%;}
+.dictionary-lesson-wrap .mofira-picker,.dictionary-lesson-wrap .mofira-picker-trigger{height:100%;}
+.dictionary-lesson-wrap .mofira-picker-trigger{min-height:40px;padding:8px 12px;font-size:10px;}
+.dokkai-filter-grid>.mofira-picker-field{min-width:0;gap:5px;color:#B7C3A4;font-size:9px;font-weight:750;}
+.dokkai-filter-grid>.mofira-picker-field>.mofira-picker-caption{font-size:9px;}
+.dokkai-filter-grid .mofira-picker-trigger{min-height:39px;padding:8px 9px;font-size:10px;}
+.page[data-page="quiz"] .quiz-filter-panel>.mofira-picker-host{grid-column:2;grid-row:1/span 2;align-self:stretch;min-width:116px;}
+.page[data-page="quiz"] .quiz-filter-panel>.mofira-picker-host .mofira-picker,
+.page[data-page="quiz"] .quiz-filter-panel>.mofira-picker-host .mofira-picker-trigger{height:100%;}
+.page[data-page="quiz"] .quiz-filter-panel>.mofira-picker-host .mofira-picker-trigger{min-height:42px;font-size:10px;}
+.select-wrap{position:relative;display:block;min-width:112px;}
+.select-wrap>span{display:none!important}
+.select-wrap .mofira-picker-trigger{min-height:40px;font-size:10px;}
+#page-settings .mofira-setting-control.mofira-picker-field{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(126px,42%);align-items:center;gap:12px!important;padding:11px 0!important;border-bottom:1px solid rgba(236,239,234,.075);}
+#page-settings .mofira-setting-control>span{display:flex;flex-direction:column;gap:4px;min-width:0;}
+#page-settings .mofira-setting-control>span b{font-size:12px!important;line-height:1.35!important;color:#F1EFE6}
+#page-settings .mofira-setting-control>span small{font-size:10px!important;line-height:1.45!important;color:#B7B3A5}
+#page-settings .mofira-setting-control .mofira-picker-trigger{min-height:42px;font-size:10px;}
+
+/* Settings: one visual language, legible copy, generous but controlled spacing. */
+#page-settings.settings-page:not([hidden]){display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:15px 0 calc(124px + env(safe-area-inset-bottom))!important;}
+#page-settings .settings-intro{margin:0 0 17px!important;padding:0 2px;}
+#page-settings .settings-intro .eyebrow{font-size:9px!important;letter-spacing:1.6px!important;margin-bottom:6px!important;}
+#page-settings .settings-intro h1{font-size:29px!important;line-height:1.15!important;letter-spacing:-.8px!important;}
+#page-settings .settings-intro>.muted{margin-top:7px!important;font-size:11px!important;line-height:1.55!important;color:#B7B3A5!important;}
+#page-settings .settings-profile{
+  min-height:68px!important;margin:0 0 19px!important;padding:12px 13px!important;gap:11px!important;
+  border:1px solid rgba(138,154,121,.22)!important;border-radius:17px!important;
+  background:#141B16!important;box-shadow:inset 0 1px rgba(255,255,255,.025)!important;
+}
+#page-settings .profile-symbol{width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:13px!important;background:#1D281F!important;color:#DDE7DC!important;font-size:14px!important;}
+#page-settings .profile-copy{display:flex;flex-direction:column;gap:4px;min-width:0;}
+#page-settings .profile-copy b{font-size:13px!important;line-height:1.3!important;color:#F1EFE6!important;}
+#page-settings .profile-copy small{font-size:10px!important;line-height:1.4!important;color:#B7B3A5!important;}
+#page-settings .profile-edit-button{min-height:34px!important;padding:0 12px!important;border:1px solid rgba(138,154,121,.26)!important;border-radius:10px!important;background:#1D281F!important;color:#DDE7DC!important;font-size:10px!important;}
+#page-settings .local-badge{font-size:8px!important;letter-spacing:.9px!important;color:#B7C3A4!important;}
+#page-settings .settings-grid{display:flex!important;flex-direction:column!important;gap:14px!important;min-height:0!important;overflow:visible!important;}
+#page-settings .settings-grid>.settings-group,
+#page-settings #mofiraAdvancedSettings>.settings-group{
+  width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:16px!important;border:1px solid rgba(236,239,234,.09)!important;border-radius:18px!important;
+  background:#141B16!important;background-image:none!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important;overflow:visible!important;
+}
+#page-settings .settings-grid>.settings-group:nth-of-type(2n),
+#page-settings #mofiraAdvancedSettings>.settings-group:nth-of-type(2n){background:#171D18!important;border-color:rgba(138,154,121,.15)!important;}
+#page-settings .settings-group-title{display:flex!important;align-items:center!important;gap:12px!important;min-height:46px!important;padding:0 0 12px!important;margin:0 0 8px!important;border-bottom:1px solid rgba(236,239,234,.085)!important;}
+#page-settings .settings-group-icon{display:grid!important;place-items:center!important;width:35px!important;height:35px!important;flex:0 0 35px!important;border:1px solid rgba(138,154,121,.17)!important;border-radius:11px!important;background:#1D281F!important;color:#B8C9B8!important;font-size:13px!important;font-weight:700!important;}
+#page-settings .settings-group-icon svg{width:17px!important;height:17px!important;}
+#page-settings .settings-group-title>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0;}
+#page-settings .settings-group-title b{font-size:13px!important;line-height:1.35!important;letter-spacing:-.1px!important;color:#F1EFE6!important;}
+#page-settings .settings-group-title small{font-size:10px!important;line-height:1.45!important;white-space:normal!important;color:#B7B3A5!important;}
+#page-settings .settings-group-body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:8px!important;min-height:0!important;overflow:visible!important;}
+#page-settings .settings-grid .setting-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-height:58px!important;padding:10px 0!important;border-bottom:1px solid rgba(236,239,234,.07)!important;flex:0 0 auto!important;}
+#page-settings .settings-grid .setting-copy{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important;}
+#page-settings .settings-grid .setting-copy b{font-size:12px!important;line-height:1.4!important;color:#F1EFE6!important;}
+#page-settings .settings-grid .setting-copy small{font-size:10px!important;line-height:1.5!important;color:#B7B3A5!important;}
+#page-settings .settings-grid .switch{width:42px!important;height:24px!important;flex:0 0 42px!important;padding:2px!important;border:1px solid rgba(138,154,121,.30)!important;border-radius:999px!important;background:#1D281F!important;}
+#page-settings .settings-grid .switch span{width:18px!important;height:18px!important;border-radius:50%!important;background:#B7B3A5!important;transition:transform .2s var(--mofira-ease)!important;}
+#page-settings .settings-grid .switch.is-on{background:#3F6348!important;border-color:#8A9A79!important;box-shadow:inset 0 1px rgba(255,255,255,.05)!important;}
+#page-settings .settings-grid .switch.is-on span{transform:translateX(18px)!important;background:#F1EFE6!important;}
+#page-settings .settings-grid .setting-note{display:flex!important;align-items:flex-start!important;gap:8px!important;margin:4px 0 0!important;padding:10px 0 0!important;border-top:1px solid rgba(236,239,234,.07)!important;color:#B7B3A5!important;font-size:10px!important;line-height:1.55!important;}
+#page-settings .settings-grid .setting-note svg{width:15px!important;height:15px!important;flex:0 0 15px!important;color:#8A9A79!important;}
+#page-settings .storage-usage{padding:10px 0!important;}
+#page-settings .storage-usage>div:first-child span{font-size:9px!important;letter-spacing:1.1px!important;color:#B7B3A5!important;}
+#page-settings .storage-usage>div:first-child b{font-size:13px!important;color:#F1EFE6!important;}
+#page-settings .storage-track{height:6px!important;margin:9px 0!important;background:#283529!important;border-radius:99px!important;overflow:hidden;}
+#page-settings .storage-track span{background:#8A9A79!important;border-radius:99px!important;}
+#page-settings .storage-usage>small{font-size:10px!important;line-height:1.5!important;color:#B7B3A5!important;}
+#page-settings .backup-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:8px 0!important;}
+#page-settings .backup-actions button{min-height:42px!important;border:1px solid rgba(138,154,121,.22)!important;border-radius:12px!important;background:#1D281F!important;color:#F1EFE6!important;font-size:11px!important;font-weight:700!important;}
+#page-settings .danger-row{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:60px!important;margin:5px 0 0!important;padding:10px 0 0!important;border:0!important;border-top:1px solid rgba(236,239,234,.08)!important;background:transparent!important;text-align:left!important;}
+#page-settings .danger-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:10px!important;background:rgba(110,65,57,.18)!important;color:#C89A8D!important;}
+#page-settings .danger-row b{font-size:11px!important;color:#E7D5D0!important;}
+#page-settings .danger-row small{font-size:9px!important;line-height:1.4!important;color:#B7B3A5!important;}
+#page-settings .settings-about{
+  min-height:0!important;margin:18px 0 6px!important;padding:15px!important;
+  border:1px solid rgba(138,154,121,.22)!important;border-radius:18px!important;
+  background:#171D18!important;background-image:none!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;
+}
+#page-settings .about-project-head{display:flex!important;align-items:center!important;gap:11px!important;flex-wrap:wrap!important;}
+#page-settings .about-project-mark{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:13px!important;overflow:hidden!important;}
+#page-settings .about-project-mark img{width:100%;height:100%;object-fit:cover;}
+#page-settings .about-project-title{display:flex!important;flex:1 1 145px!important;min-width:0!important;flex-direction:column!important;gap:3px!important;}
+#page-settings .about-project-title small{font-size:8px!important;letter-spacing:.9px!important;line-height:1.4!important;color:#B7B3A5!important;}
+#page-settings .about-project-title b{font-size:14px!important;line-height:1.3!important;color:#F1EFE6!important;}
+#page-settings .about-project-title b i{font-size:10px!important;color:#B7C3A4!important;font-style:normal!important;font-weight:500!important;}
+#page-settings .about-project-title em{font-size:9px!important;line-height:1.4!important;color:#B7B3A5!important;}
+#page-settings .settings-about .about-project-head>strong{font-size:8px!important;letter-spacing:.4px!important;color:#B98F52!important;}
+#page-settings .settings-about>p{margin:12px 0!important;font-size:11px!important;line-height:1.65!important;color:#C3CCC2!important;}
+#page-settings .settings-about .about-data-credit{font-size:9px!important;line-height:1.6!important;color:#B7B3A5!important;overflow-wrap:anywhere;}
+#page-settings .settings-about a{color:#B9C9B9!important;text-decoration:underline;text-decoration-color:rgba(138,154,121,.35);text-underline-offset:2px;}
+#page-settings .about-author-row{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:9px!important;flex-wrap:wrap!important;padding-top:11px!important;border-top:1px solid rgba(236,239,234,.08)!important;}
+#page-settings .about-author-row span{font-size:8px!important;line-height:1.4!important;color:#B7B3A5!important;letter-spacing:.45px!important;}
+#page-settings .about-author-name{color:#F1EFE6!important;font-size:10px!important;}
+#page-settings .about-project-foot{display:flex!important;justify-content:space-between!important;gap:8px!important;margin-top:11px!important;color:#8A9A79!important;font-size:8px!important;}
+#page-settings .settings-footer{margin:14px 0 5px!important;font-size:9px!important;}
+#page-settings .mofira-muted-note{font-size:10px!important;line-height:1.6!important;color:#B7B3A5!important;}
+#page-settings .mofira-level-checks{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;}
+#page-settings .mofira-level-checks label{min-height:40px!important;border-radius:11px!important;background:#1D281F!important;border:1px solid rgba(138,154,121,.15)!important;font-size:10px!important;}
+#page-settings .mofira-download-actions,#page-settings .mofira-import-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important;}
+#page-settings .mofira-download-actions button,#page-settings .mofira-import-actions button,
+#page-settings .mofira-cache-level-actions button,#page-settings .mofira-audit-panel button,
+#page-settings .mofira-outline-button{min-height:38px!important;padding:8px 11px!important;border-radius:11px!important;background:#1D281F!important;color:#F1EFE6!important;border:1px solid rgba(138,154,121,.20)!important;font-size:10px!important;}
+#page-settings .mofira-license-list article{padding:12px!important;border-radius:12px!important;background:#1D281F!important;border:1px solid rgba(138,154,121,.16)!important;}
+#page-settings .mofira-license-list article b{font-size:12px!important;color:#F1EFE6!important;}
+#page-settings .mofira-license-list article span,#page-settings .mofira-license-list article small,#page-settings .mofira-license-list article p{font-size:10px!important;line-height:1.55!important;color:#B7B3A5!important;}
+#page-settings .mofira-license-list article a{font-size:10px!important;color:#B9C9B9!important;}
+#page-settings .ambient-volume-row{min-height:42px!important;grid-template-columns:auto minmax(70px,1fr) 38px!important;gap:10px!important;font-size:10px!important;}
+#page-settings .ambient-volume-row output{font-size:10px!important;}
+#page-settings .mofira-setting-control input[type=range]{width:100%;accent-color:#8A9A79;}
+
+/* Navigation dock: visible destinations distribute evenly regardless of hidden tabs. */
+.bottom-nav{
+  display:flex!important;justify-content:space-around!important;align-items:stretch!important;gap:4px!important;
+  width:min(calc(100% - 24px),470px)!important;height:76px!important;
+  padding:7px 8px!important;border:1px solid rgba(138,154,121,.23)!important;border-radius:23px!important;
+  background:rgba(15,19,16,.97)!important;background-image:none!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.40),inset 0 1px rgba(255,255,255,.035)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.bottom-nav:before{display:none!important}
+.nav-item{
+  display:flex!important;flex:1 1 0!important;min-width:0!important;max-width:112px!important;height:100%!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+  padding:2px 3px!important;border:1px solid transparent!important;border-radius:15px!important;
+  color:#B7B3A5!important;font-size:9px!important;font-weight:650!important;line-height:1.2!important;
+  transition:background .2s var(--mofira-ease),color .2s var(--mofira-ease),transform .2s var(--mofira-ease)!important;
+}
+.nav-item[hidden]{display:none!important}
+.nav-icon{display:grid!important;place-items:center!important;width:36px!important;height:33px!important;border-radius:11px!important;background:transparent!important;border:1px solid transparent!important;color:#B7B3A5!important;transition:background .2s var(--mofira-ease),border-color .2s var(--mofira-ease),transform .2s var(--mofira-ease)!important;}
+.nav-icon svg{width:19px!important;height:19px!important;}
+.nav-item.active{color:#F1EFE6!important;background:rgba(52,75,57,.12)!important;border-color:rgba(138,154,121,.12)!important;}
+.nav-item.active .nav-icon{background:#3F6348!important;border:1px solid rgba(138,154,121,.45)!important;color:#F1EFE6!important;box-shadow:0 5px 16px rgba(0,0,0,.16)!important;transform:translateY(-1px)!important;}
+.nav-item.active .nav-icon svg{stroke:#F1EFE6!important;}
+.nav-item:active{transform:scale(.975)!important;}
+#mainContent:not(.is-locked){padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;}
+
+/* Unified component spacing and calm color variation without introducing extra themes. */
+.page-intro{margin-bottom:20px!important;}
+.page-intro .eyebrow,.section-heading .eyebrow{letter-spacing:1.1px!important;}
+.page-intro h1,.dokkai-page-head h1{letter-spacing:-.65px!important;}
+.section-heading,.dictionary-section-heading,.detail-section-heading{margin-top:22px!important;margin-bottom:12px!important;}
+.hero-card,.quick-card,.tracking-card,.calendar-card,.daily-target-card,.quiz-card,
+.settings-group,.dokkai-reading-card,.dokkai-discovery-panel,.detail-panel{
+  border-radius:17px!important;border-color:rgba(236,239,234,.09)!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.12)!important;
+}
+.quick-grid,.stat-grid,.detail-metric-grid{gap:11px!important;}
+.page-bottom-space{height:24px!important;min-height:24px!important;}
+.filter-chip,.fukushu-filter,.dokkai-saved-filter,.quiz-mode,.deck-tab{
+  min-height:38px;border-radius:12px!important;transition:background .18s,border-color .18s,color .18s,transform .18s!important;
+}
+.filter-chip.active,.fukushu-filter.active,.dokkai-saved-filter[aria-pressed="true"],.quiz-mode.active,.deck-tab.active{
+  background:#3F6348!important;border-color:#8A9A79!important;color:#F1EFE6!important;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
+.mofira-picker-trigger:focus-visible{outline:2px solid rgba(138,154,121,.82)!important;outline-offset:3px!important;}
+button:not(:disabled){-webkit-tap-highlight-color:transparent;}
+@keyframes mofiraPageArrive{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page.active{animation:mofiraPageArrive .22s var(--mofira-ease) both;}
+@media(max-width:390px){
+  .bottom-nav{width:calc(100% - 18px)!important;height:72px!important;padding:6px 5px!important;gap:2px!important;border-radius:21px!important;}
+  .nav-item{font-size:8px!important;gap:3px!important;padding-inline:1px!important;}
+  .nav-icon{width:33px!important;height:30px!important;}
+  .mofira-picker-trigger{min-height:38px;padding:7px 8px;font-size:10px!important;}
+  .mofira-picker-menu{max-height:54dvh;padding:8px;border-radius:15px;}
+  #page-settings .settings-profile{gap:8px!important;padding:10px!important;}
+  #page-settings .settings-grid>.settings-group,#page-settings #mofiraAdvancedSettings>.settings-group{padding:14px!important;}
+  #page-settings .settings-about{padding:13px!important;}
+  #page-settings .mofira-setting-control.mofira-picker-field{grid-template-columns:minmax(0,1fr) minmax(116px,43%);gap:8px!important;}
+}
+@media(max-width:340px){
+  .dokkai-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .dokkai-filter-grid>.mofira-picker-field:first-child{grid-column:1/-1;}
+  #page-settings .settings-profile{flex-wrap:wrap!important;}
+  #page-settings .local-badge{margin-left:auto;}
+}
+@media(prefers-reduced-motion:reduce){
+  .mofira-picker-menu.is-open,.page.active{animation:none!important;}
+  .mofira-picker-trigger,.mofira-picker-option,.nav-item,.nav-icon{transition:none!important;}
+}
+
+
+/* DEV.15 finishing pass: more readable copy, refined pickers and responsive rhythm. */
+.mofira-picker-menu.opens-up.is-open{animation:mofiraPickerInUp .18s var(--mofira-ease) both;}
+@keyframes mofiraPickerInUp{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mofira-picker-heading>b{font-size:12px;letter-spacing:-.12px;}
+.mofira-picker-heading>small{max-width:48ch;}
+.mofira-picker-option{min-height:44px;}
+.mofira-picker-option-label{font-size:11.5px;line-height:1.42;}
+#page-settings .settings-about>p{font-size:12px!important;line-height:1.72!important;color:#C9D1C8!important;}
+#page-settings .settings-about .about-data-credit{font-size:10px!important;line-height:1.7!important;}
+#page-settings .settings-grid .setting-copy small{font-size:10.5px!important;line-height:1.58!important;}
+#page-settings .settings-group-title small{font-size:10.5px!important;line-height:1.5!important;}
+#page-settings .mofira-muted-note{font-size:10.5px!important;line-height:1.65!important;}
+#page-settings .mofira-setting-control input[type=range]{
+  appearance:none;-webkit-appearance:none;height:5px!important;min-height:5px!important;
+  border:0!important;border-radius:99px!important;background:linear-gradient(90deg,#3F6348,#8A9A79)!important;
+  outline:none!important;accent-color:#8A9A79;cursor:pointer;
+}
+#page-settings .mofira-setting-control input[type=range]::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+  border:2px solid #F1EFE6;background:#8A9A79;box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+#page-settings .mofira-setting-control input[type=range]::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;border:2px solid #F1EFE6;background:#8A9A79;box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.bottom-nav{padding-bottom:calc(7px + env(safe-area-inset-bottom))!important;}
+@media(max-width:390px){
+  #page-settings .settings-about>p{font-size:11.5px!important;line-height:1.68!important;}
+  .mofira-picker-heading>small{font-size:9.5px;}
+}
+@media(prefers-reduced-motion:reduce){.mofira-picker-menu.opens-up.is-open{animation:none!important;}}
+
+/* DEV.16 — stable Flashcard toolbar: separate caption and value, never overlap. */
+.page[data-page="flashcard"] .flash-deck-toolbar{
+  display:grid!important;
+  grid-template-columns:minmax(78px,86px) minmax(0,1fr) 42px!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  width:100%;
+  min-width:0;
+  margin:0 0 10px!important;
+}
+.page[data-page="flashcard"] .flash-deck-toolbar>*{min-width:0!important;max-width:100%;}
+.page[data-page="flashcard"] .focus-context,
+.page[data-page="flashcard"] .shuffle-session-button{
+  box-sizing:border-box!important;
+  height:50px!important;
+  min-height:50px!important;
+  align-self:stretch!important;
+  margin:0!important;
+}
+.page[data-page="flashcard"] .focus-context{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:6px!important;padding:5px 7px!important;overflow:hidden!important;
+}
+.page[data-page="flashcard"] .focus-context>span:last-child{display:flex!important;min-width:0!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;}
+.page[data-page="flashcard"] .focus-context small{font-size:6px!important;line-height:8px!important;letter-spacing:.75px!important;white-space:nowrap!important;}
+.page[data-page="flashcard"] .focus-context b{font-size:8px!important;line-height:10px!important;white-space:nowrap!important;}
+.page[data-page="flashcard"] .lesson-select-wrap.mofira-picker-field{
+  position:relative!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;
+  width:100%!important;height:50px!important;min-height:50px!important;
+  min-width:0!important;gap:4px!important;padding:5px 10px!important;margin:0!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+  border:1px solid rgba(138,154,121,.28)!important;border-radius:13px!important;
+  background:#141B16!important;color:#B7C3A4!important;
+}
+.page[data-page="flashcard"] .lesson-select-wrap.mofira-picker-field>.mofira-picker-caption{
+  display:block!important;position:static!important;align-self:stretch!important;
+  width:100%!important;height:auto!important;margin:0!important;padding:0!important;
+  transform:none!important;text-align:left!important;
+  color:#A3AE8D!important;font-size:6.5px!important;font-weight:800!important;
+  letter-spacing:.8px!important;line-height:8px!important;white-space:nowrap!important;
+}
+.page[data-page="flashcard"] .lesson-select-wrap.mofira-picker-host,
+.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker-host{display:block!important;width:100%!important;min-width:0!important;height:auto!important;overflow:visible!important;}
+.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker{display:block!important;width:100%!important;min-width:0!important;height:22px!important;}
+.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker-trigger{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;height:22px!important;min-height:22px!important;
+  margin:0!important;padding:0 17px 0 0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#F1EFE6!important;
+  font-size:9px!important;font-weight:750!important;line-height:12px!important;
+}
+.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker-trigger:hover,
+.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker.is-open .mofira-picker-trigger{background:transparent!important;box-shadow:none!important;border-color:transparent!important;}
+.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker-current{max-width:100%;font-size:9px!important;line-height:12px!important;}
+.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker-caret{position:absolute;right:1px;top:50%;transform:translateY(-50%);font-size:11px!important;}
+.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker.is-open .mofira-picker-caret{transform:translateY(-50%) rotate(180deg);}
+.page[data-page="flashcard"] .lesson-select-wrap select{position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;}
+.page[data-page="flashcard"] .lesson-select-wrap:after{display:none!important;content:none!important;}
+.page[data-page="flashcard"] .shuffle-session-button{display:grid!important;width:42px!important;min-width:42px!important;max-width:42px!important;padding:0!important;place-items:center!important;border-radius:13px!important;}
+.page[data-page="flashcard"] .shuffle-session-button svg{width:17px!important;height:17px!important;}
+@media(max-width:420px){
+  .page[data-page="flashcard"] .flash-deck-toolbar{grid-template-columns:minmax(76px,82px) minmax(0,1fr) 40px!important;gap:7px!important;}
+  .page[data-page="flashcard"] .focus-context,.page[data-page="flashcard"] .lesson-select-wrap.mofira-picker-field,.page[data-page="flashcard"] .shuffle-session-button{height:48px!important;min-height:48px!important;}
+  .page[data-page="flashcard"] .lesson-select-wrap.mofira-picker-field{padding-inline:8px!important;}
+  .page[data-page="flashcard"] .shuffle-session-button{width:40px!important;min-width:40px!important;max-width:40px!important;}
+}
+@media(max-width:350px){
+  .page[data-page="flashcard"] .flash-deck-toolbar{grid-template-columns:72px minmax(0,1fr) 38px!important;gap:6px!important;}
+  .page[data-page="flashcard"] .focus-context{gap:4px!important;padding-inline:5px!important;}
+  .page[data-page="flashcard"] .focus-context-mark{width:22px!important;height:22px!important;flex-basis:22px!important;}
+  .page[data-page="flashcard"] .focus-context b{font-size:7.5px!important;}
+  .page[data-page="flashcard"] .lesson-select-wrap .mofira-picker-trigger,.page[data-page="flashcard"] .lesson-select-wrap .mofira-picker-current{font-size:8px!important;}
+  .page[data-page="flashcard"] .shuffle-session-button{width:38px!important;min-width:38px!important;max-width:38px!important;}
+}
+
+/* DEV.17 — balanced home mode shortcuts, bottom navigation, and Settings controls. */
+#homeQuickGrid .quick-card[hidden],
+.bottom-nav .nav-item[hidden],
+#mofiraLicenseList[hidden] { display:none!important; }
+#homeQuickGrid.is-dokkai-mode,
+#homeQuickGrid.is-vocabulary-mode { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+#homeQuickGrid .quick-card { min-width:0!important; width:100%!important; }
+.bottom-nav.is-dokkai-mode,
+.bottom-nav.is-vocabulary-mode { grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+.bottom-nav .nav-item { width:100%!important; min-width:0!important; max-width:none!important; margin:0!important; justify-self:stretch!important; align-self:stretch!important; padding:0 2px!important; text-align:center!important; }
+.bottom-nav .nav-item>span:last-child { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bottom-nav .nav-icon { flex:0 0 35px!important; }
+
+/* The Settings text/control rows must never collapse into a single text run. */
+#page-settings .mofira-setting-control,
+#page-settings .mofira-setting-control.mofira-picker-field {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(132px,42%)!important;
+  align-items:center!important;
+  column-gap:16px!important;
+  row-gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:13px 0!important;
+  border-bottom:1px solid rgba(236,239,234,.075)!important;
+}
+#page-settings .mofira-setting-control>span,
+#page-settings .mofira-setting-control.mofira-picker-field>.mofira-picker-caption {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:5px!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+}
+#page-settings .mofira-setting-control>span b,
+#page-settings .mofira-setting-control.mofira-picker-field>.mofira-picker-caption b {
+  display:block!important;
+  margin:0!important;
+  color:#F1EFE6!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+  font-weight:750!important;
+}
+#page-settings .mofira-setting-control>span small,
+#page-settings .mofira-setting-control.mofira-picker-field>.mofira-picker-caption small {
+  display:block!important;
+  margin:0!important;
+  color:#B7B3A5!important;
+  font-size:10px!important;
+  line-height:1.55!important;
+  font-weight:450!important;
+}
+#page-settings .mofira-setting-control .mofira-picker-host,
+#page-settings .mofira-setting-control .mofira-picker,
+#page-settings .mofira-setting-control .mofira-picker-trigger { width:100%!important; min-width:0!important; }
+#page-settings .mofira-setting-control .mofira-picker-trigger { min-height:44px!important; padding:9px 12px!important; }
+
+/* Symmetric import actions: one primary full-width action, two equal secondary actions. */
+#mofiraAdvancedSettings .mofira-import-actions {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-areas:"primary primary" "images furigana"!important;
+  gap:10px!important;
+  width:100%!important;
+  align-items:stretch!important;
+}
+#mofiraAdvancedSettings #mofiraImportJLPT { grid-area:primary!important; width:100%!important; }
+#mofiraAdvancedSettings #mofiraImportImages { grid-area:images!important; width:100%!important; }
+#mofiraAdvancedSettings #mofiraImportFurigana { grid-area:furigana!important; width:100%!important; }
+#mofiraAdvancedSettings .mofira-import-actions button {
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  min-width:0!important; min-height:44px!important; padding:10px 12px!important;
+  line-height:1.35!important; text-align:center!important; white-space:normal!important;
+  overflow-wrap:anywhere!important; border-radius:12px!important;
+}
+#mofiraAdvancedSettings .mofira-download-actions {
+  display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important; width:100%!important;
+}
+#mofiraAdvancedSettings #mofiraDownloadButton { grid-column:1/-1!important; width:100%!important; }
+#mofiraAdvancedSettings .mofira-download-actions button { min-width:0!important; min-height:42px!important; padding:8px 7px!important; white-space:normal!important; }
+
+/* Licenses panel has an explicit close action and a clear heading. */
+#mofiraLicenseList { margin-top:10px!important; }
+#mofiraLicenseList .mofira-license-panel-head {
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  gap:12px!important; padding:0 0 12px!important; margin:0 0 12px!important;
+  border-bottom:1px solid rgba(236,239,234,.09)!important;
+}
+#mofiraLicenseList .mofira-license-panel-head>div { display:flex; flex-direction:column; gap:4px; min-width:0; }
+#mofiraLicenseList .mofira-license-panel-head b { color:#F1EFE6!important; font-size:12px!important; line-height:1.4!important; }
+#mofiraLicenseList .mofira-license-panel-head small { color:#B7B3A5!important; font-size:10px!important; line-height:1.5!important; }
+#mofiraLicenseList #mofiraCloseLicenses { flex:0 0 auto; min-height:36px!important; padding:8px 11px!important; border:1px solid rgba(138,154,121,.25)!important; border-radius:10px!important; background:#1D281F!important; color:#F1EFE6!important; font-size:10px!important; }
+
+/* More even Settings rhythm and responsive behavior. */
+#page-settings .settings-intro { margin-bottom:20px!important; }
+#page-settings .settings-intro h1 { margin:0!important; }
+#page-settings .settings-intro>.muted { margin:8px 0 0!important; max-width:42rem; }
+#page-settings .settings-group-title { margin-bottom:11px!important; }
+#page-settings .settings-group-body { gap:11px!important; }
+#page-settings .settings-group-body>p { margin:2px 0 5px!important; line-height:1.65!important; }
+#page-settings .mofira-settings-section .settings-group-title>span:last-child { gap:5px!important; }
+#page-settings .mofira-settings-section .settings-group-title small { max-width:48ch!important; }
+#page-settings .mofira-license-list section+section { margin-top:18px!important; padding-top:16px!important; border-top:1px solid rgba(236,239,234,.08)!important; }
+#page-settings .mofira-license-list section>h3 { margin:0 0 9px!important; line-height:1.4!important; }
+#page-settings .mofira-license-list section>p { margin:0 0 11px!important; line-height:1.6!important; }
+
+@media(max-width:420px) {
+  #page-settings .mofira-setting-control,
+  #page-settings .mofira-setting-control.mofira-picker-field { grid-template-columns:minmax(0,1fr) minmax(112px,40%)!important; column-gap:10px!important; }
+  #mofiraAdvancedSettings .mofira-import-actions { gap:8px!important; }
+  #mofiraAdvancedSettings .mofira-import-actions button { font-size:10px!important; padding:9px 7px!important; }
+  #mofiraAdvancedSettings .mofira-download-actions { gap:6px!important; }
+  .bottom-nav .nav-item { gap:3px!important; }
+  .bottom-nav .nav-item>span:last-child { font-size:8px!important; }
+}
+/* DEV.17: picker enhancement wraps each control label; keep title and helper copy on separate lines. */
+#page-settings .mofira-setting-control .mofira-picker-caption>span {
+  display:flex!important; flex-direction:column!important; align-items:flex-start!important;
+  justify-content:center!important; gap:5px!important; min-width:0!important; width:100%!important;
+}
+#page-settings .mofira-setting-control .mofira-picker-caption b { display:block!important; margin:0!important; line-height:1.4!important; }
+#page-settings .mofira-setting-control .mofira-picker-caption small { display:block!important; margin:0!important; line-height:1.55!important; white-space:normal!important; }
+
+/* DEV.18 — clearer vertical hierarchy for storage, audit copy, and Home review CTA. */
+#page-settings .mofira-storage-summary {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  padding:15px 0 12px!important;
+  min-width:0!important;
+}
+#page-settings .mofira-storage-heading {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  margin:0 0 12px!important;
+  min-width:0!important;
+}
+#page-settings .mofira-storage-heading>span {
+  display:block!important;
+  margin:0!important;
+  color:#B7B3A5!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+  letter-spacing:.15px!important;
+  font-weight:550!important;
+}
+#page-settings .mofira-storage-heading>b {
+  display:block!important;
+  margin:0!important;
+  color:#F1EFE6!important;
+  font-size:15px!important;
+  line-height:1.4!important;
+  letter-spacing:-.15px!important;
+  font-weight:800!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#page-settings .mofira-storage-progress {
+  display:block!important;
+  width:100%!important;
+  height:7px!important;
+  margin:0 0 10px!important;
+  border-radius:999px!important;
+  background:#283529!important;
+  overflow:hidden!important;
+}
+#page-settings .mofira-storage-progress>span {
+  display:block!important;
+  height:100%!important;
+  border-radius:999px!important;
+  background:#8A9A79!important;
+  transition:width .25s ease!important;
+}
+#page-settings .mofira-storage-summary>small {
+  display:block!important;
+  margin:0!important;
+  color:#B7B3A5!important;
+  font-size:10px!important;
+  line-height:1.65!important;
+  overflow-wrap:anywhere!important;
+}
+#page-settings .mofira-audit-panel {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  padding:14px!important;
+  border:1px solid rgba(236,239,234,.075)!important;
+  border-radius:13px!important;
+  background:#1D281F!important;
+}
+#page-settings .mofira-audit-copy {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#page-settings .mofira-audit-copy>b {
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  color:#F1EFE6!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+  font-weight:800!important;
+  overflow-wrap:anywhere!important;
+}
+#page-settings .mofira-audit-copy>small {
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  color:#B7B3A5!important;
+  font-size:10px!important;
+  line-height:1.65!important;
+  font-weight:450!important;
+  overflow-wrap:anywhere!important;
+}
+#page-settings #mofiraRunFuriganaAudit {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:10px 14px!important;
+  line-height:1.35!important;
+  text-align:center!important;
+}
+#page-settings #mofiraFuriganaAuditResult {
+  display:block!important;
+  margin:1px 0 0!important;
+  padding-top:2px!important;
+  color:#B7B3A5!important;
+  font-size:10px!important;
+  line-height:1.55!important;
+  overflow-wrap:anywhere!important;
+}
+#mofiraHomeFukushu {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-height:44px!important;
+  margin:15px 0 0!important;
+  padding:11px 15px!important;
+  border-radius:12px!important;
+  text-align:center!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:380px) {
+  #page-settings .mofira-storage-heading>b {font-size:14px!important;}
+  #page-settings .mofira-audit-panel {padding:12px!important;}
+  #page-settings .mofira-audit-copy>small {font-size:10px!important;line-height:1.6!important;}
+}
+
+/* DEV.19 — Vocabulary learning hierarchy: furigana above the headword, then POS and meaning. */
+#flashCard.vocab-answer-only .flash-back .answer-content{gap:7px!important;padding-top:12px!important}
+#flashCard.vocab-answer-only .flash-back .answer-content>.card-category:first-child{display:none!important}
+#flashCard.vocab-answer-only .flash-back .answer-reading{order:1!important;display:block!important;font:500 12px 'Noto Sans JP',sans-serif!important;letter-spacing:.04em!important;color:#B98F52!important;margin:0 0 2px!important;line-height:1.5!important}
+#flashCard.vocab-answer-only .flash-back .answer-reading[hidden]{display:none!important}
+#flashCard.vocab-answer-only .flash-back .answer-word{order:2!important;display:block!important;font:700 clamp(27px,7.5vw,39px) 'Noto Sans JP',sans-serif!important;line-height:1.3!important;color:#F1EFE6!important;margin:0 0 2px!important;letter-spacing:.01em!important}
+#flashCard.vocab-answer-only .flash-back .answer-word[hidden]{display:none!important}
+#flashCard.vocab-answer-only .flash-back .answer-reading-extra{order:3!important;display:block!important;margin:0 0 1px!important;color:#B7C3A4!important;font-size:10px!important;line-height:1.4!important}
+#flashCard.vocab-answer-only .flash-back .answer-reading-extra[hidden]{display:none!important}
+#flashCard.vocab-answer-only .flash-back .answer-divider{order:4!important;margin:6px 0 4px!important;width:56px!important}
+#flashCard.vocab-answer-only .flash-back .answer-content>.card-category:not(:first-child){order:5!important;margin-top:0!important}
+#flashCard.vocab-answer-only .flash-back .answer-meaning{order:6!important;font-size:clamp(16px,4.2vw,21px)!important;line-height:1.45!important;margin:0!important}
+#flashCard.vocab-answer-only .flash-front .vocab-flash-visual{background:#141B16!important}
+
+.mofira-home-unclassified-note{margin:10px 0 2px!important;padding:9px 11px!important;border:1px solid rgba(185,143,82,.2)!important;border-radius:10px!important;background:rgba(185,143,82,.07)!important;color:#C0A77A!important;font-size:10px!important;line-height:1.55!important}
+.mofira-home-unclassified-note[hidden]{display:none!important}
+
+/* DEV.20: explicit empty-state action after retiring the embedded Lesson 1–45 vocabulary deck. */
+.vocab-empty-import{display:block;width:min(100%,320px);min-height:42px;margin:14px auto 0;padding:10px 16px;border:1px solid rgba(138,154,121,.32);border-radius:12px;background:rgba(52,75,57,.34);color:var(--text,#F1EFE6);font:600 11px inherit;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.vocab-empty-import:hover{background:rgba(52,75,57,.52);border-color:rgba(138,154,121,.58)}
+.vocab-empty-import:active{transform:scale(.985)}
+#dictionaryImportCatalog{display:block;width:100%;min-height:42px;margin:12px 0 0;padding:10px 16px;border:1px solid rgba(138,154,121,.32);border-radius:12px;background:rgba(52,75,57,.34);color:var(--text,#F1EFE6);font-size:11px;font-weight:700;cursor:pointer}
+#dictionaryImportCatalog[hidden],.vocab-empty-import[hidden]{display:none!important}
+
+
+/* DEV.24 — Compact end-of-scroll spacing across every learning surface.
+   Keep the dock clearance, but remove the oversized 120px + 24px dead tail. */
+#mainContent:not(.is-locked){
+  padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;
+  scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom))!important;
+}
+.page-bottom-space{height:5px!important;min-height:5px!important;}
+#page-settings.settings-page:not([hidden]){padding-bottom:8px!important;}
+.dokkai-detail-view{padding-bottom:12px!important;}
+/* Locked study surfaces keep their own internal spacing and do not gain a scroll tail. */
+#mainContent.is-locked{padding-bottom:0!important;}
+
+/* Morii DEV.30 — online-first catalogue and per-entry dictionary/photo review. */
+.morii-online-status{display:none;margin:0 0 12px;padding:9px 12px;border:1px solid rgba(138,154,121,.24);border-radius:10px;background:rgba(20,27,22,.94);color:#B7C3A4;font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+.morii-online-status[hidden]{display:none!important}
+.morii-online-status.is-offline{display:block;border-color:rgba(185,143,82,.42);background:rgba(75,52,26,.2);color:#D2B779}
+.morii-vocabulary-review{display:grid;gap:12px;margin:16px 0 20px;padding:14px;border:1px solid rgba(138,154,121,.25);border-radius:14px;background:#101713;color:#F1EFE6}
+.morii-vocabulary-review[hidden]{display:none!important}
+.morii-review-heading{display:grid;gap:4px}
+.morii-review-heading h3{margin:0;color:#F1EFE6;font-size:15px;font-weight:750}
+.morii-review-heading p{margin:0;color:#B7B3A5;font-size:10px;line-height:1.65;overflow-wrap:anywhere}
+.morii-vocabulary-review label{display:grid;gap:6px;color:#D2B779;font-size:10px;font-weight:700}
+.morii-vocabulary-review textarea{box-sizing:border-box;width:100%;min-height:46px;resize:vertical;padding:10px 11px;border:1px solid rgba(138,154,121,.25);border-radius:9px;background:#151F18;color:#F1EFE6;font:500 12px/1.6 inherit;outline:none}
+.morii-vocabulary-review textarea:focus{border-color:#8A9A79;box-shadow:0 0 0 2px rgba(138,154,121,.12)}
+.morii-vocabulary-review input[type="text"]{box-sizing:border-box;width:100%;min-height:42px;padding:10px 11px;border:1px solid rgba(138,154,121,.25);border-radius:9px;background:#151F18;color:#F1EFE6;font:500 12px/1.5 inherit;outline:none}
+.morii-vocabulary-review input[type="text"]:focus{border-color:#8A9A79;box-shadow:0 0 0 2px rgba(138,154,121,.12)}
+#moriiPosSourceStatus{margin:-3px 0 0;color:#B7B3A5;font-size:9px;line-height:1.55}
+.morii-vocabulary-review button{width:100%;min-height:40px;padding:9px 12px;border:1px solid rgba(138,154,121,.35);border-radius:10px;background:#263B2A;color:#F1EFE6;font-size:11px;font-weight:750;cursor:pointer}
+.morii-vocabulary-review .morii-review-secondary{background:#1D281F;border-color:rgba(185,143,82,.35);color:#D2B779}
+.morii-vocabulary-review .morii-online-note{margin:0;color:#B7B3A5;font-size:10px;line-height:1.65;overflow-wrap:anywhere}
+.morii-vocabulary-review .morii-photo-review{display:grid;gap:10px;padding-top:12px;border-top:1px solid rgba(138,154,121,.18)}
+.morii-source-note{display:grid;gap:4px;padding-top:10px;border-top:1px solid rgba(138,154,121,.18);font-size:10px}
+.morii-source-note>span{color:#8A9A79;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.morii-source-note>a{color:#D2B779;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.morii-source-note>small{color:#8D9780;line-height:1.5}
+.morii-photo-candidates{display:grid;gap:10px}
+.morii-photo-candidate{display:grid;grid-template-columns:minmax(100px,36%) minmax(0,1fr);gap:10px;align-items:start;padding:9px;border:1px solid rgba(138,154,121,.2);border-radius:12px;background:#151F18;min-width:0}
+.morii-photo-candidate>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:#202822}
+.morii-photo-candidate-copy{display:grid;gap:5px;min-width:0}
+.morii-photo-candidate-copy>b{color:#F1EFE6;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.morii-photo-candidate-copy>p{margin:0;color:#B7B3A5;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+.morii-photo-candidate-copy>small{color:#8A9A79;font-size:9px;line-height:1.4;overflow-wrap:anywhere}
+.morii-photo-candidate-copy>a{color:#D2B779;font-size:9px;text-decoration:underline;text-underline-offset:2px}
+.morii-photo-candidate-copy>button{min-height:34px;margin-top:3px;padding:7px 8px;font-size:9px}
+#moriiCatalogStats{margin:8px 0;color:#B7B3A5;font-size:10px;line-height:1.65;overflow-wrap:anywhere}
+#mofiraDownloadManager .mofira-level-checks[hidden],#mofiraDownloadManager .mofira-download-meta[hidden],#mofiraDownloadManager .mofira-download-actions[hidden],#mofiraDownloadManager .mofira-cache-level-actions[hidden],#mofiraDownloadManager #mofiraDownloadProgress[hidden],#mofiraDownloadManager #mofiraDownloadStatus[hidden],#mofiraDownloadManager #mofiraDownloadButton[hidden]{display:none!important}
+@media(max-width:430px){.morii-photo-candidate{grid-template-columns:104px minmax(0,1fr);gap:8px;padding:8px}.morii-vocabulary-review{padding:12px}}
+.morii-online-status:not([hidden]){display:block!important}
+
+/* DEV.30: persistent, truthful online catalogue failure state. */
+.morii-online-status.is-error{border-color:rgba(185,143,82,.48)!important;color:#D2B779!important;background:rgba(185,143,82,.09)!important}
+
+
+/* DEV.31 — dictionary quality filters, example ruby and review affordances. */
+.morii-review-filter-row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:-12px 0 18px;padding:11px 12px;border:1px solid rgba(138,154,121,.16);border-radius:13px;background:rgba(20,27,22,.68)}
+.morii-review-filter-row label{display:grid;gap:5px;min-width:0;flex:1;color:#B98F52;font-size:9px;font-weight:750;letter-spacing:.04em}
+.morii-review-filter-row select{width:100%;min-height:38px;padding:8px 10px;border:1px solid rgba(138,154,121,.26);border-radius:9px;background:#151F18;color:#F1EFE6;font:600 11px inherit;outline:none}
+.morii-review-filter-row select:focus{border-color:#8A9A79;box-shadow:0 0 0 2px rgba(138,154,121,.12)}
+#dictionaryReviewFilterHint{max-width:38%;padding-bottom:9px;color:#8D9780;font-size:8px;line-height:1.5;text-align:right}
+.sheet-example ruby{ruby-position:over}
+.sheet-example rt{font:500 8px/1 'Noto Sans JP',sans-serif;color:#8A9A79}
+.sheet-example-source{display:flex;gap:4px;flex-wrap:wrap;color:#7F8D76;font-size:8px!important;letter-spacing:0!important;line-height:1.5}
+.sheet-example-source a{color:#B98F52;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:380px){.morii-review-filter-row{align-items:stretch;flex-direction:column;gap:6px}#dictionaryReviewFilterHint{max-width:none;text-align:left;padding-bottom:0}}
+
+
+/* DEV.34 — coherent dictionary, accessible detail sheet and balanced reading cards */
+#page-home .reading-home-layout{align-items:start!important;grid-auto-rows:max-content!important;}
+#page-home .reading-home-card{align-self:start!important;height:max-content!important;min-height:0!important;padding:12px!important;}
+#page-home #homeReadingContinue{min-width:0!important;}
+#page-home .reading-home-continue{min-height:108px!important;height:auto!important;align-items:center!important;padding:10px!important;gap:9px!important;border-radius:14px!important;}
+#page-home .reading-home-continue .reading-home-symbol{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:12px!important;}
+#page-home .reading-home-continue .reading-home-copy{min-width:0!important;gap:5px!important;}
+#page-home .reading-home-continue .reading-home-copy b{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;white-space:normal!important;line-height:1.35!important;}
+#page-home .reading-home-continue .reading-home-copy>span{white-space:normal!important;overflow-wrap:anywhere!important;}
+#page-home .reading-home-continue .reading-home-arrow{flex:0 0 auto!important;}
+
+/* Dictionary entries share one grid and allow every label to wrap without truncation. */
+#page-dictionary .morii-review-filter-row,#page-dictionary #dictionaryReviewFilter{display:none!important;}
+#page-dictionary .dictionary-list{display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important;}
+#page-dictionary .dictionary-topic-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 5px;padding:0 2px 8px;border-bottom:1px solid rgba(236,239,234,.09);}
+#page-dictionary .dictionary-topic-heading:first-child{margin-top:4px;}
+#page-dictionary .dictionary-topic-heading b{font-size:12px;line-height:1.4;color:#DDE4D9;font-weight:700;}
+#page-dictionary .dictionary-topic-heading small{font-size:9px;color:#879487;white-space:nowrap;}
+#page-dictionary .dictionary-item.is-vocabulary,
+#page-dictionary .dictionary-item.is-kanji{display:grid!important;grid-template-columns:72px minmax(0,1fr) 14px!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;padding:12px 1px!important;border:0!important;border-bottom:1px solid rgba(236,239,234,.085)!important;border-radius:0!important;background:transparent!important;text-align:left!important;}
+#page-dictionary .dictionary-thumb,
+#page-dictionary .dictionary-item.is-kanji .dictionary-kanji{position:relative!important;display:grid!important;place-items:center!important;width:72px!important;height:72px!important;min-width:72px!important;max-width:72px!important;min-height:72px!important;max-height:72px!important;flex:0 0 72px!important;overflow:hidden!important;border:1px solid rgba(236,239,234,.09)!important;border-radius:13px!important;background:#1D281F!important;}
+#page-dictionary .dictionary-thumb img{display:block;width:100%;height:100%;object-fit:cover;}
+#page-dictionary .dictionary-thumb img[hidden]{display:none!important;}
+#page-dictionary .dictionary-thumb .mofira-photo-placeholder{font-size:9px!important;line-height:1.35!important;padding:7px!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#page-dictionary .dictionary-word-info{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;width:100%!important;overflow:visible!important;}
+#page-dictionary .dictionary-word-top{display:flex!important;align-items:baseline!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:2px 8px!important;min-width:0!important;white-space:normal!important;}
+#page-dictionary .dictionary-word-top b,#page-dictionary .dictionary-outside-term{display:inline!important;max-width:100%!important;font-size:17px!important;line-height:1.35!important;font-weight:650!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;}
+#page-dictionary .dictionary-vocab-reading{display:block!important;width:auto!important;max-width:100%!important;font-size:12px!important;line-height:1.5!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#B7C3B4!important;}
+#page-dictionary .dictionary-vocab-reading[hidden]{display:none!important;}
+#page-dictionary .dictionary-meaning{display:block!important;width:100%!important;margin:0!important;font-size:11px!important;line-height:1.5!important;color:#D6DCCF!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:normal!important;}
+#page-dictionary .dictionary-meta-row{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:5px!important;min-width:0!important;}
+#page-dictionary .dictionary-type,#page-dictionary .dictionary-level{display:inline-flex!important;align-items:center!important;max-width:100%!important;margin:0!important;padding:4px 7px!important;border:1px solid rgba(138,154,121,.16)!important;border-radius:7px!important;background:rgba(138,154,121,.09)!important;font-size:9px!important;line-height:1.3!important;letter-spacing:0!important;color:#B7C3A4!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#page-dictionary .dictionary-level{font-weight:800!important;letter-spacing:.5px!important;color:#E3D9BA!important;}
+#page-dictionary .dictionary-chevron{align-self:center!important;margin:0!important;font-size:19px!important;color:#8A9A79!important;}
+#page-dictionary .dictionary-item.is-kanji .dictionary-kanji{font-size:30px!important;font-family:'Noto Sans JP',sans-serif!important;color:#E4E9DF!important;}
+#page-dictionary .dictionary-item.is-kanji .dictionary-word-top{gap:4px 8px!important;}
+#page-dictionary .dictionary-item.is-kanji .dictionary-word-top b{font-size:14px!important;}
+#page-dictionary .dictionary-item.is-kanji .dictionary-meaning{font-size:11px!important;}
+#page-dictionary .dictionary-load-more{min-height:42px!important;margin:14px 0 24px!important;border-radius:12px!important;font-size:11px!important;}
+
+/* One coherent bottom-sheet for vocabulary and Kanji details. */
+#dictionarySheet.bottom-sheet,
+#dictionarySheet.bottom-sheet.is-vocabulary-detail{top:max(10px,env(safe-area-inset-top))!important;bottom:max(10px,env(safe-area-inset-bottom))!important;left:50%!important;transform:translateX(-50%)!important;width:min(calc(100% - 18px),480px)!important;max-width:480px!important;max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;padding:17px 18px 14px!important;border:1px solid rgba(236,239,234,.13)!important;border-radius:25px!important;border-bottom:1px solid rgba(236,239,234,.13)!important;background:#141B16!important;box-shadow:0 18px 60px rgba(0,0,0,.48)!important;scrollbar-width:none!important;}
+#dictionarySheet::-webkit-scrollbar{display:none!important;}
+#dictionarySheet .sheet-handle{width:34px!important;height:4px!important;margin:0 auto 21px!important;border-radius:5px!important;background:rgba(236,239,234,.22)!important;}
+#dictionarySheet .sheet-close{position:absolute!important;z-index:5!important;top:12px!important;right:12px!important;display:grid!important;place-items:center!important;width:36px!important;height:36px!important;padding:0!important;border:1px solid rgba(236,239,234,.12)!important;border-radius:11px!important;background:#1D281F!important;color:#D5DED3!important;font:500 21px/1 'Manrope',sans-serif!important;box-shadow:none!important;}
+#dictionarySheet .sheet-word-kicker{display:block!important;margin:0 48px 7px 0!important;font-size:8px!important;line-height:1.5!important;letter-spacing:1.15px!important;overflow-wrap:anywhere!important;}
+#dictionarySheet h2#sheetWord{margin:3px 48px 0 0!important;font-size:clamp(31px,9vw,40px)!important;line-height:1.28!important;overflow-wrap:anywhere!important;}
+#dictionarySheet .sheet-reading{margin:5px 0 13px!important;line-height:1.5!important;flex-wrap:wrap!important;}
+#dictionarySheet .sheet-meaning{margin:0 0 11px!important;padding:13px!important;border:1px solid rgba(236,239,234,.09)!important;border-radius:14px!important;background:#171F19!important;}
+#dictionarySheet .sheet-meaning span{font-size:8px!important;letter-spacing:1.1px!important;color:#8A9A79!important;}
+#dictionarySheet .sheet-meaning b{font-size:15px!important;line-height:1.55!important;overflow-wrap:anywhere!important;}
+#sheetImageWrap{display:flex;flex-direction:column;gap:9px;margin:0 0 12px!important;overflow:visible!important;}
+#sheetImageWrap[hidden]{display:none!important;}
+#sheetImage{display:block;width:100%;max-height:30vh!important;aspect-ratio:16/9;object-fit:cover;border-radius:14px!important;background:#1D281F;}
+#sheetImage[hidden]{display:none!important;}
+#sheetImageWrap>.mofira-photo-placeholder{display:none!important;}
+#dictionarySheet .sheet-kanji-readings{margin:0 0 12px!important;}
+#dictionarySheet .sheet-example{margin:0 0 12px!important;padding:13px!important;border:1px solid rgba(236,239,234,.09)!important;border-radius:14px!important;background:#171F19!important;}
+#dictionarySheet .sheet-example p{font-size:14px!important;line-height:1.8!important;overflow-wrap:anywhere!important;}
+#dictionarySheet .sheet-example small{font-size:10px!important;line-height:1.6!important;overflow-wrap:anywhere!important;}
+#dictionarySheet .sheet-done{display:none!important;}
+#dictionarySheet .sheet-entry-navigation{position:sticky!important;z-index:4!important;bottom:-14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:16px -18px -14px!important;padding:10px 18px calc(10px + env(safe-area-inset-bottom))!important;border-top:1px solid rgba(236,239,234,.08)!important;background:rgba(20,27,22,.97)!important;backdrop-filter:blur(14px)!important;}
+#dictionarySheet .sheet-entry-navigation[hidden]{display:none!important;}
+#dictionarySheet .sheet-entry-navigation button{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:38px!important;flex:1 1 0!important;padding:8px 10px!important;border:1px solid rgba(138,154,121,.19)!important;border-radius:10px!important;background:#1D281F!important;color:#DCE4D9!important;font-size:10px!important;white-space:normal!important;}
+#dictionarySheet .sheet-entry-navigation span{flex:0 0 auto!important;min-width:48px!important;text-align:center!important;color:#8F9A90!important;font-size:9px!important;}
+#dictionarySheet .sheet-entry-navigation button:disabled{opacity:.3!important;}
+#dictionarySheet .sheet-reading-panel-head{flex-wrap:wrap!important;gap:5px 10px!important;}
+#dictionarySheet .sheet-reading-panel-head span{font-size:9px!important;line-height:1.5!important;}
+#dictionarySheet .sheet-kanji-character-card{border-radius:13px!important;}
+#dictionarySheet .sheet-image-gallery{gap:8px!important;}
+#dictionarySheet .morii-vocabulary-review{display:none!important;}
+@media(max-width:380px){
+  #page-dictionary .dictionary-item.is-vocabulary,#page-dictionary .dictionary-item.is-kanji{grid-template-columns:64px minmax(0,1fr) 12px!important;gap:9px!important;}
+  #page-dictionary .dictionary-thumb,#page-dictionary .dictionary-item.is-kanji .dictionary-kanji{width:64px!important;height:64px!important;min-width:64px!important;max-width:64px!important;min-height:64px!important;max-height:64px!important;flex-basis:64px!important;}
+  #page-dictionary .dictionary-word-top b,#page-dictionary .dictionary-outside-term{font-size:15px!important;}
+  #dictionarySheet.bottom-sheet,#dictionarySheet.bottom-sheet.is-vocabulary-detail{width:calc(100% - 12px)!important;padding-left:14px!important;padding-right:14px!important;}
+  #dictionarySheet .sheet-entry-navigation{margin-left:-14px!important;margin-right:-14px!important;padding-left:14px!important;padding-right:14px!important;}
+}
+
+/* Morii DEV.35 — balanced reading continuation and full-height, photo-led dictionary detail. */
+#page-home .reading-home-layout{align-items:stretch!important;grid-auto-rows:1fr!important;}
+#page-home .reading-home-card{align-self:stretch!important;display:flex!important;flex-direction:column!important;height:100%!important;min-height:190px!important;padding:12px!important;}
+#page-home #homeReadingContinue{display:flex!important;flex:1 1 auto!important;min-width:0!important;min-height:0!important;}
+#page-home .reading-home-continue{display:flex!important;flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:150px!important;align-items:center!important;gap:10px!important;padding:10px!important;border-radius:14px!important;}
+#page-home .reading-home-continue .reading-home-copy{display:flex!important;flex:1 1 auto!important;min-width:0!important;min-height:0!important;flex-direction:column!important;justify-content:center!important;gap:6px!important;}
+#page-home .reading-home-continue .reading-home-copy small{font-size:7px!important;line-height:1.4!important;letter-spacing:.75px!important;}
+#page-home .reading-home-continue .reading-home-copy b{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:11px!important;line-height:1.4!important;}
+#page-home .reading-home-continue .reading-home-copy>span{white-space:normal!important;overflow-wrap:anywhere!important;font-size:8px!important;line-height:1.4!important;}
+#page-home .reading-home-continue .reading-home-copy i{margin-top:4px!important;}
+#page-home .reading-home-continue .reading-home-arrow{align-self:flex-start!important;flex:0 0 auto!important;margin-top:3px!important;}
+@media(max-width:599px){
+  #page-home .reading-home-layout{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;}
+  #page-home .reading-home-card{min-height:0!important;}
+  #page-home .reading-home-continue{min-height:132px!important;}
+}
+
+/* Detail sheets occupy the available screen but retain natural vertical scrolling. */
+#dictionarySheet.bottom-sheet,#dictionarySheet.bottom-sheet.is-vocabulary-detail{
+  display:flex!important;flex-direction:column!important;box-sizing:border-box!important;
+  top:max(6px,env(safe-area-inset-top))!important;bottom:max(6px,env(safe-area-inset-bottom))!important;
+  height:auto!important;min-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;
+  padding:12px 18px calc(12px + env(safe-area-inset-bottom))!important;touch-action:pan-y!important;
+}
+#dictionarySheet .sheet-handle{flex:0 0 auto!important;margin:0 auto 12px!important;}
+#sheetImageWrap{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:7px!important;margin:0 0 13px!important;min-width:0!important;}
+#sheetImageWrap[hidden]{display:none!important;}
+#sheetImageWrap .sheet-image-frame{position:relative!important;display:grid!important;place-items:center!important;width:100%!important;height:clamp(205px,33vh,274px)!important;min-height:205px!important;overflow:hidden!important;border:1px solid rgba(236,239,234,.11)!important;border-radius:17px!important;background:#1D281F!important;}
+#dictionarySheet #sheetImage{display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:0!important;background:#1D281F!important;}
+#dictionarySheet #sheetImage[hidden]{display:none!important;}
+#sheetImageWrap .sheet-image-frame>.mofira-photo-placeholder{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;padding:18px!important;color:#879487!important;font-size:10px!important;line-height:1.5!important;text-align:center!important;}
+#sheetImageWrap .sheet-image-frame>.mofira-photo-placeholder[hidden]{display:none!important;}
+#sheetImageAttribution{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:4px 9px!important;padding:0 2px!important;color:#879487!important;font-size:7px!important;line-height:1.45!important;}
+#sheetImageAttribution[hidden]{display:none!important;}
+#sheetImageAttribution a{color:#B7B3A5!important;text-decoration:underline!important;text-decoration-color:rgba(185,143,82,.55)!important;text-underline-offset:2px!important;}
+#dictionarySheet .sheet-word-kicker{margin:0 48px 5px 0!important;}
+#dictionarySheet h2#sheetWord{margin:0 48px 0 0!important;font-size:clamp(30px,8vw,38px)!important;line-height:1.24!important;}
+#dictionarySheet .sheet-reading{margin:4px 0 10px!important;}
+#dictionarySheet #sheetReading[hidden]{display:none!important;}
+#dictionarySheet .sheet-meaning{margin:0 0 10px!important;padding:10px 12px!important;gap:4px!important;border-radius:12px!important;}
+#dictionarySheet .sheet-meaning b{font-size:13px!important;line-height:1.48!important;font-weight:650!important;}
+#dictionarySheet .sheet-kanji-readings{margin:0 0 10px!important;}
+#dictionarySheet .sheet-example{margin:0 0 10px!important;padding:11px 12px!important;border-radius:12px!important;}
+#dictionarySheet .sheet-example p{font-size:13px!important;line-height:1.65!important;}
+#dictionarySheet .sheet-example small{font-size:9px!important;line-height:1.5!important;}
+#dictionarySheet .sheet-entry-navigation{position:sticky!important;z-index:4!important;bottom:calc(-12px - env(safe-area-inset-bottom))!important;flex:0 0 auto!important;margin: auto -18px calc(-12px - env(safe-area-inset-bottom))!important;padding:10px 18px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(20,27,22,.97)!important;}
+#dictionarySheet .sheet-entry-navigation button{min-height:40px!important;font-size:10px!important;}
+#dictionarySheet .morii-vocabulary-review{margin-top:10px!important;}
+@media(max-width:380px){
+  #dictionarySheet.bottom-sheet,#dictionarySheet.bottom-sheet.is-vocabulary-detail{width:calc(100% - 10px)!important;padding-left:13px!important;padding-right:13px!important;}
+  #sheetImageWrap .sheet-image-frame{height:clamp(196px,30vh,238px)!important;min-height:196px!important;}
+  #dictionarySheet .sheet-entry-navigation{margin-left:-13px!important;margin-right:-13px!important;padding-left:13px!important;padding-right:13px!important;}
+}
+
+/* Morii DEV.36 — respect hidden state, keep sheet controls clear of the photo, and restore reading details. */
+#dictionarySheet[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#sheetBackdrop[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#dictionarySheet:not([hidden]){display:flex!important;visibility:visible!important;pointer-events:auto!important;}
+#sheetBackdrop:not([hidden]){display:block!important;visibility:visible!important;pointer-events:auto!important;}
+#dictionarySheet .sheet-topbar{position:relative!important;display:flex!important;flex:0 0 38px!important;align-items:center!important;justify-content:center!important;width:100%!important;height:38px!important;min-height:38px!important;margin:0 0 10px!important;padding:0!important;}
+#dictionarySheet .sheet-topbar .sheet-handle{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:34px!important;height:4px!important;margin:0!important;flex:0 0 34px!important;}
+#dictionarySheet .sheet-topbar .sheet-close{position:absolute!important;top:0!important;right:0!important;z-index:6!important;display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;margin:0!important;border-radius:11px!important;cursor:pointer!important;touch-action:manipulation!important;pointer-events:auto!important;}
+#sheetImageWrap{margin-top:0!important;}
+#dictionarySheet .sheet-kanji-readings:not([hidden]){display:flex!important;visibility:visible!important;}
+#dictionarySheet .sheet-entry-navigation button{position:relative!important;z-index:5!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;}
+
+
+/* Morii DEV.37 — readable kana forms, Indonesian draft labels, no fuzzy learner photos. */
+#page-home .reading-home-continue .reading-home-symbol{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;flex:0 0 42px!important;}
+#page-home .reading-home-continue .reading-home-copy{flex:1 1 auto!important;min-width:0!important;width:auto!important;}
+#page-home .reading-home-continue .reading-home-copy b{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;}
+#page-home .reading-home-cover{display:none!important;}
+#dictionarySheet .sheet-meaning #sheetMeaningStatus{display:block!important;margin-top:3px!important;color:#A18B62!important;font-size:8px!important;line-height:1.4!important;letter-spacing:.15px!important;}
+#dictionarySheet .sheet-meaning #sheetMeaningStatus[hidden]{display:none!important;}
+#dictionarySheet .sheet-headword-note{display:block!important;margin:-4px 0 9px!important;color:#9AA795!important;font-size:9px!important;line-height:1.5!important;}
+#dictionarySheet .sheet-headword-note[hidden]{display:none!important;}
+#page-dictionary .dictionary-vocab-reading{display:block!important;}
+#page-dictionary .dictionary-vocab-reading[hidden]{display:none!important;}
+
+/* DEV.40 — richer Indonesian dictionary detail, safe text-only rendering. */
+#dictionarySheet .sheet-dictionary-extra{display:flex;flex-direction:column;gap:9px;margin:0 0 12px;}
+#dictionarySheet .sheet-dictionary-concept,
+#dictionarySheet .sheet-dictionary-senses,
+#dictionarySheet .sheet-dictionary-notes,
+#dictionarySheet .sheet-dictionary-forms{padding:11px 12px;border:1px solid rgba(236,239,234,.08);border-radius:12px;background:#151d17;}
+#dictionarySheet .sheet-extra-label,
+#dictionarySheet .sheet-dictionary-concept>span{display:block;margin:0 0 7px;color:#8a9a79;font-size:7px;font-weight:750;letter-spacing:1.1px;line-height:1.4;}
+#dictionarySheet .sheet-dictionary-concept p,
+#dictionarySheet .sheet-dictionary-forms p{margin:0;color:#dce2d9;font-size:10px;line-height:1.65;overflow-wrap:anywhere;}
+#dictionarySheet .sheet-dictionary-senses{display:flex;flex-direction:column;gap:8px;}
+#dictionarySheet .sheet-sense-group{display:flex;flex-direction:column;gap:4px;}
+#dictionarySheet .sheet-sense-group+ .sheet-sense-group{padding-top:8px;border-top:1px solid rgba(236,239,234,.07);}
+#dictionarySheet .sheet-sense-group>b{color:#c6cfbf;font-size:9px;font-weight:700;}
+#dictionarySheet .sheet-sense-group p{margin:0;color:#e3e8e1;font-size:10px;line-height:1.55;overflow-wrap:anywhere;}
+#dictionarySheet .sheet-dictionary-notes ul{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:15px;color:#bdc7b9;font-size:9px;line-height:1.6;}
+#dictionarySheet .sheet-dictionary-source{display:block;color:#84917f;font-size:7px;line-height:1.5;}
+#dictionarySheet .sheet-dictionary-source a,
+#dictionarySheet .sheet-example-source a{color:#b99a68;text-decoration:underline;text-underline-offset:2px;}
+#dictionarySheet .sheet-example-status{display:block;margin-top:4px;color:#a18b62;font-size:8px;line-height:1.45;}
+#dictionarySheet .sheet-additional-examples{display:flex;flex-direction:column;gap:7px;margin:0 0 12px;}
+#dictionarySheet .sheet-additional-example{display:flex;flex-direction:column;gap:5px;padding:10px 11px;border:1px solid rgba(236,239,234,.08);border-radius:12px;background:#151d17;}
+#dictionarySheet .sheet-additional-example p{margin:0;color:#e4e9e2;font-size:12px;line-height:1.7;overflow-wrap:anywhere;}
+#dictionarySheet .sheet-additional-example>small:not(.sheet-example-source){color:#bbc5b8;font-size:9px;line-height:1.55;}
+#dictionarySheet .sheet-additional-example .sheet-example-source{display:flex;flex-wrap:wrap;gap:4px;font-size:7px;}
+#dictionarySheet .sheet-dictionary-extra[hidden],
+#dictionarySheet .sheet-additional-examples[hidden],
+#dictionarySheet .sheet-example-status[hidden]{display:none!important;}
+@media(max-width:380px){
+  #dictionarySheet .sheet-dictionary-concept,#dictionarySheet .sheet-dictionary-senses,#dictionarySheet .sheet-dictionary-notes,#dictionarySheet .sheet-dictionary-forms{padding:9px 10px;}
+  #dictionarySheet .sheet-sense-group p{font-size:9px;}
+}
+#dictionarySheet .sheet-example-use-draft{align-self:flex-start;min-height:32px;padding:6px 10px;border:1px solid rgba(161,139,98,.32);border-radius:9px;background:rgba(52,75,57,.24);color:#d9e4d6;font-family:inherit;font-size:10px;font-weight:600;line-height:1.35;cursor:pointer}
+#dictionarySheet .sheet-example-use-draft:disabled{opacity:.4;cursor:not-allowed}
+
+
+/* Morii DEV.48 — licensed vocabulary-photo curation workspace. */
+html.morii-curation-mode #dictionarySheet .morii-vocabulary-review:not([hidden]){display:grid!important;}
+html.morii-curation-mode .morii-photo-queue-dashboard{display:grid!important;}
+.morii-photo-queue-dashboard{display:none;gap:11px;margin:0 0 14px;padding:13px;border:1px solid rgba(138,154,121,.28);border-radius:14px;background:#101713;color:#ECEFEA;}
+.morii-photo-queue-top{display:grid;gap:4px;}
+.morii-photo-queue-top .eyebrow{color:#A18B62;font-size:9px;letter-spacing:.12em;font-weight:800;}
+.morii-photo-queue-top>b{font-size:13px;}
+.morii-photo-queue-top>p,.morii-photo-queue-dashboard .morii-online-note{margin:0;color:#A7B0A6;font-size:10px;line-height:1.55;}
+.morii-photo-queue-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.morii-photo-queue-metrics>span{display:grid;gap:3px;padding:9px;border:1px solid rgba(138,154,121,.16);border-radius:10px;background:#151F18;min-width:0;}
+.morii-photo-queue-metrics b{font-size:17px;color:#D2B779;font-variant-numeric:tabular-nums;}
+.morii-photo-queue-metrics small{font-size:9px;color:#A7B0A6;}
+.morii-photo-queue-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.morii-photo-queue-actions button{min-height:38px;padding:8px 9px;border:1px solid rgba(138,154,121,.3);border-radius:9px;background:#1C2A20;color:#ECEFEA;font-size:10px;font-weight:750;cursor:pointer;}
+.morii-photo-queue-actions button:disabled{opacity:.45;cursor:not-allowed;}
+.morii-photo-queue-dashboard progress{width:100%;height:7px;border:0;border-radius:99px;overflow:hidden;background:#202822;}
+.morii-photo-queue-dashboard progress::-webkit-progress-bar{background:#202822;border-radius:99px;}
+.morii-photo-queue-dashboard progress::-webkit-progress-value{background:#78917A;border-radius:99px;}
+.morii-photo-review{display:grid;gap:10px;padding-top:12px;border-top:1px solid rgba(138,154,121,.22);}
+.morii-photo-review[hidden]{display:none!important;}
+.morii-photo-review h3{margin:0;font-size:14px;}
+.morii-photo-review .morii-photo-queue-actions{grid-template-columns:1fr;}
+.morii-photo-review .morii-photo-candidates:empty{display:none;}
+.morii-photo-candidate{grid-template-columns:minmax(104px,38%) minmax(0,1fr);}
+.morii-photo-candidate>img{aspect-ratio:1/1;object-fit:cover;background:#202822;}
+.morii-photo-candidate-copy>button{min-height:36px;}
+@media(max-width:380px){.morii-photo-queue-metrics{gap:5px}.morii-photo-queue-metrics>span{padding:7px}.morii-photo-queue-actions{grid-template-columns:1fr}}
+
+/* DEV.48 — explicit human review controls and photo-query provenance. */
+.morii-photo-query-label{display:grid!important;gap:5px!important;}
+.morii-photo-query-label>span{font-size:9px!important;color:#A7B0A6!important;font-weight:650!important;}
+.morii-photo-query-label input{width:100%!important;min-height:39px!important;border:1px solid rgba(138,154,121,.25)!important;border-radius:9px!important;background:#0F1511!important;color:#ECEFEA!important;padding:9px 10px!important;font:inherit!important;font-size:11px!important;}
+.morii-photo-search-queries{font-size:9px!important;line-height:1.55!important;color:#A7B0A6!important;overflow-wrap:anywhere!important;}
+.morii-photo-approval-checks{display:grid!important;gap:8px!important;margin:0!important;padding:10px!important;border:1px solid rgba(161,139,98,.3)!important;border-radius:10px!important;min-width:0!important;}
+.morii-photo-approval-checks legend{padding:0 5px!important;color:#D2B779!important;font-size:10px!important;font-weight:750!important;}
+.morii-photo-approval-checks label{display:flex!important;align-items:flex-start!important;gap:8px!important;color:#C5CEC4!important;font-size:9px!important;line-height:1.5!important;}
+.morii-photo-approval-checks input{flex:0 0 auto!important;width:15px!important;height:15px!important;margin:0!important;accent-color:#78917A!important;}
+
+
+/* DEV.49 — responsive photo curation controls and compact batch metrics. */
+.morii-photo-queue-metrics{grid-template-columns:repeat(4,minmax(0,1fr));}
+.morii-photo-batch-size{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,42%);align-items:center;gap:10px;padding:9px 10px;border:1px solid rgba(138,154,121,.16);border-radius:10px;background:#151F18;}
+.morii-photo-batch-size label{font-size:9px;font-weight:700;color:#C5CEC4;}
+.morii-photo-batch-size select{width:100%;min-width:0;min-height:36px;border:1px solid rgba(138,154,121,.25);border-radius:8px;background:#0F1511;color:#ECEFEA;padding:6px 8px;font-size:10px;}
+.morii-photo-candidate-copy{min-width:0;overflow-wrap:anywhere;}
+.morii-photo-candidate-copy a{display:inline-block;margin:5px 7px 0 0;color:#B9C9B9;font-size:10px;text-decoration:underline;text-underline-offset:2px;}
+.morii-photo-review input,.morii-photo-review button,.morii-photo-review select{max-width:100%;}
+@media(max-width:560px){.morii-photo-queue-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.morii-photo-batch-size{grid-template-columns:minmax(0,1fr) minmax(100px,40%);}}
+@media(max-width:380px){.morii-photo-candidate{grid-template-columns:minmax(0,1fr)!important;}.morii-photo-candidate>img{width:100%;max-height:190px;aspect-ratio:16/9;}}
+
+
+/* Morii DEV.51 — text-only vocabulary catalogue and classic flashcards. */
+#page-dictionary .dictionary-item.is-vocabulary{
+  display:grid!important;
+  grid-template-columns:72px minmax(0,1fr) 14px!important;
+  align-items:center!important;
+  gap:11px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:10px 1px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(236,239,234,.085)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  text-align:left!important;
+}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-kanji{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  width:72px!important;
+  min-width:72px!important;
+  max-width:72px!important;
+  height:72px!important;
+  min-height:72px!important;
+  max-height:72px!important;
+  flex:0 0 72px!important;
+  padding:3px!important;
+  border:1px solid rgba(236,239,234,.09)!important;
+  border-radius:13px!important;
+  overflow:hidden!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.16!important;
+  text-align:center!important;
+  background:#1D281F!important;
+  color:#E4E9DF!important;
+  font-family:'Noto Sans JP','Yu Gothic',sans-serif!important;
+}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-word-info{min-width:0!important;}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-word-top{gap:5px!important;}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-type{margin-left:auto!important;}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-thumb{display:none!important;}
+#dictionarySheet.is-vocabulary-detail #sheetImageWrap{display:none!important;}
+#vocabFlashVisual,.vocab-flash-visual,.morii-photo-review,.morii-photo-queue-dashboard,#mofiraDownloadManager,#mofiraImportImages,#mofiraImagesFile{display:none!important;}
+#flashCard.vocab-image-mode .flash-front>.card-topline,
+#flashCard.vocab-image-mode .flash-front>.card-content,
+#flashCard.vocab-image-mode .flash-front>.card-bottom{display:flex!important;}
+#flashCard.vocab-image-mode .flash-face.flash-front{padding:18px!important;background:#151A17!important;}
+@media(max-width:360px){
+  #page-dictionary .dictionary-item.is-vocabulary{grid-template-columns:64px minmax(0,1fr) 12px!important;gap:9px!important;}
+  #page-dictionary .dictionary-item.is-vocabulary .dictionary-kanji{width:64px!important;min-width:64px!important;max-width:64px!important;height:64px!important;min-height:64px!important;max-height:64px!important;flex-basis:64px!important;}
+}
+
+
+/* Morii DEV.53 — adaptive Japanese headword tiles and compact dictionary details. */
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-kanji,
+#page-dictionary .dictionary-item.is-kanji .dictionary-kanji{
+  box-sizing:border-box!important;
+  height:auto!important;
+  min-height:72px!important;
+  max-height:none!important;
+  align-self:center!important;
+  padding:8px 5px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  line-break:loose!important;
+  text-align:center!important;
+}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-kanji{
+  width:72px!important;min-width:72px!important;max-width:72px!important;
+  flex:0 0 72px!important;
+}
+#page-dictionary .dictionary-item.is-kanji .dictionary-kanji{
+  width:72px!important;min-width:72px!important;max-width:72px!important;
+  flex:0 0 72px!important;
+}
+#dictionarySheet #sheetDictionarySenses,
+#dictionarySheet #sheetDictionaryForms,
+#dictionarySheet #sheetAdditionalExamples{display:none!important;}
+@media(max-width:360px){
+  #page-dictionary .dictionary-item.is-vocabulary .dictionary-kanji,
+  #page-dictionary .dictionary-item.is-kanji .dictionary-kanji{
+    width:64px!important;min-width:64px!important;max-width:64px!important;
+    min-height:64px!important;height:auto!important;max-height:none!important;
+    flex-basis:64px!important;padding:7px 4px!important;
+  }
+}
+
+
+/* DEV.56 — final dictionary row geometry and full-width dock. */
+#page-dictionary .dictionary-item.is-vocabulary,
+#page-dictionary .dictionary-item.is-kanji{display:grid!important;grid-template-columns:var(--dict-tile-width,max-content) minmax(0,1fr) 14px!important;align-items:center!important;gap:10px!important;padding:8px 10px!important;}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-kanji,#page-dictionary .dictionary-item.is-kanji .dictionary-kanji{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;width:var(--dict-tile-width,max-content)!important;max-width:160px!important;flex:0 0 var(--dict-tile-width,auto)!important;padding:0 8px!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;line-break:normal!important;writing-mode:horizontal-tb!important;overflow:hidden!important;text-overflow:clip!important;line-height:1!important;letter-spacing:-.035em!important;}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-kanji{min-width:64px!important;height:64px!important;min-height:64px!important;max-height:64px!important;}
+#page-dictionary .dictionary-item.is-kanji .dictionary-kanji{min-width:72px!important;height:72px!important;min-height:72px!important;max-height:72px!important;}
+.bottom-nav{width:min(calc(100vw - 40px),440px)!important;max-width:440px!important;}
+@media(max-width:360px){.bottom-nav{width:calc(100vw - 30px)!important;}}
