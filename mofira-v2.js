@@ -4,6 +4,10 @@
   const $q = (s, r = document) => r.querySelector(s);
   const $$q = (s, r = document) => [...r.querySelectorAll(s)];
   const escapeHTML = value => { const el = document.createElement('span'); el.textContent = String(value ?? ''); return el.innerHTML; };
+  const capitalizeUiStart = value => {
+    const text = String(value ?? '');
+    return text.replace(/^(\s*[\p{P}\p{S}]*)(\p{Ll})/u, (_, prefix, first) => prefix + first.toLocaleUpperCase('id-ID'));
+  };
   const JLPT_LEVELS = ['N5','N4','N3','N2','N1'];
   const CURATION_MODE = false; // DEV.52 Text Edition: vocabulary-photo curation permanently disabled.
   if (CURATION_MODE) document.documentElement.classList.add('morii-curation-mode');
@@ -587,7 +591,7 @@
       extra.hidden = !extra.textContent;
     }
     const meaning = $q('#answerMeaning');
-    if (meaning) meaning.textContent = displayMeaning(card || {}) || 'Arti Indonesia belum tersedia.';
+    if (meaning) meaning.textContent = capitalizeUiStart(displayMeaning(card || {}) || 'Arti Indonesia belum tersedia.');
     // Vocabulary flashcards use recall of the written form; examples remain in Kamus detail.
     const example = $q('#answerExample'); if (example) { example.hidden = true; example.textContent = ''; }
     const translation = $q('#answerTranslation'); if (translation) { translation.hidden = true; translation.textContent = ''; }
@@ -910,7 +914,7 @@
         const word = document.createElement('b'); word.className = 'dictionary-outside-term'; word.textContent = reading; top.append(word);
       }
       const meaning = document.createElement('span'); meaning.className = 'dictionary-meaning';
-      meaning.textContent = concisePrimaryMeanings(displayMeaning(item));
+      meaning.textContent = capitalizeUiStart(concisePrimaryMeanings(displayMeaning(item)));
       info.append(top, meaning);
 
       const sideMeta = document.createElement('span'); sideMeta.className = 'dictionary-side-meta';
@@ -1128,7 +1132,7 @@
     const imageWrap = $('#sheetImageWrap'), img = $('#sheetImage');
     const gallery = $('#sheetImageGallery'); if (gallery) gallery.replaceChildren();
     const imageCredit = $('#sheetImageAttribution'); if (imageCredit) { imageCredit.hidden = true; imageCredit.replaceChildren(); }
-    if ($('#sheetMeaning')) $('#sheetMeaning').textContent = isVocab ? displayMeaning(item) : (item.meaning || 'Arti belum tersedia.');
+    if ($('#sheetMeaning')) $('#sheetMeaning').textContent = capitalizeUiStart(isVocab ? displayMeaning(item) : (item.meaning || 'Arti belum tersedia.'));
     const meaningStatus = $('#sheetMeaningStatus');
     // Editorial review flags stay in the review workflow/metadata, not in the normal learner-facing dictionary surface.
     if (meaningStatus) { meaningStatus.hidden = true; meaningStatus.textContent = ''; }

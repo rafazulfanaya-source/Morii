@@ -1,11 +1,18 @@
-# Morii 2.0 — Text Edition (DEV.66)
+# Morii 2.0 — Text Edition (DEV.67)
 
 **Paket:** runtime PWA untuk hosting statis atau GitHub Pages.  
-**Versi aplikasi:** `2.0.0-dev.66`  
-**Service Worker cache:** `morii-v2-shell-77`  
+**Versi aplikasi:** `2.0.0-dev.67`  
+**Service Worker cache:** `morii-v2-shell-78`  
 **Tanggal build:** 29 Desember 2026
 
 Morii adalah aplikasi belajar Bahasa Jepang dengan antarmuka Bahasa Indonesia. Paket ini mempertahankan alur Kanji, Kosakata, Kamus, Dokkai, Settings, progres lokal, backup/restore, audio, dan instalasi PWA. Build ini adalah **Text Edition**: foto Kosakata dan Flashcard berbasis foto belum disertakan.
+
+## Perubahan DEV.67
+
+### Warna dasar perangkat dan jarak gulir
+- Warna canvas paling bawah, theme color, dan splash background disamakan ke `#0B100C` agar menyatu dengan navigation bar tiga tombol Android; area atas tetap bernuansa hitam-hijau yang sama.
+- Padding akhir semua halaman yang dapat digulir dipadatkan dari 104 px menjadi 18 px ditambah safe area. Detail dan reader Dokkai juga mendapat footer yang lebih rapat.
+- Awal arti Kamus, gloss Flashcard Kosakata, detail Kamus, dan label antarmuka menggunakan kapital awal yang konsisten.
 
 ## Perubahan DEV.66
 
@@ -16,7 +23,7 @@ Morii adalah aplikasi belajar Bahasa Jepang dengan antarmuka Bahasa Indonesia. P
 
 ### Dokkai dan latar
 - Halaman detail bacaan menggunakan padding bawah khusus dan margin kartu yang lebih rapat, sehingga ruang kosong di atas navigasi bawah berkurang tanpa mengubah halaman reader/kuis.
-- Ujung bawah safe-area dibuat sedikit lebih gelap (`#111810`) sementara theme color bagian atas tetap `#0B100D`.
+- Warna ujung bawah dibuat sedikit lebih gelap menjadi `#111810`; DEV.67 kemudian menyamakan ujung canvas dan metadata perangkat ke warna navigation bar Android `#0B100C`.
 
 ## Isi pembelajaran
 
@@ -66,10 +73,18 @@ Arti, kelas kata, dan contoh yang masih berstatus draf bukan materi editorial ya
 1. Unggah **seluruh isi folder hasil ekstraksi** ke document root hosting HTTPS atau repository GitHub Pages. Jangan hanya mengunggah `index.html`.
 2. Pertahankan nama file dan struktur folder, terutama `icons/`, bundle JavaScript, `manifest.webmanifest`, dan `sw.js`.
 3. Buka aplikasi melalui HTTPS. PWA dan Service Worker tidak berjalan dari URL `file://`.
-4. Setelah deployment, muat ulang aplikasi agar Service Worker `morii-v2-shell-77` aktif. Jika aplikasi masih menampilkan versi lama, tutup aplikasi/PWA lalu buka kembali setelah service worker baru selesai memasang cache.
+4. Setelah deployment, muat ulang aplikasi agar Service Worker `morii-v2-shell-78` aktif. Jika aplikasi masih menampilkan versi lama, tutup aplikasi/PWA lalu buka kembali setelah service worker baru selesai memasang cache.
 
-Paket berisi 32 file: 19 aset app-shell serta bundle data yang dimuat per tingkat sesuai kebutuhan.
+Paket berisi 32 file: 20 aset app-shell serta bundle data yang dimuat per tingkat sesuai kebutuhan.
 
 ## Atribusi dan lisensi
 
 Baca `THIRD-PARTY-NOTICES.md` sebelum mendistribusikan atau memodifikasi data pihak ketiga. Jangan menghapus atribusi atau mengubah status draf menjadi disetujui tanpa proses editorial dan pemeriksaan lisensi yang sesuai.
+
+
+## DEV.67 — jarak gulir dan warna dasar perangkat
+
+- Ujung bawah canvas memakai `#0B100C`, sesuai warna area tiga tombol Android pada referensi layar. Theme color dan manifest background disamakan; bagian atas tetap sangat dekat dengan warna sebelumnya.
+- Padding akhir seluruh halaman scroll dipadatkan dari 104 px menjadi 18 px + safe area; detail dan reader Dokkai diberi ruang akhir khusus yang lebih pendek.
+- Awal teks makna Kamus, detail, dan label antarmuka menggunakan kapital awal yang konsisten.
+- Cache Service Worker dinaikkan ke `morii-v2-shell-78`.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0B100D">
+  <meta name="theme-color" content="#0B100C">
   <meta name="application-name" content="Morii — Belajar Bahasa Jepang">
   <meta name="description" content="Morii — ruang belajar bahasa Jepang yang tenang, fokus, dan konsisten.">
   <title>Morii — Belajar Bahasa Jepang · v2.0</title>
@@ -3817,9 +3817,10 @@ snd();layout();window.addEventListener('resize',layout);raf=requestAnimationFram
 'use strict';
 
 /* Morii mobile preview — local-only activity tracking, no account or server. */
-const APP_VERSION = '2.0.0-dev.66';
+const APP_VERSION = '2.0.0-dev.67';
 const STORAGE_KEY = 'mofira.ui.v2.0';
 const RELEASE_HISTORY = [
+  { version:'2.0.0-dev.67', date:'29 Desember 2026', icon:'↔', title:'Warna bawah dan ruang gulir diselaraskan', body:'Ujung latar bawah, canvas PWA, dan tema perangkat disamakan dengan warna navigation bar Android (#0B100C). Ruang kosong setelah konten pada seluruh halaman yang dapat digulir dipadatkan, termasuk detail bacaan dan reader Dokkai. Awal teks makna Kamus dan label antarmuka kini menggunakan kapital yang konsisten.' },
   { version:'2.0.0-dev.66', date:'29 Desember 2026', icon:'↔', title:'Kamus Kosakata dan jarak Dokkai diselaraskan', body:'Label JLPT dan kelas kata kini berada di sisi kanan bersama chevron. Ukuran tile dan tipografi Kamus Kosakata disamakan dengan Kamus Kanji. Daftar dan kartu Kosakata hanya menampilkan satu arti utama; detail Kamus tetap dapat menampilkan hingga tiga makna total. Warna ujung bawah dibuat sedikit lebih gelap, dan ruang kosong di bawah kartu detail Dokkai dipadatkan.' },
   { version:'2.0.0-dev.65', date:'29 Desember 2026', icon:'✓', title:'Dokkai, Kosakata, dan startup lebih ringan', body:'Tombol Furigana dan Terjemahan di reader kini tersinkron dengan Settings; halaman detail bacaan menampilkan kembali sampul, ringkasan, metadata, sasaran belajar, dan progres. Flashcard, Kuis Kalimat, dan heading About dirapikan. Arti Kosakata dibuat lebih ringkas, sementara detail Kamus menyediakan padanan tambahan. Pemuatan katalog JLPT dipercepat dengan pemuatan bertahap, indeks kata-bacaan, dan pekerjaan latar saat browser idle.' },
   { version:'2.0.0-dev.62', date:'29 Desember 2026', icon:'✦', title:'Animasi, ruang layar, dan kontrol audio disempurnakan', body:'Latar pembuka dan area bawah kembali menyatu dengan gradasi Subtle Forest. Flashcard dan Kuis dirapikan agar pas di layar tanpa scroll halaman, panel Kamus menjadi bottom sheet yang tidak menutupi header dan navigasi, jarak daftar dan selector latihan diselaraskan, volume ambient serta efek suara dapat diatur dengan nilai awal 100%, dan pergantian mode mendapat transisi singkat. Pemberitahuan versi tetap muncul sekali setelah pembaruan.' },
@@ -7874,7 +7875,7 @@ window.setTimeout(prefetchKanjiReadingDatabase, 1800);
 <script src="mofira-v2.js"></script>
 <script src="mofira-ui-polish.js"></script>
 <script src="morii-dev62.js"></script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=2.0.0-dev.66').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=2.0.0-dev.67').catch(function(){});});}</script>
 <script>(function(){
 /* soft tap for buttons that have no sound of their own */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button,[role="button"]');if(!t||t.disabled||t.closest('#mfIntro'))return;var n=feedbackSerial;setTimeout(function(){if(feedbackSerial===n)feedback('tap');},0);},true);
@@ -8521,5 +8522,71 @@ body::after{
   radial-gradient(ellipse 100% 94% at 50% 49%,transparent 48%,rgba(17,24,16,.025) 100%)!important;
 }
 </style>
+
+
+<style id="morii-dev67-bottom-canvas-scroll-and-capitalization">
+/* DEV.67 — Match the bottom canvas to Android's three-button navigation region. */
+html, body {
+  background-color: #0B100C !important;
+  color-scheme: dark;
+}
+body {
+  background-color: #0B100C !important;
+  background-image:
+    radial-gradient(ellipse 92% 68% at 50% 46%, rgba(52,75,57,.19) 0%, rgba(33,47,37,.11) 52%, transparent 84%),
+    linear-gradient(180deg,
+      #0B100D 0%, #0D120F 8%, #111812 19%, #141B16 34%,
+      #141B16 64%, #131A15 78%, #0E140F 90%, #0B100C 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+body::after {
+  background:
+    linear-gradient(180deg,
+      rgba(11,16,13,.22) 0%, rgba(11,16,13,.10) 9%, transparent 23%,
+      transparent 79%, rgba(11,16,12,.012) 100%),
+    radial-gradient(ellipse 100% 94% at 50% 49%, transparent 48%, rgba(11,16,12,.012) 100%) !important;
+}
+.app-shell { background: transparent !important; }
+
+/* The main scroll viewport already ends above the fixed dock; a short tail is sufficient. */
+#mainContent.main-content:not(.is-locked) {
+  padding-bottom: calc(18px + env(safe-area-inset-bottom)) !important;
+  scroll-padding-bottom: 12px !important;
+}
+#mainContent.main-content.is-locked {
+  padding-bottom: 0 !important;
+}
+#mainContent.main-content.is-dokkai-detail {
+  padding-bottom: calc(18px + env(safe-area-inset-bottom)) !important;
+}
+.page-bottom-space {
+  height: 4px !important;
+  min-height: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#dokkaiDetailView.dokkai-detail-view,
+#dokkaiReaderView.dokkai-reader-view {
+  padding-bottom: 4px !important;
+}
+#dokkaiDetailView .dokkai-detail-card { margin-bottom: 0 !important; }
+#dokkaiReaderView .dokkai-reader-foot {
+  margin: 14px 0 0 !important;
+  padding-top: 12px !important;
+  gap: 6px !important;
+}
+#dokkaiReaderView .page-bottom-space { height: 4px !important; }
+
+/* Sentence case: capitalize only the initial character of Indonesian UI copy. */
+#mainContent .page :is(h1,h2,h3,p,button,label,small,b,span)::first-letter,
+#dictionarySheet .sheet-meaning b::first-letter,
+#dictionarySheet .sheet-example small::first-letter,
+.bottom-nav .nav-item > span:last-child::first-letter {
+  text-transform: uppercase;
+}
+</style>
+
 </body>
 </html>
