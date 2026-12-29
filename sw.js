@@ -1,5 +1,5 @@
 /* Morii 2.0 app-shell service worker. Large JLPT/Jitendex level bundles are fetched and cached on demand to keep first launch fast. User images are stored in IndexedDB. */
-const CACHE_NAME = 'morii-v2-shell-79';
+const CACHE_NAME = 'morii-v2-shell-80';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ const APP_SHELL = [
   './morii-unmatched-editorial-drafts.js',
   './morii-legacy-candidates.json',
   './mofira-ui-polish.js',
-  './morii-dev62.js',
+  './morii-forest.js',
   './mofira-cover.js',
   './manifest.webmanifest',
   './morii-icon.svg',
