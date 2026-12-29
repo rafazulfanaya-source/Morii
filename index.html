@@ -3817,9 +3817,10 @@ snd();layout();window.addEventListener('resize',layout);raf=requestAnimationFram
 'use strict';
 
 /* Morii mobile preview — local-only activity tracking, no account or server. */
-const APP_VERSION = '2.0.0-dev.65';
+const APP_VERSION = '2.0.0-dev.66';
 const STORAGE_KEY = 'mofira.ui.v2.0';
 const RELEASE_HISTORY = [
+  { version:'2.0.0-dev.66', date:'29 Desember 2026', icon:'↔', title:'Kamus Kosakata dan jarak Dokkai diselaraskan', body:'Label JLPT dan kelas kata kini berada di sisi kanan bersama chevron. Ukuran tile dan tipografi Kamus Kosakata disamakan dengan Kamus Kanji. Daftar dan kartu Kosakata hanya menampilkan satu arti utama; detail Kamus tetap dapat menampilkan hingga tiga makna total. Warna ujung bawah dibuat sedikit lebih gelap, dan ruang kosong di bawah kartu detail Dokkai dipadatkan.' },
   { version:'2.0.0-dev.65', date:'29 Desember 2026', icon:'✓', title:'Dokkai, Kosakata, dan startup lebih ringan', body:'Tombol Furigana dan Terjemahan di reader kini tersinkron dengan Settings; halaman detail bacaan menampilkan kembali sampul, ringkasan, metadata, sasaran belajar, dan progres. Flashcard, Kuis Kalimat, dan heading About dirapikan. Arti Kosakata dibuat lebih ringkas, sementara detail Kamus menyediakan padanan tambahan. Pemuatan katalog JLPT dipercepat dengan pemuatan bertahap, indeks kata-bacaan, dan pekerjaan latar saat browser idle.' },
   { version:'2.0.0-dev.62', date:'29 Desember 2026', icon:'✦', title:'Animasi, ruang layar, dan kontrol audio disempurnakan', body:'Latar pembuka dan area bawah kembali menyatu dengan gradasi Subtle Forest. Flashcard dan Kuis dirapikan agar pas di layar tanpa scroll halaman, panel Kamus menjadi bottom sheet yang tidak menutupi header dan navigasi, jarak daftar dan selector latihan diselaraskan, volume ambient serta efek suara dapat diatur dengan nilai awal 100%, dan pergantian mode mendapat transisi singkat. Pemberitahuan versi tetap muncul sekali setelah pembaruan.' },
   { version:'2.0.0-dev.61', date:'29 Desember 2026', icon:'◐', title:'Gradasi hitam pekat di tepi layar dipulihkan', body:'Latar dasar kembali memakai gradasi Mofira: bagian paling atas dan bawah benar-benar hitam, lalu bertransisi perlahan ke charcoal dan Subtle Forest di area tengah. Area konten tetap transparan agar gradasi terlihat menyatu dengan layar perangkat. Warna panel, kartu, dan komponen tidak diubah.' },
@@ -7873,7 +7874,7 @@ window.setTimeout(prefetchKanjiReadingDatabase, 1800);
 <script src="mofira-v2.js"></script>
 <script src="mofira-ui-polish.js"></script>
 <script src="morii-dev62.js"></script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=2.0.0-dev.65').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=2.0.0-dev.66').catch(function(){});});}</script>
 <script>(function(){
 /* soft tap for buttons that have no sound of their own */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button,[role="button"]');if(!t||t.disabled||t.closest('#mfIntro'))return;var n=feedbackSerial;setTimeout(function(){if(feedbackSerial===n)feedback('tap');},0);},true);
@@ -8451,5 +8452,74 @@ body{background-color:#121913!important;}
 </style>
 
 <style id="morii-dev65-bottom-canvas">html,body{background-color:#121913!important;}body{background-color:#121913!important;background-image:radial-gradient(ellipse 92% 68% at 50% 46%,rgba(52,75,57,.19) 0%,rgba(33,47,37,.11) 52%,transparent 84%),linear-gradient(180deg,#0B100D 0%,#0D120F 8%,#111812 19%,#141B16 34%,#141B16 66%,#131A15 82%,#131A15 93%,#121913 100%)!important;background-repeat:no-repeat!important;background-size:cover!important;background-attachment:fixed!important;}body::after{background:linear-gradient(180deg,rgba(11,16,13,.22) 0%,rgba(11,16,13,.10) 9%,transparent 23%,transparent 79%,rgba(18,25,19,.025) 100%),radial-gradient(ellipse 100% 94% at 50% 49%,transparent 48%,rgba(18,25,19,.025) 100%)!important;}</style>
+<style id="morii-dev66-dictionary-and-bottom-spacing">
+/* Vocabulary dictionary mirrors the Kanji dictionary scale; metadata sits in a right rail. */
+#page-dictionary .dictionary-item.is-vocabulary{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  padding:8px 9px!important;box-sizing:border-box!important;
+}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-kanji{
+  box-sizing:border-box!important;min-width:72px!important;width:var(--dict-tile-width,72px)!important;
+  height:72px!important;min-height:72px!important;max-height:72px!important;
+  flex:0 0 var(--dict-tile-width,72px)!important;
+}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-word-info{
+  flex:1 1 auto!important;min-width:0!important;max-width:none!important;gap:4px!important;
+}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-word-top{
+  display:flex!important;align-items:center!important;flex-wrap:nowrap!important;min-width:0!important;gap:4px!important;
+}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-outside-term{
+  display:block!important;min-width:0!important;max-width:100%!important;
+  font:500 15px/1.25 'Noto Sans JP',sans-serif!important;color:#F1EFE6!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#page-dictionary .dictionary-item.is-vocabulary .dictionary-meaning{
+  display:block!important;min-width:0!important;font-size:9px!important;line-height:1.4!important;
+  color:#8A9A79!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#page-dictionary .dictionary-side-meta{
+  display:flex!important;flex:0 0 auto!important;min-width:58px!important;max-width:82px!important;
+  flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;
+  gap:3px!important;margin-left:auto!important;text-align:right!important;
+}
+#page-dictionary .dictionary-level-pill,
+#page-dictionary .dictionary-pos-pill{
+  display:block!important;max-width:82px!important;min-width:0!important;box-sizing:border-box!important;
+  padding:3px 5px!important;border:1px solid rgba(138,154,121,.14)!important;border-radius:6px!important;
+  background:rgba(101,121,87,.12)!important;color:#A9B6A9!important;
+  font:600 7px/1.2 'DM Sans',sans-serif!important;letter-spacing:.15px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#page-dictionary .dictionary-level-pill{color:#D0D8CB!important;background:rgba(101,121,87,.19)!important;}
+#page-dictionary .dictionary-chevron{
+  display:block!important;flex:0 0 10px!important;width:10px!important;min-width:10px!important;
+  margin:0!important;padding:0!important;text-align:right!important;line-height:1!important;
+}
+@media(max-width:360px){
+  #page-dictionary .dictionary-item.is-vocabulary{gap:7px!important;padding-inline:8px!important;}
+  #page-dictionary .dictionary-side-meta{min-width:54px!important;max-width:68px!important;}
+  #page-dictionary .dictionary-level-pill,#page-dictionary .dictionary-pos-pill{max-width:68px!important;font-size:6.5px!important;}
+  #page-dictionary .dictionary-item.is-vocabulary .dictionary-outside-term{font-size:14px!important;}
+}
+
+/* Only the Dokkai reading-detail page loses excess lower spacing; reader and quiz stay unchanged. */
+.main-content.is-dokkai-detail{padding-bottom:4px!important;}
+#dokkaiDetailView .dokkai-detail-card{margin-bottom:2px!important;}
+
+/* Slightly deepen only the bottom edge so it blends with Android's three-button area. */
+html,body{background-color:#111810!important;}
+body{
+  background-color:#111810!important;
+  background-image:
+    radial-gradient(ellipse 92% 68% at 50% 46%,rgba(52,75,57,.19) 0%,rgba(33,47,37,.11) 52%,transparent 84%),
+    linear-gradient(180deg,#0B100D 0%,#0D120F 8%,#111812 19%,#141B16 34%,#141B16 66%,#131A15 82%,#121913 93%,#111810 100%)!important;
+  background-repeat:no-repeat!important;background-size:cover!important;background-attachment:fixed!important;
+}
+body::after{
+  background:linear-gradient(180deg,rgba(11,16,13,.22) 0%,rgba(11,16,13,.10) 9%,transparent 23%,transparent 79%,rgba(17,24,16,.025) 100%),
+  radial-gradient(ellipse 100% 94% at 50% 49%,transparent 48%,rgba(17,24,16,.025) 100%)!important;
+}
+</style>
 </body>
 </html>

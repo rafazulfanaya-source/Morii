@@ -1,11 +1,22 @@
-# Morii 2.0 — Text Edition (DEV.65)
+# Morii 2.0 — Text Edition (DEV.66)
 
 **Paket:** runtime PWA untuk hosting statis atau GitHub Pages.  
-**Versi aplikasi:** `2.0.0-dev.65`  
-**Service Worker cache:** `morii-v2-shell-76`  
+**Versi aplikasi:** `2.0.0-dev.66`  
+**Service Worker cache:** `morii-v2-shell-77`  
 **Tanggal build:** 29 Desember 2026
 
 Morii adalah aplikasi belajar Bahasa Jepang dengan antarmuka Bahasa Indonesia. Paket ini mempertahankan alur Kanji, Kosakata, Kamus, Dokkai, Settings, progres lokal, backup/restore, audio, dan instalasi PWA. Build ini adalah **Text Edition**: foto Kosakata dan Flashcard berbasis foto belum disertakan.
+
+## Perubahan DEV.66
+
+### Kamus Kosakata
+- Label JLPT dan kelas kata dipindahkan ke rail metadata sisi kanan, tepat sebelum chevron, dan diratakan kanan agar satu tepi visual.
+- Tinggi tile, batas ukuran huruf, serta skala teks Kosakata disamakan dengan Kamus Kanji.
+- Tampilan ringkas memakai satu gloss utama; detail Kamus mempertahankan satu arti utama dan maksimal dua makna tambahan (tiga total).
+
+### Dokkai dan latar
+- Halaman detail bacaan menggunakan padding bawah khusus dan margin kartu yang lebih rapat, sehingga ruang kosong di atas navigasi bawah berkurang tanpa mengubah halaman reader/kuis.
+- Ujung bawah safe-area dibuat sedikit lebih gelap (`#111810`) sementara theme color bagian atas tetap `#0B100D`.
 
 ## Isi pembelajaran
 
@@ -55,7 +66,7 @@ Arti, kelas kata, dan contoh yang masih berstatus draf bukan materi editorial ya
 1. Unggah **seluruh isi folder hasil ekstraksi** ke document root hosting HTTPS atau repository GitHub Pages. Jangan hanya mengunggah `index.html`.
 2. Pertahankan nama file dan struktur folder, terutama `icons/`, bundle JavaScript, `manifest.webmanifest`, dan `sw.js`.
 3. Buka aplikasi melalui HTTPS. PWA dan Service Worker tidak berjalan dari URL `file://`.
-4. Setelah deployment, muat ulang aplikasi agar Service Worker `morii-v2-shell-76` aktif. Jika aplikasi masih menampilkan versi lama, tutup aplikasi/PWA lalu buka kembali setelah service worker baru selesai memasang cache.
+4. Setelah deployment, muat ulang aplikasi agar Service Worker `morii-v2-shell-77` aktif. Jika aplikasi masih menampilkan versi lama, tutup aplikasi/PWA lalu buka kembali setelah service worker baru selesai memasang cache.
 
 Paket berisi 32 file: 19 aset app-shell serta bundle data yang dimuat per tingkat sesuai kebutuhan.
 

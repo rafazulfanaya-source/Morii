@@ -213,7 +213,7 @@
     if (!text) return '';
     // Compact surfaces show only one primary gloss. Additional senses remain
     // in the source data and are selectively exposed in the dictionary detail.
-    return (text.split(/\s*[;；]\s*/u).map(part => part.trim()).find(Boolean) || '');
+    return (text.split(/\s*[;；]\s*|[\r\n]+/u).map(part => part.trim()).find(Boolean) || '');
   }
   function displayMeaning(entry) {
     const meaning = String(entry?.meaning || '').trim()
@@ -890,9 +890,10 @@
       tile.className = `dictionary-kanji ${hasKanji ? 'dictionary-kanji-tile' : 'dictionary-kana-tile'}`;
       const glyphCount = Math.max(1, Array.from(headword).length);
       const shellWidth = document.querySelector('.app-shell')?.clientWidth || window.innerWidth || 390;
-      const maxTileWidth = Math.max(64, Math.min(160, Math.floor(shellWidth * .40)));
-      const tileFontSize = Math.max(11, Math.min(28, Math.floor((maxTileWidth - 18) / glyphCount)));
-      const tileWidth = Math.max(64, Math.min(maxTileWidth, Math.ceil(glyphCount * tileFontSize + 18)));
+      const maxTileWidth = Math.max(72, Math.min(160, Math.floor(shellWidth * .40)));
+      // Match the Kanji dictionary tile geometry and typography in both decks.
+      const tileFontSize = Math.max(11, Math.min(30, Math.floor((maxTileWidth - 18) / glyphCount)));
+      const tileWidth = Math.max(72, Math.min(maxTileWidth, Math.ceil(glyphCount * tileFontSize + 18)));
       tile.textContent = headword;
       tile.title = headword;
       tile.setAttribute('aria-label', `Kosakata ${headword}`);
@@ -903,19 +904,25 @@
       const info = document.createElement('span'); info.className = 'dictionary-word-info';
       const top = document.createElement('span'); top.className = 'dictionary-word-top';
       const reading = String(item.reading || '').trim();
-      // Keep the furigana/readout visible on the right even when the headword
-      // itself is kana-only (e.g. アパート or いくつ).
+      // Keep the reading on the content column; JLPT and POS share a compact
+      // right-hand metadata rail aligned to the trailing chevron.
       if (reading) {
         const word = document.createElement('b'); word.className = 'dictionary-outside-term'; word.textContent = reading; top.append(word);
       }
-      const level = document.createElement('span'); level.className = 'dictionary-type'; level.textContent = String(item.jlptLevel || 'JLPT').toUpperCase();
-      top.append(level);
-      const meaning = document.createElement('span'); meaning.className = 'dictionary-meaning'; meaning.textContent = displayMeaning(item);
-      const meta = document.createElement('span'); meta.className = 'dictionary-meta-row';
-      const type = document.createElement('span'); type.className = 'dictionary-type'; type.textContent = partOfSpeechLabel(item);
-      meta.append(type); info.append(top, meaning, meta);
+      const meaning = document.createElement('span'); meaning.className = 'dictionary-meaning';
+      meaning.textContent = concisePrimaryMeanings(displayMeaning(item));
+      info.append(top, meaning);
+
+      const sideMeta = document.createElement('span'); sideMeta.className = 'dictionary-side-meta';
+      sideMeta.setAttribute('aria-label', `Tingkat ${String(item.jlptLevel || 'JLPT').toUpperCase()}, ${partOfSpeechLabel(item)}`);
+      const level = document.createElement('span'); level.className = 'dictionary-level-pill';
+      level.textContent = String(item.jlptLevel || 'JLPT').toUpperCase();
+      const type = document.createElement('span'); type.className = 'dictionary-pos-pill';
+      type.textContent = partOfSpeechLabel(item);
+      sideMeta.append(level, type);
+
       const arrow = document.createElement('span'); arrow.className = 'dictionary-chevron'; arrow.textContent = '›';
-      button.append(tile, info, arrow);
+      button.append(tile, info, sideMeta, arrow);
       button.addEventListener('click', () => {
         dictionarySwipeIndex = dictionaryItemsForSwipe.findIndex(entry => entry.id === item.id);
         openDictionaryItem(item);
@@ -1285,6 +1292,10 @@
     const note = $('#dokkaiDetailSerialNote');
     if (note) note.textContent = item.kind === 'serial' ? `${item.seriesTitle} · ${item.seriesSubtitle} · Bab ${item.lesson} dari 14` : 'Bacaan ini berdiri sendiri dan dapat dibaca sesuai tingkat yang dipilih.';
   }
+  function syncDokkaiDetailSpacing() {
+    const detail = $('#dokkaiDetailView');
+    document.querySelector('.main-content')?.classList.toggle('is-dokkai-detail', !!detail && !detail.hidden);
+  }
   window.openDokkaiDetail = function(id) {
     const item = getDokkaiReading(id); if (!item) return;
     if (state.settings.focusMode !== 'dokkai') setFocusMode('dokkai');
@@ -1292,6 +1303,7 @@
     ensureDokkaiDetailView();
     $('#dokkaiListView').hidden = true; $('#dokkaiDetailView').hidden = false;
     $('#dokkaiReaderView').hidden = true; $('#dokkaiQuizView').hidden = true; $('#dokkaiResultView').hidden = true;
+    syncDokkaiDetailSpacing();
     renderDokkaiDetail(); navigate('dokkai'); mainContent.scrollTop = 0;
   };
   window.renderDokkaiList = function() {
@@ -1308,11 +1320,11 @@
   };
   window.openDokkaiReading = function(id) {
     ensureDokkaiDetailView();
-    $('#dokkaiDetailView').hidden = true;
+    $('#dokkaiDetailView').hidden = true; syncDokkaiDetailSpacing();
     return original.openDokkaiReading(id);
   };
   window.returnDokkaiList = function() {
-    ensureDokkaiDetailView(); $('#dokkaiDetailView').hidden = true;
+    ensureDokkaiDetailView(); $('#dokkaiDetailView').hidden = true; syncDokkaiDetailSpacing();
     return original.returnDokkaiList();
   };
   window.renderDokkai = function() {
@@ -1321,10 +1333,11 @@
       renderNavigationForMode();
       $('#dokkaiListView').hidden = true; $('#dokkaiDetailView').hidden = false;
       $('#dokkaiReaderView').hidden = true; $('#dokkaiQuizView').hidden = true; $('#dokkaiResultView').hidden = true;
+      syncDokkaiDetailSpacing();
       renderDokkaiDetail(); return;
     }
     original.renderDokkai();
-    $('#dokkaiDetailView').hidden = true;
+    $('#dokkaiDetailView').hidden = true; syncDokkaiDetailSpacing();
   };
   window.renderDokkaiReader = function() {
     // The live reader state is the single source of truth. Settings initialize it
@@ -2749,6 +2762,8 @@
   window.setFocusMode = function(type) {
     const result = original.setFocusMode(type);
     renderNavigationForMode();
+    // The reduced bottom padding is scoped to the visible Dokkai detail page only.
+    if (type !== 'dokkai') document.querySelector('.main-content')?.classList.remove('is-dokkai-detail');
     if (type === 'dokkai') {
       // Dokkai's dictionary context is always Kanji, even when the last Flashcard deck was Vocabulary.
       activeDictionaryLesson = 'all';
