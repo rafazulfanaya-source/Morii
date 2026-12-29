@@ -1,4 +1,4 @@
-# Pemberitahuan Sumber Data Pihak Ketiga — Morii Text Edition DEV.62
+# Pemberitahuan Sumber Data Pihak Ketiga — Morii Text Edition DEV.63
 
 Tanggal status: 29 Desember 2026.
 

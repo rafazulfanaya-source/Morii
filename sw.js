@@ -1,5 +1,5 @@
 /* Morii 2.0 app-shell service worker. User images are stored in IndexedDB by the app. */
-const CACHE_NAME = 'morii-v2-shell-73';
+const CACHE_NAME = 'morii-v2-shell-74';
 const APP_SHELL = [
   './',
   './index.html',

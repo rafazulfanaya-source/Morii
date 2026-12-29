@@ -1192,43 +1192,65 @@
     $('#dokkaiDetailBack').addEventListener('click', returnDokkaiList);
     $('#dokkaiDetailPenanda').addEventListener('click', () => {
       if (!activeDokkaiReadingId) return;
-      toggleDokkaiPenanda(activeDokkaiReadingId); renderDokkaiDetail();
+      toggleDokkaiBookmark(activeDokkaiReadingId); renderDokkaiDetail();
     });
     $('#dokkaiStartReading').addEventListener('click', () => { if (activeDokkaiReadingId) openDokkaiReading(activeDokkaiReadingId); });
   }
   function renderDokkaiDetail() {
     const item = getDokkaiReading(activeDokkaiReadingId); if (!item) return;
     ensureDokkaiDetailView();
-    $('#dokkaiDetailCover').src = svgDataUri(coverSvg(item));
-    $('#dokkaiDetailCover').alt = `Ilustrasi cerita ${item.titleId || item.baseTitle || item.title}`;
-    $('#dokkaiDetailEyebrow').textContent = item.kind === 'serial' ? `CERITA BERSAMBUNG · BAB ${item.lesson}` : `PELAJARAN ${item.lesson} · ${item.levelLabel.toUpperCase()} BACAAN`;
     const renderedTitle = (window.renderDokkaiInline || original.renderDokkaiInline)(item.title || item.baseTitle || '', item.lesson);
-    $('#dokkaiDetailTitleJp').innerHTML = renderedTitle;
-    $('#dokkaiDetailFurigana').textContent = extractTitleFurigana(renderedTitle);
-    $('#dokkaiDetailTitleId').textContent = item.titleId || item.baseTitle || item.title;
-    $('#dokkaiDetailSummary').textContent = detailSummary(item);
+    const plainTitle = item.titleId || item.baseTitle || item.title || 'Bacaan';
+    const summary = detailSummary(item);
     const progress = state.progress.dokkai;
     const completed = progress.completed[item.id];
     const position = Number(progress.positions[item.id] || 0);
     const percent = completed ? 100 : Math.max(0, Math.min(99, Math.round(position / estimateReadingHeight(item) * 100)));
+
+    const cover = $('#dokkaiDetailCover');
+    if (cover) { cover.src = svgDataUri(coverSvg(item)); cover.alt = `Ilustrasi cerita ${plainTitle}`; }
+    const eyebrow = $('#dokkaiDetailEyebrow');
+    if (eyebrow) eyebrow.textContent = item.kind === 'serial' ? `CERITA BERSAMBUNG · BAB ${item.lesson}` : `PELAJARAN ${item.lesson} · ${item.levelLabel.toUpperCase()} BACAAN`;
+    const titleJp = $('#dokkaiDetailTitleJp'); if (titleJp) titleJp.innerHTML = renderedTitle;
+    const titleFurigana = $('#dokkaiDetailFurigana'); if (titleFurigana) titleFurigana.textContent = extractTitleFurigana(renderedTitle);
+    const titleId = $('#dokkaiDetailTitleId') || $('#dokkaiDetailTitle'); if (titleId) titleId.textContent = plainTitle;
+    const summaryNode = $('#dokkaiDetailSummary'); if (summaryNode) summaryNode.textContent = summary;
+
     const metadata = [
       ['Pelajaran', `Pelajaran ${item.lesson}`],
-      ['Tingkat', item.kind === 'serial' ? 'Serial' : item.levelLabel],
+      ['Tingkat', item.kind === 'serial' ? 'Serial' : (item.levelLabel || item.level)],
       ['Genre', item.genre || '—'],
       ['Estimasi baca', `${item.minutes} menit`],
       ['Bagian', `${(item.paragraphs || []).length} paragraf`],
       ['Jenis cerita', item.kind === 'serial' ? 'Cerita bersambung' : 'Bacaan mandiri']
     ];
-    $('#dokkaiDetailMeta').innerHTML = metadata.map(([label, value]) => `<div><span>${escapeHTML(label)}</span><b>${escapeHTML(value)}</b></div>`).join('');
-    const skills = ['Pemahaman isi bacaan', 'Konteks kosakata', 'Membaca Kanji sesuai pelajaran', item.kind === 'serial' ? 'Mengikuti alur cerita bersambung' : 'Menyelesaikan bacaan mandiri'];
-    $('#dokkaiDetailSkills').innerHTML = skills.map(skill => `<span>${escapeHTML(skill)}</span>`).join('');
-    $('#dokkaiDetailProgressLabel').textContent = completed ? `Selesai · ${completed.score}/5` : percent ? `${percent}% dibaca` : 'Belum dibaca';
-    $('#dokkaiDetailProgress').style.width = `${percent}%`;
-    const bookmark = isDokkaiPenandaed(item.id);
-    $('#dokkaiDetailPenanda').innerHTML = bookmark ? '◆ Tersimpan' : '◇ Penanda';
-    $('#dokkaiDetailPenanda').setAttribute('aria-pressed', String(bookmark));
-    $('#dokkaiStartReading').innerHTML = position > 0 && !completed ? 'Lanjutkan Membaca <span>→</span>' : completed ? 'Baca Ulang <span>→</span>' : 'Mulai Baca <span>→</span>';
-    $('#dokkaiDetailSerialNote').textContent = item.kind === 'serial' ? `${item.seriesTitle} · ${item.seriesSubtitle} · Bab ${item.lesson} dari 14` : 'Bacaan ini berdiri sendiri dan dapat dibaca sesuai tingkat yang dipilih.';
+    const metaNode = $('#dokkaiDetailMeta');
+    if (metaNode) {
+      metaNode.innerHTML = metadata.map(([label, value]) => `<span><b>${escapeHTML(label)}</b> ${escapeHTML(value)}</span>`).join('');
+    }
+    const skillsNode = $('#dokkaiDetailSkills');
+    if (skillsNode) {
+      const skills = ['Pemahaman isi bacaan', 'Konteks kosakata', 'Membaca Kanji sesuai pelajaran', item.kind === 'serial' ? 'Mengikuti alur cerita bersambung' : 'Menyelesaikan bacaan mandiri'];
+      skillsNode.innerHTML = skills.map(skill => `<span>${escapeHTML(skill)}</span>`).join('');
+    }
+    const progressLabel = completed ? `Selesai · ${completed.score}/5` : percent ? `${percent}% dibaca` : 'Belum dibaca';
+    const progressNode = $('#dokkaiDetailProgress') || $('#dokkaiDetailProgressFill');
+    if (progressNode) progressNode.style.width = `${percent}%`;
+    const progressCopy = $('#dokkaiDetailProgressLabel') || $('#dokkaiDetailProgressCopy');
+    if (progressCopy) progressCopy.textContent = progressLabel;
+
+    const bookmark = typeof window.isDokkaiBookmarked === 'function'
+      ? window.isDokkaiBookmarked(item.id)
+      : (Array.isArray(progress.bookmarks) && progress.bookmarks.includes(item.id));
+    const bookmarkNode = $('#dokkaiDetailPenanda') || $('#dokkaiDetailBookmark');
+    if (bookmarkNode) {
+      bookmarkNode.innerHTML = bookmark ? '◆ <span>Tersimpan</span>' : '◇ <span>Penanda</span>';
+      bookmarkNode.setAttribute('aria-pressed', String(bookmark));
+    }
+    const startNode = $('#dokkaiStartReading') || $('#dokkaiDetailStart');
+    if (startNode) startNode.innerHTML = position > 0 && !completed ? 'Lanjutkan membaca <span>→</span>' : completed ? 'Baca ulang <span>↻</span>' : 'Mulai membaca <span>→</span>';
+    const note = $('#dokkaiDetailSerialNote');
+    if (note) note.textContent = item.kind === 'serial' ? `${item.seriesTitle} · ${item.seriesSubtitle} · Bab ${item.lesson} dari 14` : 'Bacaan ini berdiri sendiri dan dapat dibaca sesuai tingkat yang dipilih.';
   }
   window.openDokkaiDetail = function(id) {
     const item = getDokkaiReading(id); if (!item) return;
@@ -1277,8 +1299,7 @@
     original.renderDokkaiReader();
   };
   window.updateDokkaiReaderControls = function() {
-    if (state.settings.dokkaiFurigana !== undefined) state.progress.dokkai.furigana = !!state.settings.dokkaiFurigana;
-    if (state.settings.dokkaiTranslation !== undefined) state.progress.dokkai.translation = !!state.settings.dokkaiTranslation;
+    // Settings are the initial preference on entry; the reader's own controls own live state.
     original.updateDokkaiReaderControls();
   };
   // Capture the list-card click before the v1.8.4 reader shortcut so the library detail is shown first.
