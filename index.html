@@ -2832,7 +2832,7 @@ button:focus-visible{outline:2px solid #B7B3A5;outline-offset:2px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Morii">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>#mfIntro{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#000000;overflow:hidden;touch-action:none;overscroll-behavior:none;font-family:'Manrope','DM Sans',-apple-system,'Segoe UI',sans-serif;color:#F1EFE6;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+<style>#mfIntro{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#0B100D;overflow:hidden;touch-action:none;overscroll-behavior:none;font-family:'Manrope','DM Sans',-apple-system,'Segoe UI',sans-serif;color:#F1EFE6;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #mfIntroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mf-copy{z-index:1;isolation:isolate;position:absolute;left:0;right:0;top:66%;text-align:center;pointer-events:none;padding:0 20px;transition:opacity .6s ease,transform .8s ease}
 .mf-title{margin:0;font-size:clamp(30px,10vw,52px);font-weight:800;letter-spacing:.3em;padding-left:.3em;color:#fff;text-shadow:0 2px 14px rgba(10, 12, 11, .9),0 0 30px rgba(138, 154, 121, .55)}
@@ -2849,6 +2849,11 @@ button:focus-visible{outline:2px solid #B7B3A5;outline-offset:2px}
 #mfIntroSkip:focus-visible{outline:2px solid #B98F52;outline-offset:3px}
 #mfIntroSkip span{color:#B98F52;font-size:16px;line-height:1}
 #mfIntro.mf-out #mfIntroSkip{opacity:0;pointer-events:none;transition:opacity .2s ease}
+/* DEV.62: defer the small text-only skip control until the intro midpoint. */
+.mf-hint,.mf-hint-on .mf-hint{display:none!important}
+#mfIntroSkip{min-width:0!important;min-height:34px!important;padding:4px 12px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:rgba(241,239,230,.68)!important;font-size:11px!important;letter-spacing:.14em!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#mfIntro.mf-skip-visible #mfIntroSkip{opacity:.78!important;visibility:visible!important;pointer-events:auto!important}
+#mfIntro.mf-out #mfIntroSkip{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 
 /* Morii v2.0 TEXT EDITION — complete dictionary-wide KANJIDIC2 readings with offline cache. */
 .dictionary-item{min-width:0;gap:10px;overflow:hidden}
@@ -2876,36 +2881,10 @@ button:focus-visible{outline:2px solid #B7B3A5;outline-offset:2px}
 </style>
 
 <style id="mofira-v173-edge-gradient">
-/* Subtle Forest: page edges and surfaces stay matte charcoal. */
-html { background: #000000; background-color: #000000; }
-body {
-  background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 84% 54% at 50% 48%, rgba(52, 75, 57, .20) 0%, rgba(41, 49, 43, .12) 48%, transparent 78%),
-    linear-gradient(180deg,
-      #000000 0%, #000000 4%, #0B100D 8%, #0B100D 14%, #141B16 24%,
-      #141B16 39%, #141B16 51%, #141B16 64%, #141B16 76%, #0B100D 86%,
-      #0B100D 92%, #000000 96%, #000000 100%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-size: cover;
-}
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg,
-      #000000 0%, #000000 4.5%, rgba(0,0,0,.86) 6%, rgba(0,0,0,.66) 8%,
-      rgba(0,0,0,.44) 10%, rgba(0,0,0,.26) 12.5%, rgba(0,0,0,.12) 15%,
-      rgba(0,0,0,.04) 18%, transparent 21%,
-      transparent 79%, rgba(0,0,0,.04) 82%, rgba(0,0,0,.12) 85%,
-      rgba(0,0,0,.26) 87.5%, rgba(0,0,0,.44) 90%, rgba(0,0,0,.66) 92%,
-      rgba(0,0,0,.86) 94%, #000000 95.5%, #000000 100%),
-    radial-gradient(ellipse 100% 94% at 50% 49%, transparent 45%, rgba(0,0,0,.2) 100%);
-}
+/* Subtle Forest base: soft charcoal-to-forest blend, not a pure-black vignette. */
+html{background:#0B100D!important;background-color:#0B100D!important}
+body{background-color:#0B100D!important;background-image:radial-gradient(ellipse 92% 68% at 50% 46%,rgba(52,75,57,.19) 0%,rgba(33,47,37,.11) 52%,transparent 84%),linear-gradient(180deg,#0B100D 0%,#0D120F 8%,#111812 19%,#141B16 34%,#141B16 66%,#111812 83%,#0D120F 94%,#0B100D 100%)!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-size:cover!important}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,16,13,.22) 0%,rgba(11,16,13,.10) 9%,transparent 23%,transparent 77%,rgba(11,16,13,.10) 91%,rgba(11,16,13,.22) 100%),radial-gradient(ellipse 100% 94% at 50% 49%,transparent 48%,rgba(11,16,13,.10) 100%)}
 </style>
 <style id="mofira-motion">
 @media (prefers-reduced-motion:no-preference){
@@ -3246,8 +3225,7 @@ button:not(:disabled):active{scale:.965}
   <div class="mf-copy">
     <img class="mf-logo-mark" src="./icons/morii-logo.png" alt="" aria-hidden="true"><h1 class="mf-title" aria-label="Morii"><span style="--i:0">M</span><span style="--i:1">O</span><span style="--i:2">R</span><span style="--i:3">I</span><span style="--i:4">I</span></h1>
   </div>
-  <p class="mf-hint" aria-hidden="true">Animasi pembuka Morii</p>
-  <button id="mfIntroSkip" type="button" aria-label="Lewati animasi pembuka">Lewati intro <span aria-hidden="true">→</span></button>
+  <button id="mfIntroSkip" type="button" aria-label="Lewati animasi pembuka">Lewati</button>
 </div>
 <script>
 (function(){
@@ -3326,8 +3304,8 @@ function end(){if(ended)return;ended=true;fadeSnd();cancelAnimationFrame(raf);wi
 function frame(now){
   if(t0===null)t0=now;var t=cur=(now-t0)/1000+off,i,bp=seg(t,3,6.5);
   var g=cx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,'#000000');
-  g.addColorStop(.045,'#000000');
+  g.addColorStop(0,'#0B100D');
+  g.addColorStop(.045,'#0B100D');
   g.addColorStop(.11,mix([3,5,4],[12,22,14],bp));
   g.addColorStop(.22,mix([7,12,8],[18,32,20],bp));
   g.addColorStop(.38,mix([9,16,10],[22,38,22],bp));
@@ -3335,8 +3313,8 @@ function frame(now){
   g.addColorStop(.68,mix([9,16,10],[22,38,22],bp));
   g.addColorStop(.8,mix([5,10,7],[14,24,15],bp));
   g.addColorStop(.9,mix([2,4,3],[5,10,6],bp));
-  g.addColorStop(.955,'#000000');
-  g.addColorStop(1,'#000000');
+  g.addColorStop(.955,'#0B100D');
+  g.addColorStop(1,'#0B100D');
   cx.fillStyle=g;cx.fillRect(0,0,W,H);
   var pr=seg(t,8.2,10),z=1+seg(t,0,8.2)*.05+eo(pr)*.55;
   cx.save();cx.translate(CX,CY);cx.scale(z,z);cx.translate(-CX,-CY);
@@ -3351,20 +3329,18 @@ function frame(now){
   /* Morii intro foreground is the 森 mark in HTML; keep only ambient particles and soft forest light here. */
   cx.restore();
   var eb=cx.createLinearGradient(0,0,0,H),u,a;
-  for(i=0;i<=16;i++){u=i/16;a=(1-u*u*(3-2*u)).toFixed(3);eb.addColorStop(.045+u*.18,'rgba(0,0,0,'+a+')');eb.addColorStop(.955-u*.18,'rgba(0,0,0,'+a+')');}
-  eb.addColorStop(0,'rgba(0,0,0,1)');eb.addColorStop(1,'rgba(0,0,0,1)');cx.fillStyle=eb;cx.fillRect(0,0,W,H);
+  for(i=0;i<=16;i++){u=i/16;a=(.30*(1-u*u*(3-2*u))).toFixed(3);eb.addColorStop(.045+u*.18,'rgba(11,16,13,'+a+')');eb.addColorStop(.955-u*.18,'rgba(11,16,13,'+a+')');}
+  eb.addColorStop(0,'rgba(11,16,13,.30)');eb.addColorStop(1,'rgba(11,16,13,.30)');cx.fillStyle=eb;cx.fillRect(0,0,W,H);
   if(!padOn&&run()&&t<8){padOn=true;pad();}
   while(si<ev.length&&ev[si].t<=t){if(t-ev[si].t<.35)ev[si].f();si++;}
   if(t>=1.2&&t<8.2&&!on){on=true;ov.classList.add('mf-on');}
-  if(t>=1.05&&t<8.2&&!ov._h){ov._h=1;ov.classList.add('mf-hint-on');}
+  if(t>=5.0&&t<8.2&&!ov._skip){ov._skip=1;ov.classList.add('mf-skip-visible');}
   if(t>=8.2&&!out){out=true;ov.classList.add('mf-out');}
   if(pr>0){var r=-90+eo(pr)*(MR/D+190),m='radial-gradient(circle at '+CX/D+'px '+CY/D+'px,transparent '+Math.max(r,0)+'px,#000 '+(r+90)+'px)';ov.style.webkitMaskImage=m;ov.style.maskImage=m;}
   if(t>=10){end();return;}
   raf=requestAnimationFrame(frame);
 }
-/* The intro used to block every control until its 10-second animation ended.
-   A single click/tap anywhere, or the visible button, now dismisses it immediately. */
-ov.addEventListener('click',end);
+/* The intro remains uninterrupted until its text-only Lewati action appears at the midpoint. */
 var skipButton=document.getElementById('mfIntroSkip');if(skipButton)skipButton.addEventListener('click',function(event){event.preventDefault();end();});
 var safetyTimer=window.setTimeout(end,14000);
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){end();return;}
@@ -3838,9 +3814,11 @@ snd();layout();window.addEventListener('resize',layout);raf=requestAnimationFram
 'use strict';
 
 /* Morii mobile preview — local-only activity tracking, no account or server. */
-const APP_VERSION = '2.0.0-dev.60';
+const APP_VERSION = '2.0.0-dev.62';
 const STORAGE_KEY = 'mofira.ui.v2.0';
 const RELEASE_HISTORY = [
+  { version:'2.0.0-dev.62', date:'29 Desember 2026', icon:'✦', title:'Animasi, ruang layar, dan kontrol audio disempurnakan', body:'Latar pembuka dan area bawah kembali menyatu dengan gradasi Subtle Forest. Flashcard dan Kuis dirapikan agar pas di layar tanpa scroll halaman, panel Kamus menjadi bottom sheet yang tidak menutupi header dan navigasi, jarak daftar dan selector latihan diselaraskan, volume ambient serta efek suara dapat diatur dengan nilai awal 100%, dan pergantian mode mendapat transisi singkat. Pemberitahuan versi tetap muncul sekali setelah pembaruan.' },
+  { version:'2.0.0-dev.61', date:'29 Desember 2026', icon:'◐', title:'Gradasi hitam pekat di tepi layar dipulihkan', body:'Latar dasar kembali memakai gradasi Mofira: bagian paling atas dan bawah benar-benar hitam, lalu bertransisi perlahan ke charcoal dan Subtle Forest di area tengah. Area konten tetap transparan agar gradasi terlihat menyatu dengan layar perangkat. Warna panel, kartu, dan komponen tidak diubah.' },
   { version:'2.0.0-dev.60', date:'29 Desember 2026', icon:'森', title:'Identitas logo dan mode Kamus Dokkai disempurnakan', body:'Logo 森 kini tampil tanpa garis bawah kuning. Mark pada header menyatu dengan background tanpa tile atau border, sementara logo di Settings tetap memakai tile. Kamus dalam mode Dokkai selalu menggunakan koleksi dan tampilan Kanji, terpisah dari mode Flashcard Kosakata yang terakhir digunakan. Selector pelajaran Kamus Dokkai mengikuti daftar Kanji dan kembali ke Semua Pelajaran saat mode dipilih.' },
   { version:'2.0.0-dev.59', date:'29 Desember 2026', icon:'↻', title:'Acak Flashcard Kosakata diperbaiki', body:'Perbaikan sumber urutan kartu Kosakata: filter JLPT kini membaca susunan aktif, termasuk hasil pengacakan, bukan selalu kembali ke urutan katalog asli. Pengurutan acak dijamin mengubah urutan kartu yang terlihat, dan pemuatan level tambahan mempertahankan urutan acak yang sedang aktif.' },
   { version:'2.0.0-dev.58', date:'29 Desember 2026', icon:'↔', title:'Navigasi bawah sejajar dengan kolom konten', body:'Lebar dock navigasi disamakan dengan lebar dalam app-shell: 448 px pada desktop dengan shell 480 px, serta mengikuti padding konten pada viewport mobile. Tinggi, ikon, jarak, dan ukuran tombol tidak diubah.' },
@@ -5960,9 +5938,9 @@ function bindDokkaiControls(){
 
 
 const DEFAULT_STATE = {
-  settings: { animations:true, reduceMotion:false, sound:true, ambientMusic:true, ambientVolume:40, dailyGoal:20, dailyCardGoal:10, focusMode:'kanji' },
+  settings: { animations:true, reduceMotion:false, sound:true, ambientMusic:true, ambientVolume:100, soundEffectsVolume:100, dailyGoal:20, dailyCardGoal:10, focusMode:'kanji' },
   profile: { nickname:'' },
-  meta: { lastSeenVersion:'', notificationsReadVersion:'', kanjiLesson14NoticeSeen:false, ambientDefaultApplied:true, soundEffectsDefaultV155Applied:false, studyGoalCelebratedDate:'' },
+  meta: { lastSeenVersion:'', notificationsReadVersion:'', kanjiLesson14NoticeSeen:false, ambientDefaultApplied:true, soundEffectsDefaultV155Applied:false, audioVolumeDefaultsDev62Applied:false, studyGoalCelebratedDate:'' },
   progress: { learned:0, percent:0, known:0, unknown:0, sessionIndex:0, learnedCards:[], sessions:0, deckType:'kanji', lessonFilter:'all', dictionaryLesson:'all', quizCorrect:0, quizWrong:0, wrongAnswers:[], quizItemCycles:{}, quizModeCursors:{}, quizRecentVariants:[], dokkai:{bookmarks:[],lastReadingId:'',positions:{},completed:{},history:[],furigana:false,translation:false,discovery:{savedOnly:false,lesson:'all',level:'all',genre:'all',query:''},seconds:0,startedAt:0} },
   activity: { totalOpens:0, totalLookups:0, days:{} },
   recentSearches:[]
@@ -6000,7 +5978,7 @@ function safeLoad() {
     LEGACY_STORAGE_KEYS.forEach(key => { try { appStorage.removeItem(key); } catch (_) { /* Continue with clean v2 state. */ } });
     const currentRaw = appStorage.getItem(STORAGE_KEY);
     const raw = currentRaw;
-    if (!raw) { const fresh = clone(DEFAULT_STATE); fresh.meta.soundEffectsDefaultV155Applied = true; return fresh; }
+    if (!raw) { const fresh = clone(DEFAULT_STATE); fresh.meta.soundEffectsDefaultV155Applied = true; fresh.meta.audioVolumeDefaultsDev62Applied = true; return fresh; }
     const parsed = JSON.parse(raw);
     const loaded = {
       ...clone(DEFAULT_STATE), ...parsed,
@@ -6017,6 +5995,15 @@ function safeLoad() {
     loaded.settings.dailyCardGoal = [5,10,15,20,30].includes(Number(loaded.settings.dailyCardGoal)) ? Number(loaded.settings.dailyCardGoal) : 10;
     loaded.settings.ambientVolume = Number.isFinite(Number(parsed.settings?.ambientVolume))
       ? Math.max(0, Math.min(100, Number(parsed.settings.ambientVolume))) : 100;
+    loaded.settings.soundEffectsVolume = Number.isFinite(Number(parsed.settings?.soundEffectsVolume))
+      ? Math.max(0, Math.min(100, Number(parsed.settings.soundEffectsVolume))) : 100;
+    if (loaded.meta.audioVolumeDefaultsDev62Applied !== true) {
+      // Previous releases shipped 40/50 as the ambient default. Migrate only those defaults to 100;
+      // preserve other values because they may be intentional user choices.
+      const previousAmbient = Number(parsed.settings?.ambientVolume);
+      if (!Number.isFinite(previousAmbient) || previousAmbient === 40 || previousAmbient === 50) loaded.settings.ambientVolume = 100;
+      loaded.meta.audioVolumeDefaultsDev62Applied = true;
+    }
     if (loaded.meta.soundEffectsDefaultV155Applied !== true) { loaded.settings.sound = true; loaded.meta.soundEffectsDefaultV155Applied = true; }
     if (loaded.meta.ambientDefaultApplied !== true) { loaded.settings.ambientMusic = true; loaded.meta.ambientDefaultApplied = true; }
     const savedFocus = parsed.settings?.focusMode || parsed.progress?.deckType;
@@ -6736,7 +6723,7 @@ function feedback(kind='tap'){
       feedbackContext=new AudioContextClass({latencyHint:'interactive'});
       feedbackCompressor=feedbackContext.createDynamicsCompressor();
       feedbackCompressor.threshold.value=-13;feedbackCompressor.knee.value=18;feedbackCompressor.ratio.value=4.2;feedbackCompressor.attack.value=.006;feedbackCompressor.release.value=.18;
-      feedbackOutputGain=feedbackContext.createGain();feedbackOutputGain.gain.value=.46;
+      feedbackOutputGain=feedbackContext.createGain();feedbackOutputGain.gain.value=.46*Math.max(0,Math.min(100,Number(state.settings.soundEffectsVolume??100)))/100;
       feedbackCompressor.connect(feedbackOutputGain);feedbackOutputGain.connect(feedbackContext.destination);
     }
     const context=feedbackContext;if(context.state==='suspended')context.resume().catch(()=>{});
@@ -6761,6 +6748,13 @@ function setAmbientVolume(value = state.settings.ambientVolume ?? 100) {
   if (ambientMasterGain && ambientContext) {
     const target = state.settings.ambientMusic ? (.32 * volume / 100) : .0001;
     ambientMasterGain.gain.setTargetAtTime(Math.max(.0001, target), ambientContext.currentTime, .42);
+  }
+}
+function setSoundEffectsVolume(value = state.settings.soundEffectsVolume ?? 100) {
+  const volume = Math.max(0, Math.min(100, Number(value) || 0));
+  state.settings.soundEffectsVolume = volume;
+  if (feedbackOutputGain && feedbackContext) {
+    feedbackOutputGain.gain.setTargetAtTime(.46 * volume / 100, feedbackContext.currentTime, .08);
   }
 }
 function scheduleAmbientTone(midi, start, level=.012, duration=2.4, pan=0) {
@@ -6884,7 +6878,7 @@ function startAmbientMusic(notify=true) {
         scheduleAmbientChord();
         ambientChordTimer = window.setInterval(scheduleAmbientChord, 8000);
       }
-      setAmbientVolume(state.settings.ambientVolume ?? 40);
+      setAmbientVolume(state.settings.ambientVolume ?? 100);
       await resumeTask;
       if (context.state === 'running') {
         ambientUserUnlocked = true;
@@ -7864,7 +7858,8 @@ window.setTimeout(prefetchKanjiReadingDatabase, 1800);
 <script src="morii-unmatched-editorial-drafts.js"></script>
 <script src="mofira-v2.js"></script>
 <script src="mofira-ui-polish.js"></script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=2.0.0-dev.60-text').catch(function(){});});}</script>
+<script src="morii-dev62.js"></script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=2.0.0-dev.62').catch(function(){});});}</script>
 <script>(function(){
 /* soft tap for buttons that have no sound of their own */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button,[role="button"]');if(!t||t.disabled||t.closest('#mfIntro'))return;var n=feedbackSerial;setTimeout(function(){if(feedbackSerial===n)feedback('tap');},0);},true);
@@ -8215,6 +8210,154 @@ button,.nav-item,[role="button"]{-webkit-tap-highlight-color:transparent;touch-a
   display:block!important;width:100%!important;height:100%!important;padding:2px!important;
   object-fit:contain!important;border-radius:inherit!important;
 }
+</style>
+
+
+<style id="morii-dev62-final-refinement">
+/* DEV.62 — one continuous Subtle Forest background; the Android system navigation region inherits this same deep green-black. */
+html,body{background-color:#0B100D!important;}
+body{
+  background-color:#0B100D!important;
+  background-image:
+    radial-gradient(ellipse 92% 68% at 50% 46%,rgba(52,75,57,.19) 0%,rgba(33,47,37,.11) 52%,transparent 84%),
+    linear-gradient(180deg,#0B100D 0%,#0D120F 8%,#111812 19%,#141B16 34%,#141B16 66%,#111812 83%,#0D120F 94%,#0B100D 100%)!important;
+  background-repeat:no-repeat!important;background-size:cover!important;background-attachment:fixed!important;
+}
+body::after{
+  background:linear-gradient(180deg,rgba(11,16,13,.22) 0%,rgba(11,16,13,.10) 9%,transparent 23%,transparent 77%,rgba(11,16,13,.10) 91%,rgba(11,16,13,.22) 100%),
+    radial-gradient(ellipse 100% 94% at 50% 49%,transparent 48%,rgba(11,16,13,.10) 100%)!important;
+}
+.app-shell{background:transparent!important;}
+.bottom-nav{background:linear-gradient(135deg,rgba(21,27,22,.94),rgba(17,24,19,.94))!important;}
+
+/* Flashcard and quiz are viewport-locked. Their controls finish just above the bottom dock. */
+#mainContent.is-locked{
+  overflow:hidden!important;overflow-y:hidden!important;overflow-x:hidden!important;
+  padding-bottom:0!important;touch-action:pan-x!important;overscroll-behavior:none!important;
+}
+#page-flashcard.page:not([hidden]){
+  display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow:hidden!important;padding:0 0 3px!important;gap:0!important;
+}
+#page-flashcard .page-intro{flex:0 0 auto!important;margin:0 0 4px!important;}
+#page-flashcard .page-intro .eyebrow{margin-bottom:3px!important;font-size:7px!important;}
+#page-flashcard .page-intro h1{font-size:clamp(21px,5.3vw,26px)!important;}
+#page-flashcard .page-intro .muted{font-size:9px!important;margin:2px 0 0!important;}
+#page-flashcard .flash-deck-toolbar{flex:0 0 auto!important;margin:0 0 4px!important;gap:6px!important;}
+#page-flashcard .flash-session-line{flex:0 0 auto!important;margin:0 1px 3px!important;}
+#page-flashcard .flash-progress-row{flex:0 0 auto!important;margin:0 1px 3px!important;}
+#page-flashcard .flash-track{flex:0 0 3px!important;height:3px!important;margin:0 1px 4px!important;}
+#page-flashcard .flash-stage{flex:1 1 0!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:1px 0 3px!important;overflow:visible!important;}
+#page-flashcard .flash-card{height:clamp(170px,32dvh,330px)!important;min-height:170px!important;max-height:330px!important;width:100%!important;}
+#page-flashcard .flip-instruction{flex:0 0 auto!important;margin:2px 0 4px!important;font-size:7px!important;}
+#page-flashcard .flash-controls{flex:0 0 auto!important;gap:6px!important;margin:0 0 4px!important;}
+#page-flashcard .flash-controls button{min-height:31px!important;height:31px!important;padding:4px 3px!important;font-size:8px!important;}
+#page-flashcard .flash-actions{flex:0 0 auto!important;gap:6px!important;margin:0!important;}
+#page-flashcard .flash-actions button{height:36px!important;min-height:36px!important;border-radius:11px!important;font-size:8px!important;}
+#page-flashcard .page-bottom-space{display:none!important;height:0!important;margin:0!important;padding:0!important;}
+@media(max-height:720px){
+  #page-flashcard .page-intro{margin-bottom:2px!important;}
+  #page-flashcard .flash-card{height:clamp(155px,29dvh,245px)!important;min-height:155px!important;}
+  #page-flashcard .flash-controls{gap:4px!important;margin-bottom:3px!important;}
+  #page-flashcard .flash-controls button{height:28px!important;min-height:28px!important;font-size:7px!important;}
+  #page-flashcard .flash-actions button{height:33px!important;min-height:33px!important;}
+}
+
+/* Tighten Kanji quiz setup; keep the question card visually substantial. */
+#page-quiz .quiz-mode-grid{gap:5px!important;margin:0 0 5px!important;}
+#page-quiz .quiz-filter-panel{margin:0 0 7px!important;padding:7px 9px!important;gap:2px 8px!important;min-height:38px!important;}
+#page-quiz .quiz-filter-panel label{font-size:8px!important;line-height:1.2!important;}
+#page-quiz .quiz-filter-panel select{min-height:29px!important;height:29px!important;}
+#page-quiz .quiz-card{margin-top:0!important;}
+#page-quiz .page-bottom-space{height:3px!important;}
+
+/* Dictionary row left and right gutters are symmetrical, including the chevron. */
+#page-dictionary .dictionary-item.is-vocabulary,
+#page-dictionary .dictionary-item.is-kanji{
+  box-sizing:border-box!important;padding-left:9px!important;padding-right:9px!important;
+  grid-template-columns:var(--dict-tile-width,max-content) minmax(0,1fr) 14px!important;
+}
+#page-dictionary .dictionary-chevron{justify-self:end!important;text-align:right!important;width:14px!important;margin:0!important;padding:0!important;line-height:1!important;}
+
+/* Dictionary detail becomes a tall but partial-height sheet; keep header and bottom navigation clear. */
+#sheetBackdrop:not([hidden]){
+  position:fixed!important;inset:calc(66px + env(safe-area-inset-top)) 0 calc(80px + env(safe-area-inset-bottom))!important;
+  z-index:35!important;background:rgba(5,9,7,.54)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;
+}
+#dictionarySheet.bottom-sheet,
+#dictionarySheet.bottom-sheet.is-vocabulary-detail{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  top:auto!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;
+  left:50%!important;transform:translateX(-50%)!important;
+  width:min(calc(100vw - 20px),480px)!important;max-width:480px!important;
+  height:auto!important;min-height:0!important;
+  max-height:min(68dvh,calc(100dvh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  padding:10px 15px calc(10px + env(safe-area-inset-bottom))!important;
+  border:1px solid rgba(236,239,234,.13)!important;border-radius:23px!important;
+  background:linear-gradient(150deg,#172019,#141B16 78%)!important;
+  box-shadow:0 18px 58px rgba(0,0,0,.48)!important;
+  scrollbar-width:none!important;
+}
+#dictionarySheet .sheet-entry-navigation{margin-bottom:0!important;}
+@media(max-height:720px){
+  #dictionarySheet.bottom-sheet,#dictionarySheet.bottom-sheet.is-vocabulary-detail{max-height:66dvh!important;}
+}
+@media(max-width:380px){
+  #dictionarySheet.bottom-sheet,#dictionarySheet.bottom-sheet.is-vocabulary-detail{width:calc(100vw - 16px)!important;padding-left:11px!important;padding-right:11px!important;}
+}
+
+/* Intro uses the same forest charcoal at its edges. The skip action is text-only. */
+#mfIntro{background:#0B100D!important;}
+#mfIntroSkip{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;min-width:0!important;padding:4px 12px!important;font-size:11px!important;letter-spacing:.14em!important;color:rgba(241,239,230,.68)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .35s ease,visibility .35s ease!important;}
+#mfIntro.mf-skip-visible #mfIntroSkip{opacity:.78!important;visibility:visible!important;pointer-events:auto!important;}
+#mfIntro.mf-out #mfIntroSkip{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+.mf-hint,.mf-hint-on .mf-hint{display:none!important;}
+
+@media(prefers-reduced-motion:reduce){
+  #page-flashcard .flash-card,.bottom-nav{transition:none!important;}
+}
+</style>
+
+<style id="morii-dev62-polish-pass">
+/* The dictionary row is flex-based: anchor the chevron to the same right gutter as the left tile. */
+#page-dictionary .dictionary-item.is-vocabulary,
+#page-dictionary .dictionary-item.is-kanji{display:flex!important;align-items:center!important;gap:12px!important;padding-inline:9px!important;}
+#page-dictionary .dictionary-word-info{flex:1 1 auto!important;min-width:0!important;}
+#page-dictionary .dictionary-chevron{flex:0 0 14px!important;width:14px!important;margin-left:auto!important;margin-right:0!important;text-align:right!important;}
+
+/* On normal and tall phone screens, make the quiz prompt and answer targets easier to read. */
+@media(min-height:721px){
+  #page-quiz .quiz-card{padding:12px 13px!important;}
+  #page-quiz .quiz-question-area{min-height:86px!important;padding:9px 6px 11px!important;}
+  #page-quiz .quiz-question-kicker{font-size:7.2px!important;margin-bottom:8px!important;}
+  #page-quiz .quiz-prompt{font-size:clamp(31px,8.4vw,46px)!important;}
+  #page-quiz .quiz-subprompt{font-size:8.5px!important;margin-top:6px!important;}
+  #page-quiz .quiz-options{gap:8px!important;grid-auto-rows:minmax(48px,auto)!important;}
+  #page-quiz .quiz-option{min-height:48px!important;padding:8px 9px!important;}
+  #page-quiz .quiz-option b{font-size:9px!important;}
+}
+
+/* Keep the operating-system three-button navigation area in sync with the forest canvas. */
+html,body{background-color:#0B100D!important;}
+@media(prefers-reduced-motion:reduce){.morii-mode-transition{display:none!important;}}
+</style>
+
+<style id="morii-dev62-mode-transition">
+.morii-mode-transition{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:24px;background:rgba(11,16,13,.46);backdrop-filter:blur(7px) saturate(115%);-webkit-backdrop-filter:blur(7px) saturate(115%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease;}
+.morii-mode-transition.is-visible{opacity:1;visibility:visible;}
+.morii-mode-transition-card{min-width:142px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:22px 28px;border:1px solid rgba(185,143,82,.24);border-radius:25px;background:linear-gradient(145deg,rgba(29,40,31,.96),rgba(20,27,22,.97));box-shadow:0 22px 65px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.045);transform:translateY(12px) scale(.94);transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease;opacity:.78;}
+.morii-mode-transition.is-visible .morii-mode-transition-card{transform:translateY(0) scale(1);opacity:1;}
+.morii-mode-transition-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:rgba(101,121,87,.15);border:1px solid rgba(138,154,121,.19);color:#ECEFEA;font:500 27px 'Noto Sans JP','Yu Gothic',sans-serif;}
+.morii-mode-transition-label{color:#ECEFEA;font:700 12px 'Manrope','Segoe UI',sans-serif;letter-spacing:.18em;text-transform:uppercase;}
+@media(prefers-reduced-motion:reduce){.morii-mode-transition,.morii-mode-transition-card{transition:none!important;}}
+</style>
+
+<style id="morii-dev62-hidden-state-guard">
+/* Keep the detail sheet/backdrop truly closed; this must follow the partial-sheet display rules. */
+#dictionarySheet[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#sheetBackdrop[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important;}
 </style>
 
 </body>

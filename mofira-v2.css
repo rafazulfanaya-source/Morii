@@ -1599,3 +1599,45 @@ html.morii-curation-mode .morii-photo-queue-dashboard{display:grid!important;}
 #page-dictionary .dictionary-item.is-kanji .dictionary-kanji{min-width:72px!important;height:72px!important;min-height:72px!important;max-height:72px!important;}
 .bottom-nav{width:min(calc(100vw - 40px),440px)!important;max-width:440px!important;}
 @media(max-width:360px){.bottom-nav{width:calc(100vw - 30px)!important;}}
+
+
+/* Morii DEV.61 — restore Mofira-style true-black edge gradient. */
+html {
+  background: #000000 !important;
+  background-color: #000000 !important;
+}
+body {
+  background-color: #000000 !important;
+  background-image:
+    radial-gradient(ellipse 84% 54% at 50% 48%, rgba(52, 75, 57, .20) 0%, rgba(41, 49, 43, .12) 48%, transparent 78%),
+    linear-gradient(180deg,
+      #000000 0%, #000000 4%, #0B100D 8%, #0B100D 14%, #141B16 24%,
+      #141B16 39%, #141B16 51%, #141B16 64%, #141B16 76%, #0B100D 86%,
+      #0B100D 92%, #000000 96%, #000000 100%) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+}
+body::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(180deg,
+      #000000 0%, #000000 4.5%, rgba(0,0,0,.86) 6%, rgba(0,0,0,.66) 8%,
+      rgba(0,0,0,.44) 10%, rgba(0,0,0,.26) 12.5%, rgba(0,0,0,.12) 15%,
+      rgba(0,0,0,.04) 18%, transparent 21%,
+      transparent 79%, rgba(0,0,0,.04) 82%, rgba(0,0,0,.12) 85%,
+      rgba(0,0,0,.26) 87.5%, rgba(0,0,0,.44) 90%, rgba(0,0,0,.66) 92%,
+      rgba(0,0,0,.86) 94%, #000000 95.5%, #000000 100%),
+    radial-gradient(ellipse 100% 94% at 50% 49%, transparent 45%, rgba(0,0,0,.2) 100%) !important;
+}
+/* Keep the app canvas transparent so the edge gradient is visible through it. */
+.app-shell,
+.topbar {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}

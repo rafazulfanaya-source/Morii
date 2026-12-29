@@ -2413,7 +2413,7 @@
       <section class="settings-group mofira-settings-section"><div class="settings-group-title"><span class="settings-group-icon">Aa</span><span><b>Preferensi tampilan</b><small>Atur kenyamanan membaca dan ruang layar</small></span></div><div class="settings-group-body">
         <label class="mofira-setting-control"><span><b>Ukuran teks</b><small>Menyesuaikan teks utama aplikasi</small></span><select id="mofiraTextScale"><option value="0.92">Lebih kecil</option><option value="1">Normal</option><option value="1.08">Besar</option><option value="1.16">Sangat besar</option></select></label>
         <label class="mofira-setting-control"><span><b>Kepadatan tampilan</b><small>Jarak antarbagian dalam aplikasi</small></span><select id="mofiraDensity"><option value="comfortable">Nyaman</option><option value="compact">Ringkas</option></select></label>
-        <div class="setting-note">Tema aktif: Subtle Forest · matte dark · tanpa gradien.</div>
+        <div class="setting-note">Tema aktif: Subtle Forest · matte dark dengan transisi gradasi yang lembut.</div>
       </div></section>
       <section class="settings-group mofira-settings-section"><div class="settings-group-title"><span class="settings-group-icon">学</span><span><b>Preferensi belajar</b><small>Pengaturan kosakata dan pembacaan</small></span></div><div class="settings-group-body">
         <div class="setting-row"><span class="setting-copy"><b>Furigana di detail Kosakata</b><small>Tampilkan bacaan Kanji pada entri Kosakata</small></span><button class="switch" data-setting="vocabFurigana" role="switch" aria-checked="false" aria-label="Furigana Kosakata"><span></span></button></div>
@@ -2423,7 +2423,8 @@
         <label class="mofira-setting-control"><span><b>Jarak baris Dokkai</b><small>Jarak antarbaris teks Jepang</small></span><select id="mofiraDokkaiLine"><option value="1.8">Rapat</option><option value="2.05">Nyaman</option><option value="2.3">Lega</option></select></label>
       </div></section>
       <section class="settings-group mofira-settings-section"><div class="settings-group-title"><span class="settings-group-icon">♪</span><span><b>Audio & interaksi</b><small>Atur intensitas umpan balik</small></span></div><div class="settings-group-body">
-        <label class="mofira-setting-control"><span><b>Volume ambient</b><small id="mofiraAmbientValue">50%</small></span><input id="mofiraAmbientVolume" type="range" min="0" max="100" step="5" value="50"></label>
+        <label class="mofira-setting-control"><span><b>Volume ambient</b><small id="mofiraAmbientValue">100%</small></span><input id="mofiraAmbientVolume" type="range" min="0" max="100" step="5" value="100"></label>
+        <label class="mofira-setting-control"><span><b>Volume efek suara</b><small id="mofiraSoundEffectsValue">100%</small></span><input id="mofiraSoundEffectsVolume" type="range" min="0" max="100" step="5" value="100"></label>
         <div class="setting-row"><span class="setting-copy"><b>Haptic feedback</b><small>Getaran ringan pada perangkat yang mendukung</small></span><button class="switch is-on" data-setting="hapticsEnabled" role="switch" aria-checked="true" aria-label="Haptic feedback"><span></span></button></div>
         <div class="setting-row"><span class="setting-copy"><b>Konfirmasi tindakan penting</b><small>Minta konfirmasi sebelum reset data</small></span><button class="switch is-on" data-setting="confirmDestructive" role="switch" aria-checked="true" aria-label="Konfirmasi tindakan penting"><span></span></button></div>
       </div></section>
@@ -2457,16 +2458,23 @@
     $('#mofiraDensity').value = state.settings.uiDensity || 'comfortable';
     $('#mofiraDokkaiText').value = String(state.settings.dokkaiTextScale || 1);
     $('#mofiraDokkaiLine').value = String(state.settings.dokkaiLineHeight || 2.05);
-    $('#mofiraAmbientVolume').value = String(state.settings.ambientVolume ?? 50);
+    $('#mofiraAmbientVolume').value = String(state.settings.ambientVolume ?? 100);
     $('#mofiraAmbientValue').textContent = `${$('#mofiraAmbientVolume').value}%`;
+    $('#mofiraSoundEffectsVolume').value = String(state.settings.soundEffectsVolume ?? 100);
+    $('#mofiraSoundEffectsValue').textContent = `${$('#mofiraSoundEffectsVolume').value}%`;
     const storeSetting = (key, value) => { state.settings[key] = value; applySettings(); persist(); };
     $('#mofiraTextScale').addEventListener('change', e => { storeSetting('textScale', Number(e.target.value)); showToast('Ukuran teks diperbarui.'); });
     $('#mofiraDensity').addEventListener('change', e => { storeSetting('uiDensity', e.target.value); showToast('Kepadatan tampilan diperbarui.'); });
     $('#mofiraDokkaiText').addEventListener('change', e => { storeSetting('dokkaiTextScale', Number(e.target.value)); applyDokkaiTypography(); });
     $('#mofiraDokkaiLine').addEventListener('change', e => { storeSetting('dokkaiLineHeight', Number(e.target.value)); applyDokkaiTypography(); });
     $('#mofiraAmbientVolume').addEventListener('input', e => {
-      state.settings.ambientVolume = Number(e.target.value); $('#mofiraAmbientValue').textContent = `${e.target.value}%`;
-      if (typeof ambientMasterGain !== 'undefined' && ambientMasterGain?.gain) ambientMasterGain.gain.value = Number(e.target.value) / 100 * 0.12;
+      setAmbientVolume(Number(e.target.value));
+      $('#mofiraAmbientValue').textContent = `${e.target.value}%`;
+      persist();
+    });
+    $('#mofiraSoundEffectsVolume').addEventListener('input', e => {
+      setSoundEffectsVolume(Number(e.target.value));
+      $('#mofiraSoundEffectsValue').textContent = `${e.target.value}%`;
       persist();
     });
     $('#mofiraImportJLPT').addEventListener('click', () => $('#mofiraJLPTFile').click());
@@ -2626,7 +2634,8 @@
       button.classList.toggle('is-on', enabled);
       button.setAttribute('aria-checked', String(enabled));
     });
-    const vol = $('#mofiraAmbientVolume'); if (vol) { vol.value = String(state.settings.ambientVolume ?? 50); $('#mofiraAmbientValue').textContent = `${vol.value}%`; }
+    const vol = $('#mofiraAmbientVolume'); if (vol) { vol.value = String(state.settings.ambientVolume ?? 100); $('#mofiraAmbientValue').textContent = `${vol.value}%`; }
+    const effectsVol = $('#mofiraSoundEffectsVolume'); if (effectsVol) { effectsVol.value = String(state.settings.soundEffectsVolume ?? 100); $('#mofiraSoundEffectsValue').textContent = `${effectsVol.value}%`; }
   };
 
   // The app's old switch handler remains attached; this second handler persists new preferences and applies them.
@@ -2723,7 +2732,8 @@
       dokkaiTranslation: state.settings.dokkaiTranslation === undefined ? !!state.progress.dokkai.translation : !!state.settings.dokkaiTranslation,
       dokkaiTextScale: Number(state.settings.dokkaiTextScale) || 1,
       dokkaiLineHeight: Number(state.settings.dokkaiLineHeight) || 2.05,
-      ambientVolume: Number.isFinite(Number(state.settings.ambientVolume)) ? Number(state.settings.ambientVolume) : 50,
+      ambientVolume: Number.isFinite(Number(state.settings.ambientVolume)) ? Number(state.settings.ambientVolume) : 100,
+      soundEffectsVolume: Number.isFinite(Number(state.settings.soundEffectsVolume)) ? Number(state.settings.soundEffectsVolume) : 100,
       hapticsEnabled: state.settings.hapticsEnabled !== false,
       confirmDestructive: state.settings.confirmDestructive !== false,
     };
